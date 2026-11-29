@@ -38,12 +38,12 @@ export default function AssistantConversation({general,scopeId,targetScope,open,
        if(generation.current!==ticket)return;
        content=snapshotPrompt(request,documents);
        const messages=turns.flatMap(turn=>[{role:'user',content:turn.content},{role:'assistant',content:turn.reply.text}]);
-       response=await ai.chatCurrent({messages:[...messages,{role:'user',content}]});
+       response=await ai.chatCurrent({employee:'snapshot',messages:[...messages,{role:'user',content}]});
        reply={text:response.content};
      }else{
        const payload={...searchCapabilities(scope,t),today:new Date().toLocaleDateString('sv-SE'),timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,request};
        if(turns.length)payload.conversation=turns;
-       response=await ai.chatCurrent({system,messages:[{role:'user',content:JSON.stringify(payload)}]});
+       response=await ai.chatCurrent({employee:'expression',system,messages:[{role:'user',content:JSON.stringify(payload)}]});
        if(generation.current!==ticket)return;
        try{reply=readAssistantReply(response?.content,targetScope??getScope(scopeId));}catch{}
        if(!reply)throw Error(t('i18n.expressionInvalid'));

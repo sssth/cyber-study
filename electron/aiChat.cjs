@@ -24,6 +24,16 @@ async function chat(input, request = fetch, onText) {
   }
 
   const history = messages.map(({ role, content }) => ({ role, content }));
+  if (input.image !== undefined) {
+    const image = input.image;
+    if (typeof image !== 'string' || image.length > 8_000_000 || !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(image))
+      throw Error('图片格式无效。');
+    const last = history.at(-1);
+    const attachment = provider === 'claude'
+      ? {type:'image', source:{type:'base64', media_type:'image/jpeg', data:image.split(',')[1]}}
+      : {type:'image_url', image_url:{url:image}};
+    last.content = [{type:'text', text:last.content}, attachment];
+  }
   const headers = { 'Content-Type': 'application/json' };
   const body = { model: model.trim(), messages: history };
   if (provider === 'claude') {

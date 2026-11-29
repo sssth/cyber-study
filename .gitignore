@@ -51,3 +51,6 @@ __pycache__/
 
 # 根目录的设计稿 docx（内部资料，不公开）
 /*.docx
+
+/src/features/ai/team.json
+/src/features/ai/team.json.pending

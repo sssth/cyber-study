@@ -3,7 +3,7 @@ import {createPortal} from 'react-dom';
 import {matchesShortcut} from '../data/shortcuts.js';
 import {translate as t} from '../i18n/index.js';
 import {currentScope} from '../search/searchStore.js';
-import AssistantConversation from '../search/ExpressionAssistant.jsx';
+import {useEmployees,useEnabledEmployees} from '../features/ai/employees.jsx';
 import {frontModal} from './frontModal.js';
 
 function currentPage(){
@@ -15,7 +15,7 @@ function currentPage(){
 }
 
 export default function AIWindow({shortcuts,viewKey,showLauncher}){
- const [page,setPage]=useState(currentPage),[open,setOpen]=useState(false),[mode,setMode]=useState('general');
+ const [page,setPage]=useState(currentPage),[open,setOpen]=useState(false),[mode,setMode]=useState('snapshot');
  const panel=useRef(),drag=useRef(),origin=useRef();
  useLayoutEffect(()=>{
    const sync=()=>{const next=currentPage();setPage(old=>old.key===next.key&&old.host===next.host?old:next);};
@@ -50,14 +50,18 @@ export default function AIWindow({shortcuts,viewKey,showLauncher}){
    const fit=()=>{const el=panel.current;if(!el?.style.left)return;el.style.left='';el.style.right='';el.style.top='';el.style.maxWidth='';el.style.maxHeight='';};
    window.addEventListener('resize',fit);return ()=>window.removeEventListener('resize',fit);
  },[]);
- const selected=page.scopeId?mode:'general';
+ const employees=useEmployees();
+ const enabled=useEnabledEmployees(employees);
+ const selected=enabled.find(employee=>employee.id===mode)??enabled[0];
+ useEffect(()=>{if(open&&!selected)panel.current?.focus();},[open,selected]);
  return createPortal(<>
    {showLauncher&&<button className="ai-rail-button" type="button" title={[t('i18n.openAIWindow'),shortcuts?.openAI?.join(' / ')].filter(Boolean).join(' · ')} aria-expanded={open} onClick={toggle}>AI</button>}
-   <section hidden={!open} ref={panel} className="expression-assistant" role="dialog" aria-label="AI"
+   <section hidden={!open} tabIndex={-1} ref={panel} className="expression-assistant" role="dialog" aria-label="AI"
      onKeyDown={e=>{if(e.key==='Escape'&&!e.nativeEvent.isComposing){e.stopPropagation();close();}}}>
      <header onPointerDown={start} onPointerMove={move} onLostPointerCapture={()=>{drag.current=null;}}><h2>AI</h2><button aria-label={t('i18n.close')} onClick={close}>×</button></header>
-     <div className="ai-modes">{['general','expression'].map(id=><button type="button" key={id} disabled={id==='expression'&&!page.scopeId} aria-pressed={selected===id} onClick={()=>setMode(id)}>{t(id==='general'?'i18n.snapshot':'i18n.expressionAI')}</button>)}</div>
-     {['general','expression'].map(id=><AssistantConversation key={JSON.stringify([viewKey,page.key,id])} general={id==='general'} scopeId={page.scopeId} shortcuts={shortcuts} open={open&&selected===id} onClose={close}/>)}
+     <div className="ai-modes">{enabled.map(employee=><button type="button" key={employee.id} aria-pressed={selected===employee} onClick={()=>setMode(employee.id)}>{t('i18n.employee.'+employee.id)}</button>)}</div>
+     {!selected&&<p>{t('i18n.enableInCrystal')}</p>}
+     {enabled.map(({id,Quick})=><Quick key={JSON.stringify([viewKey,page.key,id])} scopeId={page.scopeId} shortcuts={shortcuts} open={open&&selected?.id===id} onClose={close}/>)}
    </section>
  </>,page.host);
 }

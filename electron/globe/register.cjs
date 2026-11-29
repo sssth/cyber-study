@@ -31,6 +31,7 @@ function registerGlobe(getWindow) {
     try {
       if (reading) return await snapshot();
       if (action === 'recycle') { await repo.recycle(input.type, input.id, input.action); return await snapshot(); }
+      if (action === 'crop') { await repo.setCrop(input); return await snapshot(); }
       if (action === 'update') { await repo.update(input.ids, input.patch); return await snapshot(); }
       if (action === 'journey') { await repo.saveJourney(input); return await snapshot(); }
       if (action === 'point') {

@@ -38,3 +38,37 @@
 .crystal-targets select {max-width:100%;min-width:9em;}
 .crystal-expression textarea {box-sizing:border-box;width:100%;resize:vertical;}
 .crystal-expression footer {justify-content:flex-end;}
+.ai-roster {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;align-content:start;overflow:auto;}
+.ai-roster section {border-top:3px solid var(--category-color);background:#182b3890;border-radius:6px;padding:16px;}
+.ai-roster h3 {margin:0 0 14px;color:var(--category-color);}
+.ai-roster article {display:grid;gap:10px;margin-bottom:8px;}
+.ai-roster .employee-entry {display:grid;gap:6px;text-align:start;padding:12px;}
+.ai-roster span,.ai-roster p,.ai-roster label {color:var(--muted);font-size:13px;}
+
+.employee-workspace {min-height:0;display:grid;}
+.employee-settings {overflow:auto;min-height:0;padding:0 6px 20px;}
+.employee-settings h3 {margin:12px 0;}
+.employee-settings section + section {margin-top:24px;}
+.provider-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:12px;}
+.provider-grid article {padding:14px;border:1px solid #77cddb38;border-radius:8px;background:#182b3855;min-width:0;}
+.provider-grid h4 {margin:0 0 12px;}
+.provider-grid form,.provider-key,.model-test,.employee-assignment {display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-top:8px;}
+.provider-grid label {display:grid;gap:4px;flex:1 1 125px;min-width:0;font-size:13px;}
+.employee-settings :is(input,select) {min-width:0;max-width:100%;box-sizing:border-box;}
+.employee-assignment {align-items:center;justify-content:space-between;border-top:1px solid #77cddb38;padding:10px 0;}
+
+.crystal-workspace:not(:has(> .crystal-pages)) {grid-template-rows:minmax(0,1fr);}
+.model-edit {display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin-top:8px;}
+
+.model-list {list-style:none;padding:0;margin:0;}
+.model-list li {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px;border-top:1px solid #77cddb38;padding:8px 0;}
+.model-list li > span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:text;}
+.model-list li > button {white-space:nowrap;}
+.provider-grid h5 {font-size:14px;margin:16px 0 6px;}
+
+.provider-grid .model-rename {grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:5px;margin:0;}
+
+.expression-assistant .framing-panel {display:contents}
+.employee-workspace .framing-panel {display:flex;flex-direction:column;gap:10px;min-height:0}
+.employee-workspace .framing-panel textarea {width:100%;box-sizing:border-box}
+.employee-workspace .framing-panel footer {display:flex;gap:8px}

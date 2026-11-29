@@ -16,6 +16,13 @@ contextBridge.exposeInMainWorld('cyberStudy', {
     read: name=>ipcRenderer.invoke('snapshots:read',name)
   },
   ai: {
+    framingHistory: () => ipcRenderer.invoke('ai:framing-history'),
+    framingActive: batch => ipcRenderer.invoke('ai:framing-active',batch),
+    framingFinished: batch => ipcRenderer.invoke('ai:framing-finished',batch),
+    framingPreview: url => ipcRenderer.invoke('ai:framing-preview', url),
+    providerKey: id => ipcRenderer.invoke('ai:provider-key', id),
+    update: input => ipcRenderer.invoke('ai:update', input),
+    testModel: input => ipcRenderer.invoke('ai:test', input),
     getSettings: () => ipcRenderer.invoke('ai:settings'),
     revealSettingsFile: () => ipcRenderer.invoke('ai:reveal-settings-file'),
     streamCurrent: async (input, onText) => {

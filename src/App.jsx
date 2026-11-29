@@ -380,7 +380,7 @@ function Study({ shortcuts, setShortcuts }) {
       <UnifiedSearch viewKey={searchView} shortcuts={shortcuts} disabled={contentCommandsDisabled}/>
       <UsageTips enabled={tipsEnabled} paused={Boolean(menuOpen || manualOpen || calibration || !sceneSettled && !readerOpen && !activeFeature)}
         roomPage={!readerOpen && !activeFeature && 'room'} />
-      {!menuOpen&&!manualOpen&&!shortcutsOpen&&!graphicsOpen&&!calibration&&<AIWindow viewKey={searchView} shortcuts={shortcuts} showLauncher={aiRailEnabled}/>}
+      <AIWindow viewKey={searchView} shortcuts={shortcuts} showLauncher={aiRailEnabled&&!menuOpen&&!manualOpen&&!shortcutsOpen&&!graphicsOpen&&!calibration}/>
       {showCommandToolbar && <CommandToolbar shortcuts={shortcuts} />}
       <GlobalSearch books={importedBooks} enabled={!readerOpen&&!activeFeature&&!manualOpen&&!shortcutsOpen&&!graphicsOpen&&!calibration} onOpen={openGlobalResult}/>
       <ContentRelationshipPanel books={importedBooks} onNavigate={visitRelation} />

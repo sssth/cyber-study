@@ -91,6 +91,16 @@ class MemoryRepository {
     } else await this.commit(data);
     return { record };
   }
+  async setCrop({id,hash,expected,crop}) {
+    const data = await this.load();
+    const point = data.photos.find(p=>p.id===id && !p.deletedAt);
+    const keys = ['left','top','width','height'];
+    if (!point || point.hash!==hash || keys.some(k=>point.photoCrop?.[k]!==expected?.[k])) throw Error('图片或取景已变更');
+    if (crop != null && (!keys.every(k=>Number.isFinite(crop[k]) && crop[k]>=0) || crop.width<=0 || crop.height<=0 ||
+        crop.left+crop.width>100.000001 || crop.top+crop.height>100.000001)) throw Error('取景参数无效');
+    point.photoCrop = crop ?? null;
+    await this.commit(data);
+  }
   async update(ids, patch) {
     const data = await this.load();
     if (!Array.isArray(ids) || !ids.length || ids.some(id => !data.photos.some(p => p.id === id))) throw new Error('照片记录不存在，请刷新后重试。');

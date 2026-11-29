@@ -49,8 +49,25 @@ for (const action of ['list','read','save']) {
 }
 const aiChat = require('./aiChat.cjs');
 const aiSettings = require('./aiSettings.cjs');
+// Batch history belongs to this app launch, including reopened macOS windows.
+let framingHistory = null;
+let framingBusy = false, quitting = false;
+app.on('before-quit', () => { quitting = true; });
 for (const [action, handler] of Object.entries({
+  'framing-history': () => framingHistory,
+  'framing-active': batch => { if (batch) framingHistory = batch; framingBusy = true; },
+  'framing-finished': batch => { framingHistory = batch; framingBusy = false; },
+  'framing-preview': async url => {
+    if (typeof url !== 'string' || !/^(?:study-memory:\/\/photo\/[a-f0-9]{64}\.preview|study-poster:\/\/movie\/[a-f0-9]{64}\.(?:jpg|png|webp|gif))$/.test(url))
+      throw Error('不支持的图片来源');
+    const response = await session.defaultSession.fetch(url);
+    if (!response.ok) throw Error('图片读取失败');
+    return new Uint8Array(await response.arrayBuffer());
+  },
   settings: () => aiSettings.describe(),
+  'provider-key': id => aiSettings.providerKey(id),
+  update: aiSettings.update,
+  test: aiSettings.testModel,
   'reveal-settings-file': aiSettings.revealSettingsFile,
   'chat-current': aiSettings.chatCurrent
 })) {
@@ -218,6 +235,12 @@ function createWindow() {
     }
   });
 
+  mainWindow.on('close', event => {
+    if (process.platform === 'darwin' && framingBusy && !quitting) {
+      event.preventDefault();
+      mainWindow.hide();
+    }
+  });
   mainWindow.once('ready-to-show', () => {
     mainWindow.show();
   });
@@ -249,7 +272,7 @@ app.whenReady().then(() => {
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {
       createWindow();
-    }
+    } else if (mainWindow && !mainWindow.isDestroyed()) mainWindow.show();
   });
 });
 

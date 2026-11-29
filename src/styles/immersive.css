@@ -663,7 +663,6 @@ body:has(.ai-rail-button) {--rail-top:max(46px,calc(50dvh - 212px));}
 .expression-assistant footer {display:grid;grid-template-columns:repeat(3,1fr);}
 .expression-assistant button:disabled {color:#819094;background:#182125;border-color:#334047;}
 
-.expression-assistant .snapshot-actions {display:flex;justify-content:flex-end;}
 .snapshot-attachments {display:flex;flex-wrap:wrap;gap:4px;max-height:90px;overflow:auto;margin-bottom:6px;}
 .snapshot-attachments button,.sent-snapshot {font-size:12px;overflow-wrap:anywhere;}
 .sent-snapshot {display:block;margin-bottom:4px;}

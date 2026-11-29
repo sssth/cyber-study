@@ -1,0 +1,5 @@
+{
+  "snapshot": { "category": "summary", "provider": "deepseek", "model": "deepseek-flash" },
+  "expression": { "category": "operation", "provider": "deepseek", "model": "deepseek-flash" },
+  "framing": { "category": "operation", "provider": null, "model": null }
+}
