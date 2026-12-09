@@ -24,11 +24,8 @@ export function Cover({ book, children }) {
   const {url,crop} = useBookArtwork(book);
   return <span className="shelf-cover" style={{ '--cover-hue': coverHue(book) }}>{url ? <img style={cropStyle(crop)} src={url} alt=""/> : <><span className="cover-edition">{translate("i18n.cyberStudy")}</span><strong>{book.title}</strong><span className="cover-author">{book.author === '本地导入' ? '' : book.author}</span></>}{children}</span>;
 }
-export const shelfViews = [
-  ['all', 'i18n.allBooks'],
-  ...displayShelves.map(({ label }, index) => [String(index), label ?? String(index + 1)]),
-  ['excerpts', 'i18n.excerptsAndAnnotations']
-];
+import {shelfViews} from './shelfViews.js';
+export {shelfViews};
 
 export default function LibraryShelf({ books, visibleBooks, readerState, openBook, renameBook, removeBook, canDelete, busy, onViewChange, searchActive=false, searchQuery='', searchHits=[], initialShelfView='all' }) {
   const isPageBack = usePageBackMatcher();

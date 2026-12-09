@@ -66,6 +66,14 @@ function read() {
     team.framing = readJson(templateFile).framing;
     writeJson(roster,team);
   }
+  if (!Object.hasOwn(team,'guide')) {
+    team.guide = {...readJson(templateFile).guide,provider:team.snapshot?.provider ?? null,model:team.snapshot?.model ?? null};
+    writeJson(roster,team);
+  }
+  if (!Object.hasOwn(team,'usage')) {
+    team.usage = {...readJson(templateFile).usage, provider:team.snapshot?.provider ?? null, model:team.snapshot?.model ?? null};
+    writeJson(roster,team);
+  }
   if ('current' in root || 'employees' in root || !('availableModels' in root)) {
     root.availableModels = availableModels(root);
     delete root.employees;
@@ -165,18 +173,19 @@ function providerKey(provider, state = read()) {
   return entry?.apiKey?.trim() || (entry?.key && safeStorage.decryptString(Buffer.from(entry.key, 'base64'))) || '';
 }
 
-function request(state, target, messages, system, onText, image) {
+function request(state, target, messages, system, onText, image, employee, phase) {
   const key = providerKey(target.provider, state);
   if (!key) throw new Error('请在 AI 参数配置中填写该厂商的 API Key。');
-  return chat({ ...target, messages, system, image, apiKey:key }, fetch, onText);
+  const purpose = employee === 'guide' && ['route','answer'].includes(phase) ? 'guide-'+phase : employee ? 'chat' : 'model-test';
+  return chat({ ...target, messages, system, image, employee, purpose, apiKey:key }, fetch, onText);
 }
 
-function chatCurrent({messages, system, employee, image}, onText) {
+function chatCurrent({messages, system, employee, image, phase}, onText) {
   const state = read();
   const {assignments} = describe(state);
   const target = assignments[employee ?? 'snapshot'];
   if (!target) throw Error('请先为员工选择可用模型。');
-  return request(state, target, messages, system, onText, employee === 'framing' ? image : undefined);
+  return request(state, target, messages, system, onText, employee === 'framing' ? image : undefined, employee ?? 'snapshot', phase);
 }
 
 async function testModel(input) {

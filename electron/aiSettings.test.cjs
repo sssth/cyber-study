@@ -38,6 +38,13 @@ test('employee configuration, probe and chat share model resolution without expo
   assert.doesNotMatch(JSON.stringify(team),/test-key/);
   await service.chatCurrent({employee:'expression',messages});
   assert.deepEqual(calls.map(c=>c[0]),['custom','custom','default','default']);
+  const callsDir = path.join(dir, 'ai', 'calls');
+  const logged = fs.readdirSync(callsDir, {recursive:true}).filter(name => name.endsWith('.json'))
+    .map(name => JSON.parse(fs.readFileSync(path.join(callsDir,name))));
+  assert.equal(logged.length, 4);
+  assert.ok(logged.some(r => r.purpose === 'model-test' && r.employee === null));
+  assert.ok(logged.some(r => r.employee === 'snapshot' && r.model === 'default'));
+  assert.equal(logged.filter(r => r.employee === 'expression').length, 2);
   assert.equal(calls[1][1],'Bearer second-test-key');
   assert.deepEqual(JSON.parse(fs.readFileSync(file)).extra,{keep:true});
   assert.throws(()=>service.update({action:'assignment',employee:'expression',target:{...target,model:'unknown'}}));

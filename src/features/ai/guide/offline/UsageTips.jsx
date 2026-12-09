@@ -1,8 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { translate, useLanguage } from '../i18n/index.js';
-import manuscript from '../../使用建议.md?raw';
-import { parseUsageTips, usageTipAt } from './usageTips.js';
+import { translate, useLanguage } from '../../../../i18n/index.js';
+import { useGuideManuscript } from './useGuideManuscript.js';
+import { usageTipAt } from './usageTips.js';
+
+import {useEmployees,useEnabledEmployees} from '../../employees.jsx';
 
 const prefix = 'cyber-study.usage-tips.';
 function read(key) {
@@ -24,22 +26,15 @@ function frontPage(roomPage) {
 }
 
 export default function UsageTips({ enabled, paused, roomPage }) {
+  const employees = useEmployees();
+  const guideEnabled = useEnabledEmployees(employees).some(employee=>employee.id==='guide');
   const language = useLanguage();
-  const [pages, setPages] = useState(null);
+  const { pages } = useGuideManuscript();
   const [surface, setSurface] = useState({});
   const [expanded, setExpanded] = useState(() => read('expanded') !== 'false');
   const [step, setStep] = useState(0);
   const lastPage = useRef(null);
   const progress = useRef(new Map());
-  useEffect(() => {
-    let active = true;
-    const load = window.cyberStudy?.readUsageTips;
-    Promise.resolve(load ? load() : manuscript).catch(() => manuscript).then(text => {
-      if (active) setPages(parseUsageTips(text));
-    });
-    return () => { active = false; };
-  }, []);
-
   useLayoutEffect(() => {
     if (!enabled || paused) return;
     const sync = () => {
@@ -88,5 +83,6 @@ export default function UsageTips({ enabled, paused, roomPage }) {
         }}>{expanded ? '›' : '‹'}</button>
     </header>
     {expanded && <p aria-live="polite">{tip[language]}</p>}
+    {expanded && guideEnabled && <button className="usage-tip-guide" onClick={()=>window.dispatchEvent(new CustomEvent('cyber-ask-guide',{detail:{text:tip[language]}}))}>{translate('i18n.askGuide')}</button>}
   </aside>, host);
 }

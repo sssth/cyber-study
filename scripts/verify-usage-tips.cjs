@@ -22,7 +22,7 @@ app.whenReady().then(async () => {
     await run(buttons + ".find(b => b.textContent === '影碟机').click()");
   }
   const tipText = "document.querySelector('.usage-tip p')?.textContent";
-  const url = 'http://127.0.0.1:5173/tests/ui/usage-tips.html';
+  const url = new URL('/tests/ui/usage-tips.html', process.env.STUDY_TEST_URL || 'http://127.0.0.1:5173').href;
   await win.loadURL(url);
   await wait("document.querySelector('.usage-tip') && document.querySelector('.interaction-menu > button')");
   await openFilm();
@@ -83,7 +83,7 @@ app.whenReady().then(async () => {
     await run("document.dispatchEvent(new PointerEvent('pointermove', {clientX: 40, clientY: 40}))");
     await wait(hidden);
   }
-  const fixtures = 'http://127.0.0.1:5173/tests/ui/';
+  const fixtures = new URL('.', url).href;
   await win.loadURL(fixtures + 'content-interactions.html?feature=typewriter');
   await wait("!!document.querySelector('.copying-work-card')");
   await click('.copying-work-card');

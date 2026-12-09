@@ -1,5 +1,27 @@
 {
-  "snapshot": { "category": "summary", "provider": "deepseek", "model": "deepseek-flash" },
-  "expression": { "category": "operation", "provider": "deepseek", "model": "deepseek-flash" },
-  "framing": { "category": "operation", "provider": null, "model": null }
+  "snapshot": {
+    "category": "summary",
+    "provider": "deepseek",
+    "model": "deepseek-flash"
+  },
+  "expression": {
+    "category": "operation",
+    "provider": "deepseek",
+    "model": "deepseek-flash"
+  },
+  "framing": {
+    "category": "operation",
+    "provider": null,
+    "model": null
+  },
+  "guide": {
+    "category": "suggestion",
+    "provider": "deepseek",
+    "model": "deepseek-flash"
+  },
+  "usage": {
+    "category": "management",
+    "provider": "deepseek",
+    "model": "deepseek-flash"
+  }
 }

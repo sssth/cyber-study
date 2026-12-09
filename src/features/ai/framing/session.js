@@ -48,6 +48,12 @@ async function process(batch,items) {
   } finally { await finish(batch); }
 }
 
+export async function clearHistory() {
+  if (busy) return;
+  busy=true;publish();
+  try { await window.cyberStudy?.ai?.framingFinished?.(null);latest=null; }
+  finally {busy=false;publish();}
+}
 export function send(request,pictures) {
   if (busy || !pictures.length || !request.trim()) return;
   const batch = {request,id:crypto.randomUUID(),items:pictures.map(pic=>({pic,state:'pending'}))};

@@ -54,3 +54,6 @@ __pycache__/
 
 /src/features/ai/team.json
 /src/features/ai/team.json.pending
+
+# DH2027 会议投稿（双盲评审期间不公开）
+DH2027 投稿/

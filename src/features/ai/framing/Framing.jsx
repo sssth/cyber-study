@@ -1,8 +1,11 @@
+import WorkspaceClear from '../WorkspaceClear.jsx';
+import {useContext} from 'react';
+import {EmployeeDescription} from '../EmployeeDescription.js';
 import {useEffect,useState,useSyncExternalStore} from 'react';
 import {translate as t} from '../../../i18n/index.js';
 import {currentResultInput} from '../../../results/activeResults.js';
 import {picturesFor} from './pictures.js';
-import {history,isBusy,subscribe,restoreHistory,send,replay} from './session.js';
+import {history,isBusy,subscribe,restoreHistory,send,replay,clearHistory} from './session.js';
 
 import {matchesShortcut,defaultChatKeys} from '../../../data/shortcuts.js';
 
@@ -10,6 +13,7 @@ export default function Framing({open,shortcuts}) {
   return open ? <Panel shortcuts={shortcuts}/> : null;
 }
 function Panel({shortcuts}) {
+  const introduction = useContext(EmployeeDescription);
   const [entities] = useState(()=>{
     const input = currentResultInput('framing');
     if (!input || input.blocked || input.loading || input.plain) return [];
@@ -50,7 +54,7 @@ function Panel({shortcuts}) {
       e.preventDefault();
       if (canSend) send(request.trim(),pictures);
     }}>
-      <textarea rows={3} aria-label={t('frame.request')} placeholder={t('frame.request')} value={request}
+      <textarea rows={3} aria-label={t('frame.request')} placeholder={introduction ?? t('frame.request')} value={request}
         readOnly={busy} onChange={e=>setRequest(e.target.value)} onKeyDown={e=>{
           if (!e.nativeEvent.isComposing && e.keyCode!==229 && matchesShortcut(e,shortcuts?.sendMessage??defaultChatKeys.sendMessage)) {
             e.preventDefault();e.stopPropagation();e.currentTarget.form.requestSubmit();
@@ -60,6 +64,9 @@ function Panel({shortcuts}) {
         <button type="submit" disabled={!canSend}>{t('i18n.expressionSend')}</button>
         <button type="button" disabled={busy || !count('applied')} onClick={()=>replay(batch,true)}>{t('frame.undo')}</button>
         <button type="button" disabled={busy || !count('undone')} onClick={()=>replay(batch,false)}>{t('i18n.expressionApply')}</button>
+        <WorkspaceClear disabled={busy || !(batch || request || error)} onClick={async()=>{
+          try {await clearHistory();setRequest('');setError('');} catch(err){setError(err.message);}
+        }}/>
       </footer>
     </form>
   </div>;

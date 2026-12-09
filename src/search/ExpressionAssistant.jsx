@@ -1,3 +1,7 @@
+import WorkspaceClear from '../features/ai/WorkspaceClear.jsx';
+import {InEmployeeWorkspace} from '../features/ai/WorkspaceClear.jsx';
+import {useContext} from 'react';
+import {EmployeeDescription} from '../features/ai/EmployeeDescription.js';
 import {useEffect,useRef,useState} from 'react';
 import {translate as t} from '../i18n/index.js';
 import {getScope} from './searchStore.js';
@@ -7,6 +11,8 @@ import {snapshotPrompt} from '../data/snapshotPrompt.js';
 import system from './expressionPrompt.txt?raw';
 
 export default function AssistantConversation({general,scopeId,targetScope,open,onClose,shortcuts}){
+  const inWorkspace = useContext(InEmployeeWorkspace);
+  const introduction = useContext(EmployeeDescription);
  const [draft,setDraft]=useState(''),[turns,setTurns]=useState([]),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const [files,setFiles]=useState([]);
  useEffect(()=>{
@@ -82,7 +88,7 @@ export default function AssistantConversation({general,scopeId,targetScope,open,
      {general&&files.length>0&&<div className="snapshot-attachments" aria-label={t('i18n.snapshotFiles')}>{files.map(name=>
        <button type="button" disabled={busy} key={name} aria-label={t('i18n.removeAttachment',name)} onClick={()=>setFiles(items=>items.filter(file=>file!==name))}>{name} ×</button>
      )}</div>}
-     <textarea ref={input} aria-label={description} placeholder={description} rows={3}
+     <textarea ref={input} aria-label={description} placeholder={introduction ?? description} rows={3}
      readOnly={busy} value={draft} onChange={e=>setDraft(e.target.value)}
      onKeyDown={e=>{
        if(e.nativeEvent.isComposing||e.keyCode===229)return;
@@ -90,8 +96,9 @@ export default function AssistantConversation({general,scopeId,targetScope,open,
      }}/>
      <footer className={general?'snapshot-actions':undefined}>
        <button type="submit" disabled={busy||(!draft.trim()&&!(general&&files.length))}>{t(busy?(general?'i18n.replying':'i18n.expressionPending'):'i18n.expressionSend')}</button>
-       {!general&&<><button type="button" onClick={reset}>{t('i18n.aiReset')}</button>
+       {!general&&<>{!inWorkspace && <button type="button" onClick={reset}>{t('i18n.aiReset')}</button>}
        <button type="button" disabled={busy||Boolean(error)||Boolean(draft.trim())||!turns.at(-1)?.reply.query} onClick={apply}>{t(targetScope?(copied?'i18n.aiCopied':'i18n.aiCopyQuery'):'i18n.expressionApply')}</button></>}
+       <WorkspaceClear onClick={reset} disabled={busy || !(draft || turns.length || error)}/>
      </footer>
    </form>
  </>;

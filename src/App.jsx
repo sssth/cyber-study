@@ -8,7 +8,7 @@ import CrystalChat from './features/CrystalChat.jsx';
 import ResultApplications from './resultApplications/ResultApplications.jsx';
 import BulkEntityCommands from './entities/BulkEntityCommands.jsx';
 import useMenuSwitch from './ui/useMenuSwitch.js';
-import UsageTips from './ui/UsageTips.jsx';
+import UsageTips from './features/ai/guide/offline/UsageTips.jsx';
 import AIWindow from './ui/AIWindow.jsx';
 import CommandToolbar from './features/CommandToolbar.jsx';
 import ContentCommands, { ContentCommand } from './features/ContentCommands.jsx';
@@ -369,7 +369,7 @@ function Study({ shortcuts, setShortcuts }) {
         </div>
       )}
 
-      <CrystalChat open={activeFeature === 'crystal'} shortcuts={shortcuts} onClose={closeFeature} />
+      <CrystalChat open={activeFeature === 'crystal'} onClose={closeFeature} />
       <BulkEntityCommands shortcuts={shortcuts} projection={mapOpen} viewKey={searchView}
         disabled={manualOpen || shortcutsOpen || graphicsOpen || calibration || activeFeature === 'crystal'}
         books={importedBooks} updateBooks={updateBooks} removeBook={removeBook}/>
@@ -380,7 +380,7 @@ function Study({ shortcuts, setShortcuts }) {
       <UnifiedSearch viewKey={searchView} shortcuts={shortcuts} disabled={contentCommandsDisabled}/>
       <UsageTips enabled={tipsEnabled} paused={Boolean(menuOpen || manualOpen || calibration || !sceneSettled && !readerOpen && !activeFeature)}
         roomPage={!readerOpen && !activeFeature && 'room'} />
-      <AIWindow viewKey={searchView} shortcuts={shortcuts} showLauncher={aiRailEnabled&&!menuOpen&&!manualOpen&&!shortcutsOpen&&!graphicsOpen&&!calibration}/>
+      <AIWindow bookCount={importedBooks.length} viewKey={searchView} shortcuts={shortcuts} showLauncher={aiRailEnabled&&!menuOpen&&!manualOpen&&!shortcutsOpen&&!graphicsOpen&&!calibration}/>
       {showCommandToolbar && <CommandToolbar shortcuts={shortcuts} />}
       <GlobalSearch books={importedBooks} enabled={!readerOpen&&!activeFeature&&!manualOpen&&!shortcutsOpen&&!graphicsOpen&&!calibration} onOpen={openGlobalResult}/>
       <ContentRelationshipPanel books={importedBooks} onNavigate={visitRelation} />

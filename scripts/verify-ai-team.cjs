@@ -44,10 +44,31 @@ app.whenReady().then(async () => {
     };
     true;
   }`);
+  async function checkCenter(selector,vertical=false) {
+    const offset = await run(`(()=>{const r=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();return [r.x+r.width/2-innerWidth/2,r.y+r.height/2-innerHeight/2]})()`);
+    if (Math.abs(offset[0])>1 || (vertical && Math.abs(offset[1])>1)) throw Error(selector+' center offset '+offset);
+  }
+  await checkCenter('.ai-roster',true);
+  await run("[...document.querySelectorAll('.employee-entry')].find(b=>b.querySelector('strong').textContent==='书房向导').click()");
+  await wait("document.querySelector('.employee-detail')?.textContent.includes('展示书架') && !document.querySelector('.crystal-workspace textarea')");
+  await click('.employee-detail-back');
+  const rosterTop = await run("document.querySelector('.ai-roster h3').getBoundingClientRect().top");
   await click('.display-menu-toggle');
   await wait("document.querySelector('.globe-mode-switch button').checkVisibility()");
+  await wait("document.querySelector('.ai-roster section').getBoundingClientRect().left >= document.querySelector('.globe-mode-switch').getBoundingClientRect().right");
+  if (await run("document.querySelector('.ai-roster h3').getBoundingClientRect().top") !== rosterTop) throw Error('Employee groups moved');
+  await wait("getComputedStyle(document.querySelector('.ai-roster')).gridTemplateColumns.split(' ').length===2 && getComputedStyle(document.querySelector('.ai-roster')).gridTemplateRows.split(' ').length===2");
+  await checkCenter('.ai-roster',true);
+  await click('.avatar-trigger');
+  await click('.avatar-options button:last-child');
+  await wait("localStorage.getItem('cyber-study.employee-avatar.expression')==='bear'");
   await click('.globe-mode-switch button:nth-child(2)');
   await wait("document.querySelector('.provider-grid input[type=password]')?.value === 'saved-fixture'");
+  await wait("document.querySelector('.provider-grid article').getBoundingClientRect().left >= document.querySelector('.globe-mode-switch').getBoundingClientRect().right");
+  await checkCenter('.employee-settings');
+  await click('.display-menu-toggle');
+  await checkCenter('.employee-settings');
+  await click('.display-menu-toggle');
   await click('.provider-key button');
   await wait("document.querySelector('.provider-key input[type=text]')?.value === 'saved-fixture'");
   await click('.provider-key button');
@@ -102,22 +123,61 @@ app.whenReady().then(async () => {
   await wait("document.querySelector('.employee-assignment select')?.selectedIndex === 1");
   await click('.globe-mode-switch button');
   await click('.ai-roster section:nth-child(2) input');
-  await click('.ai-roster .employee-entry');
-  await wait("document.querySelector('.crystal-targets')");
-  await click('.crystal-pages button:nth-child(2)');
-  await wait("document.querySelector('.crystal-composer')");
-  await click('.crystal-pages button');
+  for (const name of ['快照总结','检索转换','图片裁切','书房向导','用量统计']) {
+    await run(`[...document.querySelectorAll('.employee-entry')].find(b=>b.querySelector('strong').textContent===${JSON.stringify(name)}).click()`);
+    await wait("document.querySelectorAll('.employee-detail dd').length===4 && !document.querySelector('.ai-roster,.crystal-workspace textarea')");
+    await click('.employee-detail-back');
+    await wait("!!document.querySelector('.ai-roster')");
+  }
   await click('.feature-overlay .display-close');
   await shortcut();
-  await wait("document.querySelector('.expression-assistant:not([hidden]) .ai-modes')?.children.length === 2");
+  await wait("document.querySelector('.expression-assistant:not([hidden]) .ai-modes')?.children.length === 4");
   await run("localStorage.removeItem('cyber-study.ai-employee.snapshot');window.dispatchEvent(new Event('ai-roster-changed'))");
-  await wait("document.querySelectorAll('.ai-modes button').length===3");
+  await wait("document.querySelectorAll('.ai-modes button').length===5");
+  await run("[...document.querySelectorAll('.ai-modes button')].find(b=>b.textContent==='用量统计').click()");
+  await wait("document.querySelector('textarea[placeholder*=token]')");
+  await run(`{
+    window.cyberStudy.ai.usageReport=async()=>({answer:'测试汇总',plan:{group:'employee'},
+      table:{from:null,until:'2026-12-04T12:00:00Z',rowCount:1,fields:['groupValue','calls'],
+      rows:[{groupValue:'guide',calls:2}],totals:{complete:1,calls:2}}});
+    const field=document.querySelector('textarea[placeholder*=token]');
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(field,'这周呢？');
+    field.dispatchEvent(new Event('input',{bubbles:true}));
+  }`);
+  await click('.expression-assistant .crystal-expression footer button');
+  await wait("document.querySelector('.usage-report tbody')?.textContent.includes('书房向导2')");
+  await run("[...document.querySelectorAll('.ai-modes button')].find(b=>b.textContent==='书房向导').click()");
+  await wait("document.querySelector('.study-guide textarea')");
+  await run(`{
+    window.guideCalls=0;
+    window.cyberStudy.ai.chatCurrent=async input=>{
+      const ctx=JSON.parse(input.messages[0].content);
+      if(input.employee!=='guide'||!ctx.question) throw Error('Invalid guide request');
+      window.guideCalls++;
+      if(window.guideCalls===1) {
+        if(!ctx.catalog.includes('library.views') || ctx.evidence) throw Error('Invalid routing request');
+        return {content:JSON.stringify({read:['library.views'],clarify:null})};
+      }
+      if(!ctx.evidence.some(e=>e.path.endsWith('shelfViews.js')) || !ctx.live.libraryViews.length || ctx.catalog) throw Error('Invalid evidence');
+      return {content:'向导测试回答'};
+    };
+    const field=document.querySelector('.study-guide textarea');
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(field,'书架首页有哪些页面？');
+    field.dispatchEvent(new Event('input',{bubbles:true}));
+  }`);
+  await click('.study-guide footer button');
+  await wait("window.guideCalls===2 && document.querySelector('.study-guide [role=log]').textContent.includes('向导测试回答')");
   await click('.ai-modes button:first-child');
   await wait("!!document.querySelector('.snapshot-actions')");
   const bounds = "JSON.stringify(document.querySelector('.expression-assistant textarea').getBoundingClientRect().toJSON())";
   const originalBounds = await run(bounds);
   const sendBounds = "JSON.stringify(document.querySelector('.expression-assistant footer button').getBoundingClientRect().toJSON())";
   const snapshotSend = await run(sendBounds);
+  for (const employee of ['用量统计','书房向导','检索转换']) {
+    await run(`[...document.querySelectorAll('.ai-modes button')].find(b=>b.textContent===${JSON.stringify(employee)}).click()`);
+    await wait("!!document.querySelector('.expression-assistant textarea')");
+    if (await run(bounds)!==originalBounds || await run(sendBounds)!==snapshotSend) throw Error(employee+' composer alignment');
+  }
   // Drive the quick employee against a frozen mixed result set and a fake vision model.
   await run(`(async()=>{
     const {registerResultSource}=await import('/src/results/activeResults.js');

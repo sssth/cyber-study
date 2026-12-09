@@ -1,3 +1,4 @@
+import WorkspaceClear from './ai/WorkspaceClear.jsx';
 import {createPortal} from 'react-dom';
 import { translate, translateError } from '../i18n/index.js';
 import { useState, useRef, useEffect } from 'react';
@@ -124,7 +125,6 @@ export default function SnapshotWorkspace({ open, host, shortcuts = defaultChatK
     <div className="crystal-chat" onDragOver={event=>{if(event.dataTransfer.types.includes(dragType)){event.preventDefault();event.dataTransfer.dropEffect='copy';}}} onDrop={event=>{if(event.dataTransfer.types.includes(dragType)){event.preventDefault();attach(event.dataTransfer.getData(dragType));}}}>
         <div className="crystal-tools">
           {ai?.revealSettingsFile && <button type="button" onClick={revealSettings}>{translate("i18n.showAiSettingsFile")}</button>}
-          <button type="button" disabled={busy || !messages.length} onClick={() => { setMessages([]); setError(''); }}>{translate("i18n.clearChat")}</button>
         </div>
       <div className="crystal-log" role="log" aria-label={translate("i18n.chatHistory")} ref={log}>
         {messages.map((m, i) => <p key={i} data-role={m.role} aria-label={m.role === 'user' ? translate("i18n.you") : 'AI'}>{m.text === undefined ? m.content : [m.text, ...m.attachments.map(name => translate("i18n.attachedSnapshot", name))].join("\n")}</p>)}
@@ -137,10 +137,9 @@ export default function SnapshotWorkspace({ open, host, shortcuts = defaultChatK
         </div>}
         {error && <small role="status">{translateError(error)}</small>}
         <div className="crystal-composer">
-          <span className="crystal-model" aria-label={translate("i18n.chatModel")} title={current?.model}>{current?.model || '—'}</span>
-          <textarea rows="1" aria-label={translate("i18n.message")} placeholder={translate("i18n.typeAMessage")} value={draft} readOnly={busy} onChange={e => setDraft(e.target.value)}
+          <textarea rows="3" aria-label={translate("i18n.message")} placeholder={translate("i18n.employee.snapshot.description")} value={draft} readOnly={busy} onChange={e => setDraft(e.target.value)}
           onKeyDown={composerKeyDown} />
-          <button disabled={!canSend} aria-describedby={setupMessage ? "crystal-setup-message" : undefined}>{translate("i18n.send")}</button></div>
+          <footer><button disabled={!canSend} aria-describedby={setupMessage ? "crystal-setup-message" : undefined}>{translate("i18n.send")}</button><WorkspaceClear disabled={busy || !(messages.length || draft || error || attachments.length)} onClick={()=>{setMessages([]);setDraft('');setAttachments([]);setError('');}}/></footer></div>
       </form>
     </div></div>, host);
 }

@@ -1,79 +1,9 @@
-import { translate } from '../i18n/index.js';
+import {translate} from '../i18n/index.js';
+import {manualSections} from './manualSections.js';
+
 export default function ManualOverview() {
-  return <>
-    <section>
-      <h3>{translate("i18n.library")}</h3>
-      <ul>
-        <li>{translate("i18n.allBooksListsYourEntireCollectionImport")}</li>
-        <li>{translate("i18n.arrangeTheDisplayShelfBySelectingBooks")}</li>
-        <li>{translate("i18n.excerptsAnnotationsStoresWhatYouSaveWhile")}</li>
-      </ul>
-    </section>
-    <section>
-      <h3>{translate("i18n.recordPlayer")}</h3>
-      <ul>
-        <li>{translate("i18n.playbackLetsYouSelectPlaylistsAndTracks")}</li>
-        <li>{translate("i18n.playlistsListsAllPlaylistsAndTracksConnect")}</li>
-      </ul>
-    </section>
-    <section>
-      <h3>{translate("i18n.discPlayer")}</h3>
-      <ul><li>{translate("i18n.addFilmsToYourStudyUsingA")}</li></ul>
-    </section>
-    <section>
-      <h3>{translate("i18n.journal")}</h3>
-      <ul>
-        <li>{translate("i18n.todaySEntryIsWhereYouRecord")}</li>
-        <li>{translate("i18n.readingModeLetsYouBrowsePastDiary")}</li>
-      </ul>
-    </section>
-    <section>
-      <h3>{translate("i18n.memoBoard")}</h3>
-      <ul>
-        <li>{translate("i18n.theMemoBoardShowsNotesAndTo")}</li>
-        <li>{translate("i18n.useNotesToJotDownIdeas")}</li>
-        <li>{translate("i18n.useToDosToMakePlansAnd")}</li>
-      </ul>
-    </section>
-    <section>
-      <h3>{translate("i18n.globe")}</h3>
-      <ul>
-        <li>{translate("i18n.in3dViewSpinTheGlobeAnd")}</li>
-        <li>{translate("i18n.createAndOrganizeEntriesUnderMemoryPins")}</li>
-        <li>{translate("i18n.groupMemoryPinsFromTheSameTrip")}</li>
-      </ul>
-    </section>
-    <section>
-      <h3>{translate("i18n.typewriter")}</h3>
-      <ul>
-        <li>{translate("i18n.chooseAChapterFromABookOr")}</li>
-      </ul>
-    </section>
-    <section>
-      <h3>{translate("i18n.aiChat")}</h3>
-      <ul>
-        <li>{translate("i18n.chooseAnAiModelAndStartA")}</li>
-        <li>{translate("i18n.attachSnapshotsOfItemsToTheConversation")}</li>
-      </ul>
-    </section>
-    <section>
-      <h3>{translate("i18n.knowledgeBase")}</h3>
-      <ul>
-        <li>{translate("i18n.allItemsListsTheItemsFromAcross")}</li>
-        <li>{translate("i18n.theRelationshipGraphShowsTheLinksBetween")}</li>
-      </ul>
-    </section>
-    <section>
-      <h3>{translate("i18n.pet")}</h3>
-      <ul>
-        <li>{translate("i18n.clickTheCatToSeeItsMood")}</li>
-      </ul>
-    </section>
-    <section>
-      <h3>{translate("i18n.plant")}</h3>
-      <ul>
-        <li>{translate("i18n.clickThePlantToSeeItsMoisture")}</li>
-      </ul>
-    </section>
-  </>;
+  return manualSections.map(({title,lines})=><section key={title}>
+    <h3>{translate(title)}</h3>
+    <ul>{lines.map(line=><li key={line}>{translate(line)}</li>)}</ul>
+  </section>);
 }

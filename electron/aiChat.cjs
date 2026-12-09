@@ -12,7 +12,7 @@ function listProviders() {
 }
 
 // messages 包含按时间排列的 user / assistant 文本，最后一条为本次提问。
-async function chat(input, request = fetch, onText) {
+async function chat(input, request = fetch, onText, usageDirectory) {
   const { provider, model, apiKey, messages, system = '' } = input || {};
   const config = providers.get(provider);
   if (!config) throw new Error('请选择支持的 AI 厂商。');
@@ -46,7 +46,22 @@ async function chat(input, request = fetch, onText) {
     if (system) history.unshift({ role: 'system', content: system });
   }
 
-  if (onText) body.stream = true;
+  if (onText) {
+    body.stream = true;
+    if (['openai', 'deepseek', 'gemini', 'kimi'].includes(provider)) body.stream_options = { include_usage: true };
+  }
+  const call = require('./aiUsage.cjs').beginCall(input, usageDirectory);
+  let status = 'failed';
+  try {
+    const reply = await send(provider, config, headers, body, request, onText, call);
+    status = 'completed';
+    return reply;
+  } finally {
+    call.finish(status);
+  }
+}
+
+async function send(provider, config, headers, body, request, onText, call) {
   let response, data;
   try {
     response = await request(config.url, {
@@ -64,7 +79,8 @@ async function chat(input, request = fetch, onText) {
       403: '请检查账户权限', 404: '请检查模型 ID', 429: '请检查额度或稍后重试' };
     throw new Error(config.name + ' 请求失败（' + response.status + '），' + (hints[response.status] || '请稍后重试') + '。');
   }
-  if (onText) return require('./aiStream.cjs').readReply(response.body, onText);
+  if (onText) return require('./aiStream.cjs').readReply(response.body, onText, call.observe);
+  call.observe(data?.usage);
   const text = provider === 'claude'
     ? data?.content?.filter(part => part.type === 'text').map(part => part.text).join('')
     : data?.choices?.[0]?.message?.content;

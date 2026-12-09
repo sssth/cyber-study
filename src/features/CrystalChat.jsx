@@ -1,56 +1,64 @@
-import {createPortal} from 'react-dom';
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {translate as t} from '../i18n/index.js';
 import {FeaturePanel} from './ui.jsx';
 import {categories, useEmployees, setEmployeeEnabled, useEnabledEmployees} from './ai/employees.jsx';
+import {AvatarPicker,EmployeeAvatar} from './ai/EmployeeAvatar.jsx';
 import AISettings from './ai/AISettings.jsx';
 import './crystalChat.css';
 
-export default function CrystalChat({open, onClose, shortcuts}) {
+export default function CrystalChat({open, onClose}) {
   const [selected, select] = useState(null);
   const [config, setConfig] = useState(false);
   const employees = useEmployees();
   const enabled = useEnabledEmployees(employees);
   useEffect(() => { if (!open) {select(null); setConfig(false); } }, [open]);
-  const [host, setHost] = useState(null);
+  const heading = useRef(null);
+  const origin = useRef(null);
+  const employee = employees.find(item=>item.id===selected);
+  useEffect(()=>{
+    if (selected) heading.current?.focus();
+    else if (open && origin.current) document.getElementById('employee-entry-'+origin.current)?.focus();
+    if (!selected) origin.current=null;
+  },[selected,open]);
   const back = selected ? () => select(null) : config ? () => setConfig(false) : onClose;
   return <>
-    {open && <FeaturePanel hasMenu scopeId="crystal" title="i18n.aiTeam" onBack={back} onClose={onClose}>
+    {open && <FeaturePanel hasMenu scopeId="crystal" tipPage={config ? 'ai-settings' : 'crystal'} title="i18n.aiTeam" onBack={back} onClose={onClose}>
     <nav className="globe-mode-switch" aria-label={t('i18n.aiTeam')}>
       <button aria-pressed={!config} onClick={()=>{select(null);setConfig(false);}}>{t('i18n.aiOverview')}</button>
       <button aria-pressed={config} onClick={()=>{select(null);setConfig(true);}}>{t('i18n.aiConfig')}</button>
     </nav>
     <div className="crystal-workspace">
-      {selected && <nav className="crystal-pages">
-        <button onClick={back}>‹ {t('i18n.aiOverview')}</button>
-        {employees.map(employee => <button key={employee.id} aria-pressed={employee === selected}
-          onClick={() => select(employee)}>{t('i18n.employee.' + employee.id)}</button>)}
-      </nav>}
       {config && <AISettings employees={employees}/>}
-      {!selected && !config && <div className="ai-roster">{categories.map(([category, color]) => {
+      {employee && <article className="employee-detail" aria-labelledby="employee-title" style={{'--category-color':categories.find(([id])=>id===employee.category)?.[1]}}>
+        <button className="employee-detail-back" onClick={back}>‹ {t('i18n.aiOverview')}</button>
+        <header><EmployeeAvatar employee={employee}/><div><small>{t('i18n.employee.'+employee.category)}</small>
+          <h2 id="employee-title" tabIndex={-1} ref={heading}>{t('i18n.employee.'+selected)}</h2></div></header>
+        <dl>{['purpose','where','example','result'].map(field=><div key={field}>
+          <dt>{t('employeeDetail.'+field)}</dt>
+          <dd>{t('employeeDetail.'+selected+'.'+field)}</dd>
+        </div>)}</dl>
+      </article>}
+      {!config && !employee && <div className="ai-roster">{categories.map(([category, color]) => {
         const members = employees.filter(employee => employee.category === category);
         return <section key={category} style={{'--category-color':color}}>
           <h3>{t('i18n.employee.' + category)}</h3>
+          <div className="employee-list">
           {members.map(employee => <article key={employee.id}>
-            <button className="employee-entry" onClick={() => select(employee)}>
+            <AvatarPicker employee={employee}/>
+            <button className="employee-entry" id={'employee-entry-'+employee.id}
+              onClick={() => {origin.current=employee.id;select(employee.id);}}>
               <strong>{t('i18n.employee.' + employee.id)}</strong>
-              <span>{t('i18n.employee.' + employee.id + '.description')}</span>
             </button>
-            <label><input type="checkbox" checked={enabled.includes(employee)}
+            <label className="employee-switch"><input type="checkbox" checked={enabled.includes(employee)}
               aria-label={t('i18n.employee.' + employee.id) + ' · ' + t('i18n.quickEnabled')}
               onChange={event => setEmployeeEnabled(employee.id, event.target.checked)}/>
-              {t('i18n.quickEnabled')}</label>
+            </label>
           </article>)}
           {!members.length && <p>{t('i18n.noEmployees')}</p>}
+          </div>
         </section>;
       })}</div>}
-      {selected && <div className="employee-workspace" ref={setHost}/>}
     </div>
     </FeaturePanel>}
-    {employees.map(({id, Workspace, keepSession}) => {
-      const active = open && selected?.id === id && !!host;
-      if (keepSession) return <Workspace key={id} open={active} host={host} shortcuts={shortcuts}/>;
-      return active && createPortal(<Workspace open shortcuts={shortcuts}/>, host, id);
-    })}
   </>;
 }

@@ -16,6 +16,7 @@ contextBridge.exposeInMainWorld('cyberStudy', {
     read: name=>ipcRenderer.invoke('snapshots:read',name)
   },
   ai: {
+    usageReport: input => ipcRenderer.invoke('ai:usage-report',input),
     framingHistory: () => ipcRenderer.invoke('ai:framing-history'),
     framingActive: batch => ipcRenderer.invoke('ai:framing-active',batch),
     framingFinished: batch => ipcRenderer.invoke('ai:framing-finished',batch),

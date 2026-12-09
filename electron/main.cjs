@@ -24,7 +24,7 @@ registerAudioScheme();
 let mainWindow = null;
 ipcMain.handle('ui:read-usage-tips', async event => {
   if (event.sender !== mainWindow?.webContents || event.senderFrame !== event.sender.mainFrame) throw Error('Unavailable');
-  return require('node:fs/promises').readFile(path.join(app.getAppPath(), '使用建议.md'), 'utf8');
+  return require('node:fs/promises').readFile(path.join(app.getAppPath(), 'src/features/ai/guide/offline/使用建议.md'), 'utf8');
 });
 ipcMain.on('ui:set-language', (event, language) => {
   if (event.sender === mainWindow?.webContents && event.senderFrame === event.sender.mainFrame) {
@@ -54,6 +54,11 @@ let framingHistory = null;
 let framingBusy = false, quitting = false;
 app.on('before-quit', () => { quitting = true; });
 for (const [action, handler] of Object.entries({
+  'usage-report': input => {
+    const labels = require(input.language === 'en' ? './i18n/en.json' : './i18n/zh-CN.json');
+    const names = Object.fromEntries(aiSettings.describe().roster.map(({id}) => [id,labels['i18n.employee.'+id] ?? id]));
+    return require('./aiUsageReport.cjs').report(input,{root:app.getPath('userData'),chat:aiSettings.chatCurrent,names});
+  },
   'framing-history': () => framingHistory,
   'framing-active': batch => { if (batch) framingHistory = batch; framingBusy = true; },
   'framing-finished': batch => { framingHistory = batch; framingBusy = false; },

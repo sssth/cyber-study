@@ -169,7 +169,8 @@ async function main() {
   await fs.copyFile(path.join(projectRoot,teamTemplate),path.join(appPayloadDir,teamTemplate));
   await fs.copyFile(path.join(projectRoot, 'ai-settings.example.json'), path.join(appPayloadDir, 'ai-settings.example.json'));
   await fs.copyFile(path.join(projectRoot, 'package.json'), path.join(appPayloadDir, 'package.json'));
-  await fs.copyFile(path.join(projectRoot, '使用建议.md'), path.join(appPayloadDir, '使用建议.md'));
+  const guideTips = 'src/features/ai/guide/offline/使用建议.md';
+  await copyTo(path.join(projectRoot, guideTips), path.join(appPayloadDir, guideTips));
   await copyTo(path.join(projectRoot, 'dist'), path.join(appPayloadDir, 'dist'));
   await copyTo(path.join(projectRoot, 'electron'), path.join(appPayloadDir, 'electron'));
   const regionDir = 'assets/geography/runtime/regions';

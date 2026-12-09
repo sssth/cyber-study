@@ -1,7 +1,7 @@
 const { Readable } = require('node:stream');
 const { createInterface } = require('node:readline');
 
-async function readReply(body, onText) {
+async function readReply(body, onText, observeUsage) {
   const stream = Readable.fromWeb(body);
   const lines = createInterface({ input: stream, crlfDelay: Infinity });
   let payload = [], text = '', finished = false;
@@ -11,6 +11,8 @@ async function readReply(body, onText) {
     if (!raw) return false;
     if (raw.trim() === '[DONE]') return true;
     const chunk = JSON.parse(raw);
+    if (chunk.type === 'message_start') observeUsage?.(chunk.message?.usage, true);
+    else observeUsage?.(chunk.usage);
     if (chunk.error || chunk.type === 'error') throw Error('模型回复中断，请重试。');
     if (chunk.type === 'message_stop') return true;
     const choice = chunk.choices?.[0];

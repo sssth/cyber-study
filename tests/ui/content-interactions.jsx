@@ -1,4 +1,4 @@
-import UsageTips from '../../src/ui/UsageTips.jsx';
+import UsageTips from '../../src/features/ai/guide/offline/UsageTips.jsx';
 import TypewriterPanel from '../../src/features/typewriter/TypewriterPanel.jsx';
 import DiaryPanel from '../../src/features/diary/DiaryPanel.jsx';
 import MemoBoard from '../../src/features/memo/MemoBoard.jsx';

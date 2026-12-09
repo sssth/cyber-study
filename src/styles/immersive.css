@@ -460,7 +460,6 @@ body:has(dialog.edit-sidebar[open], .edit-sidebar:not(dialog)) .reader-library {
 :root {
   --rail-top: max(8px, calc(50dvh - 212px));
   --rail-slot: min(264px, 58dvh);
-  --tips-top: calc(var(--rail-top) + var(--rail-slot) + 8px);
 }
 .command-toolbar {
   position: fixed;
@@ -581,6 +580,7 @@ body[data-item-editing] .catalog-column h3 { cursor: grab; user-select: none; }
 }
 
 .usage-tip {
+  --tips-top: calc(var(--rail-top) + var(--rail-slot) + 8px);
   position: fixed;
   z-index: 10001;
   top: var(--tips-top);
@@ -601,7 +601,7 @@ body[data-item-editing] .catalog-column h3 { cursor: grab; user-select: none; }
 .usage-tip header strong { margin: 0 auto 0 7px; }
 .usage-tip[data-expanded="false"] { width: var(--command-toolbar-width); }
 .usage-tip button.usage-tip-toggle { width: calc(var(--command-toolbar-width) - 10px); }
-.usage-tip button.usage-tip-next { width: auto; font-size: 12px; }
+.usage-tip button.usage-tip-next, .usage-tip button.usage-tip-guide { width: auto; font-size: 12px; }
 .usage-tip button {
   width: 28px; min-height: 28px; padding: 0; border: 0; border-radius: 4px;
   background: transparent; color: inherit; cursor: pointer; font-size: 19px;
@@ -655,11 +655,15 @@ body:has(.ai-rail-button) {--rail-top:max(46px,calc(50dvh - 212px));}
   min-width:min(260px,90vw); min-height:min(245px,72dvh); max-width:calc(100vw - var(--ai-left)); max-height:88dvh;
   resize:both; overflow:auto;
 }
-.expression-assistant header {cursor:move;touch-action:none;user-select:none;}
-.expression-assistant .ai-modes {display:flex;gap:6px;}
+.expression-assistant header {cursor:move;user-select:none;flex:none;}
+.expression-assistant header > button {flex:none;}
+.expression-assistant .ai-modes {display:flex;min-width:0;gap:5px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;touch-action:pan-x;}
+.expression-assistant .ai-modes button {flex:none;min-width:calc(4em + 33px);padding:6px;line-height:1.25;white-space:nowrap;}
 .ai-modes button[aria-pressed=true] {color:#b4eadd;border-color:#65968d;}
 .expression-turns {flex:1;white-space:pre-wrap;}
-.expression-assistant textarea {resize:none;}
+.expression-assistant form {flex:none;margin: auto 0 0;padding:0;width:100%;box-sizing:border-box;}
+.expression-assistant form textarea {display:block;width:100%;height:4.8em;min-height:4.8em;max-height:4.8em;line-height:1.4;resize:none;}
+.expression-assistant .expression-turns:empty {display:block;}
 .expression-assistant footer {display:grid;grid-template-columns:repeat(3,1fr);}
 .expression-assistant button:disabled {color:#819094;background:#182125;border-color:#334047;}
 

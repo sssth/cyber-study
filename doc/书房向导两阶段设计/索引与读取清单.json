@@ -1,0 +1,788 @@
+{
+  "version": "guide.catalog.v1",
+  "items": {
+    "room.enter": {
+      "selectWhen": "房间物件、互动菜单、从场景进入功能区",
+      "sources": [
+        {
+          "path": "src/scenes/featureBindings.js",
+          "sha256": "7ecaeb842881d01f2b36e3a0bdcd0eb5875587f255f1938131dbdbba6f9f6501"
+        },
+        {
+          "path": "src/App.jsx",
+          "sha256": "34d1a555254888255b2bc4f35b50ad67315e353f7a296c867011c168a07d7814",
+          "ranges": [
+            [
+              342,
+              355
+            ]
+          ]
+        }
+      ]
+    },
+    "room.back": {
+      "selectWhen": "跨区打开、定位实体与返回来源",
+      "sources": [
+        {
+          "path": "src/ui/useStudyNavigation.js",
+          "sha256": "379bf225fc2afeaced9bce508bf7eae0263aa9f7b8864a5e60bc661d7d0e1b25"
+        },
+        {
+          "path": "src/ui/useNavigationState.js",
+          "sha256": "1d9617bf2394702b3dab5e3efca6bb0e5d8f6da4ccfadda07461f466e0073c79"
+        }
+      ]
+    },
+    "room.settings": {
+      "selectWhen": "设置入口、画质、键位和语言",
+      "sources": [
+        {
+          "path": "src/features/GraphicsSettings.jsx",
+          "sha256": "6b033a19c5512a1d0acfd642b95590b2d57ee583b14ffbc557a54c3a269d8566"
+        },
+        {
+          "path": "src/features/ShortcutSettings.jsx",
+          "sha256": "819911b0397d0be665083833dec69cacc24ba82a0687bc5fe46bc170293bf0de"
+        },
+        {
+          "path": "src/features/LanguageSelect.jsx",
+          "sha256": "5a359e637e6042c7e769cc7c61bb49f6cdc487370bca6b6a1ea5cc54575ae668"
+        },
+        {
+          "path": "src/App.jsx",
+          "sha256": "34d1a555254888255b2bc4f35b50ad67315e353f7a296c867011c168a07d7814"
+        }
+      ]
+    },
+    "room.manual": {
+      "selectWhen": "查看手册、功能概览与页面提示的开关和轮换",
+      "sources": [
+        {
+          "path": "src/features/manualSections.js",
+          "sha256": "65c106e5b908e4650b169d46be73786d6902dea0adec05025769274f3e6e7310"
+        },
+        {
+          "path": "src/features/ManualOperations.jsx",
+          "sha256": "e6b57c8b02190568a2929ef723a644bba71416abe543b10883e9ff1946c2fc40"
+        },
+        {
+          "path": "src/features/ai/guide/offline/UsageTips.jsx",
+          "sha256": "85fc1824467f93b81283bea6e5a018345ea976132645cb4bf0e4eb4867960c20"
+        }
+      ]
+    },
+    "common.search": {
+      "selectWhen": "当前页检索入口和筛选范围；具体字段需配合本页检索",
+      "sources": [
+        {
+          "path": "src/search/UnifiedSearch.jsx",
+          "sha256": "bec7ef8bc1968de14a9749415dd46027eff6f7521578d1f80db04d3d48233889"
+        },
+        {
+          "path": "src/search/useSearchScope.jsx",
+          "sha256": "72a1a86b8d380f1ee3198ec457c3beaa1eaa1eb8fc4c4176e0d152d729f68fc9"
+        }
+      ]
+    },
+    "search.global": {
+      "selectWhen": "跨书房搜索、从命中打开来源",
+      "sources": [
+        {
+          "path": "src/search/GlobalSearch.jsx",
+          "sha256": "c383e1b19affebbe069ed01199f3099966a16dbaae33bed41c6a42e94896b046"
+        },
+        {
+          "path": "src/ui/useStudyNavigation.js",
+          "sha256": "379bf225fc2afeaced9bce508bf7eae0263aa9f7b8864a5e60bc661d7d0e1b25"
+        }
+      ]
+    },
+    "search.syntax": {
+      "selectWhen": "检索表达式、字段与检索字段开关",
+      "sources": [
+        {
+          "path": "src/search/logicQuery.js",
+          "sha256": "4605665a3b56b3828d0efb669f6245ee02a4c7efbe44d1d1ed87b95cbdaa3b24"
+        },
+        {
+          "path": "src/search/typedFields.js",
+          "sha256": "70a5f3bf3ac5e7e2fd791ad6f25680a202e824a7ee4e30b635352964ba466a77"
+        },
+        {
+          "path": "src/search/SearchFieldSettings.jsx",
+          "sha256": "68b75e82e492416a6d7bd22c66263908d9c7fee810847f5702300af07b2724f0"
+        }
+      ]
+    },
+    "common.create": {
+      "selectWhen": "公共新建按钮、快捷键和前台新建工作区的分派",
+      "sources": [
+        {
+          "path": "src/ui/commands.js",
+          "sha256": "51f58be82a1d79d96fb6d6602e093de209ef904d1eafd72b2916b02d44845978"
+        },
+        {
+          "path": "src/features/ContentCommands.jsx",
+          "sha256": "e27fda384f664dded9e0b9e95251819c2327fa1e444a879ed64c2ecd6bdbf085"
+        },
+        {
+          "path": "src/features/ui.jsx",
+          "sha256": "72524b48521c33a8398f96590677dccef2bc5b0f9d84a3884266f6f872bfa94e"
+        }
+      ]
+    },
+    "common.edit": {
+      "selectWhen": "双击或工具栏编辑、选择目标与侧栏；字段另查本页编辑",
+      "sources": [
+        {
+          "path": "src/ui/editGesture.js",
+          "sha256": "a290747b98ffbdce0f96fd768972990a5d09608604121e8f1ef18c5f576d780f"
+        },
+        {
+          "path": "src/features/CommandToolbar.jsx",
+          "sha256": "8e93d8e1982e78713f7a273c3c033ed521b7aa15763fdc4b2f5af2e427bdfffe"
+        },
+        {
+          "path": "src/features/ContentCommands.jsx",
+          "sha256": "e27fda384f664dded9e0b9e95251819c2327fa1e444a879ed64c2ecd6bdbf085"
+        }
+      ]
+    },
+    "common.bulk": {
+      "selectWhen": "全选、批量编辑、共有字段及保存",
+      "sources": [
+        {
+          "path": "src/entities/entitySelection.js",
+          "sha256": "52ce8f2235831dbc5770b41dd38514430e2f3d1371703acfeb307ada84a220ae"
+        },
+        {
+          "path": "src/entities/BulkEntityCommands.jsx",
+          "sha256": "11628682d15dcf7cd27faa6469d746e60653e1dd4c246cc434bc1ec426669edc"
+        },
+        {
+          "path": "src/entities/bulkFields.js",
+          "sha256": "742f5e5a5d94738f728bc6d2d324ed20d952b35374cad4662d059722729908ec"
+        },
+        {
+          "path": "src/entities/bulkWrite.js",
+          "sha256": "2fa97832e55419962d5e8bd41d8453ee9c3596bd42e064ad9c8523cc63576b81"
+        }
+      ]
+    },
+    "common.relate": {
+      "selectWhen": "右键查看、建立与解除关联，结构关系与手动关系",
+      "sources": [
+        {
+          "path": "src/entities/ContentRelationshipPanel.jsx",
+          "sha256": "b69508bbaecde81834b81fc0baf6258df8185146187e2ff30fa648d86ac5221c"
+        },
+        {
+          "path": "src/entities/contentRelations.js",
+          "sha256": "8ee73a50c866ddbd3a18ca37e19627ddc0ebd2f638992fc392b80ba8bfb6a035"
+        },
+        {
+          "path": "src/entities/edges.js",
+          "sha256": "4ae79ca983378c4265e7261d40184790f1ac240bf88246a5de2b88f18b216dea"
+        }
+      ]
+    },
+    "common.results": {
+      "selectWhen": "当前结果、页面覆盖以及不同应用取数范围",
+      "sources": [
+        {
+          "path": "src/results/activeResults.js",
+          "sha256": "b261bb65c075d370a68c6a9827c7b32f6cdb0771a0ac83102da9a0027ca41949"
+        },
+        {
+          "path": "src/results/useResultSource.js",
+          "sha256": "e92962553f897271788c60d8c5af5917f81f73cde34b6d413a28e5f518844231"
+        },
+        {
+          "path": "src/resultApplications/ResultApplications.jsx",
+          "sha256": "4913a3e8cd9c4a7b413647bded98b4542812224f2560e307aac8e54ede45c5fb"
+        }
+      ]
+    },
+    "results.snapshot": {
+      "selectWhen": "如何保存当前结果快照、输出形式与保存位置",
+      "sources": [
+        {
+          "path": "src/resultApplications/SnapshotCommand.jsx",
+          "sha256": "9112033e6bc9a98378590c1017a9a3378be71b0836c5315aedcbd3dd78c01766"
+        },
+        {
+          "path": "src/resultApplications/captureSnapshot.js",
+          "sha256": "3fcceaffc6f8e3f298a3043fee520c26a9b9ef77c222bd487a8ee36f70efac93"
+        },
+        {
+          "path": "electron/snapshots.cjs",
+          "sha256": "b46fafa9d1f72d91cb2a822f8af114a7337dee16a62105d82d8fe35a8ca6161d"
+        }
+      ]
+    },
+    "results.map": {
+      "selectWhen": "当前结果的地图投影、哪些实体能定位",
+      "sources": [
+        {
+          "path": "src/resultApplications/MapProjection.jsx",
+          "sha256": "fdc2697bbb5b311f6771e336bf8452dbdc718fe4fbb627936969ad5c2f1ef08d"
+        },
+        {
+          "path": "src/resultApplications/resolveMemoryPoints.js",
+          "sha256": "19421e77f764e65c72087f086767c3f842908f63009d74fe0c00a54bb7de8406"
+        }
+      ]
+    },
+    "library.views": {
+      "selectWhen": "书架首页、全部书籍、展示书架和摘录批注的入口与切换",
+      "sources": [
+        {
+          "path": "src/features/library/shelfViews.js",
+          "sha256": "50ba953eec14b98c408623a675a605543bc5989aef9b51fbf0c677effd772318"
+        },
+        {
+          "path": "src/features/library/ReaderOverlay.jsx",
+          "sha256": "0d9757226d743d6ea52b2924484f1df570cadba4b748f0fc472110b5fbde4095",
+          "ranges": [
+            [
+              615,
+              628
+            ]
+          ]
+        },
+        {
+          "path": "src/ui/DisplayViewMenu.jsx",
+          "sha256": "259a0a9c9412ff36c7bca0dcfe5ce21b168e377c71007e122847bf2e78cf61ae"
+        }
+      ]
+    },
+    "library.search": {
+      "selectWhen": "书库阅读状态筛选、全文检索与匹配片段；单本阅读另选 reader.read",
+      "sources": [
+        {
+          "path": "src/features/library/useLibrarySearch.js",
+          "sha256": "89a2ec97dea48371248e1e27bfbb7e71053ce080f95da63a3b150606a8c23103"
+        },
+        {
+          "path": "src/features/library/ReaderOverlay.jsx",
+          "sha256": "0d9757226d743d6ea52b2924484f1df570cadba4b748f0fc472110b5fbde4095",
+          "ranges": [
+            [
+              140,
+              155
+            ]
+          ]
+        },
+        {
+          "path": "src/features/library/LibraryShelf.jsx",
+          "sha256": "a5ecde5171acb819cee33023c36378177b0bb358cd734d339667499620f065e6",
+          "ranges": [
+            [
+              93,
+              113
+            ]
+          ]
+        }
+      ]
+    },
+    "library.import": {
+      "selectWhen": "在全部书籍点新建、选文件或文件夹导入、何时禁用",
+      "sources": [
+        {
+          "path": "src/features/library/ReaderOverlay.jsx",
+          "sha256": "0d9757226d743d6ea52b2924484f1df570cadba4b748f0fc472110b5fbde4095",
+          "ranges": [
+            [
+              542,
+              554
+            ],
+            [
+              738,
+              744
+            ]
+          ]
+        }
+      ]
+    },
+    "library.files": {
+      "selectWhen": "支持的书籍格式、导入处理与文件保存机制",
+      "sources": [
+        {
+          "path": "electron/books.cjs",
+          "sha256": "de35998d402afb50e8dd90e25c8e7b05cb975bb9589f0f9a3c31652c1ec7a8aa"
+        },
+        {
+          "path": "electron/bookStorage.cjs",
+          "sha256": "f2b718d25b3dd1108d8f2936057b9604b94d7c368874d967e4fa9d5ea6279b90"
+        }
+      ]
+    },
+    "library.book.edit": {
+      "selectWhen": "双击书卡改书名作者、阅读状态、标签、封面裁切与保存",
+      "sources": [
+        {
+          "path": "src/features/library/LibraryShelf.jsx",
+          "sha256": "a5ecde5171acb819cee33023c36378177b0bb358cd734d339667499620f065e6",
+          "ranges": [
+            [
+              80,
+              85
+            ],
+            [
+              93,
+              103
+            ],
+            [
+              120,
+              156
+            ]
+          ]
+        },
+        {
+          "path": "src/ui/editGesture.js",
+          "sha256": "a290747b98ffbdce0f96fd768972990a5d09608604121e8f1ef18c5f576d780f"
+        }
+      ]
+    },
+    "library.display.add": {
+      "selectWhen": "在展示架点新建、从书库挑书、确认后放到目标架",
+      "sources": [
+        {
+          "path": "src/features/library/DisplayShelf.jsx",
+          "sha256": "298e6f1296a0c55c5277de564ab1d08f2fac7be76795e8f4879ebed4070793d3",
+          "ranges": [
+            [
+              54,
+              58
+            ],
+            [
+              62,
+              68
+            ],
+            [
+              75,
+              76
+            ],
+            [
+              84,
+              85
+            ]
+          ]
+        },
+        {
+          "path": "src/features/library/LibraryShelf.jsx",
+          "sha256": "a5ecde5171acb819cee33023c36378177b0bb358cd734d339667499620f065e6",
+          "ranges": [
+            [
+              40,
+              41
+            ],
+            [
+              86,
+              90
+            ],
+            [
+              94,
+              94
+            ],
+            [
+              114,
+              114
+            ]
+          ]
+        }
+      ]
+    },
+    "library.display.arrange": {
+      "selectWhen": "整理已有陈列、拖动、转向、摆放限制、结束",
+      "sources": [
+        {
+          "path": "src/features/library/DisplayShelf.jsx",
+          "sha256": "298e6f1296a0c55c5277de564ab1d08f2fac7be76795e8f4879ebed4070793d3"
+        },
+        {
+          "path": "src/features/library/ShelfDragLayer.jsx",
+          "sha256": "6afb1d8f8f22618450a1a754d0e8bf15b75ed976e29e87998237a3843f7070bc"
+        },
+        {
+          "path": "src/features/library/shelfArrangement.js",
+          "sha256": "bc4b6f9ecf4a7fbc9713a13bec2a47f2f5b7907fe1039cbf80217003a7bc60cb"
+        }
+      ]
+    },
+    "reader.read": {
+      "selectWhen": "读一本书、分页、书内检索和阅读位置",
+      "sources": [
+        {
+          "path": "src/features/library/ReaderOverlay.jsx",
+          "sha256": "0d9757226d743d6ea52b2924484f1df570cadba4b748f0fc472110b5fbde4095"
+        },
+        {
+          "path": "src/features/library/readingSearch.js",
+          "sha256": "99c8cde7bd3c6fb34324a5fac78dd755840f38354909ba26d10179e3ef771a21"
+        },
+        {
+          "path": "src/features/library/useReadingSession.js",
+          "sha256": "040f821ce05fee5894b20618353ba5f223d62ae3d6c12fca60c9e1ab7362d041"
+        }
+      ]
+    },
+    "reader.excerpts": {
+      "selectWhen": "阅读时选段、新建摘录、查阅和编辑摘录批注",
+      "sources": [
+        {
+          "path": "src/features/library/ReaderOverlay.jsx",
+          "sha256": "0d9757226d743d6ea52b2924484f1df570cadba4b748f0fc472110b5fbde4095",
+          "ranges": [
+            [
+              749,
+              789
+            ]
+          ]
+        },
+        {
+          "path": "src/features/library/KnowledgeWorkspace.jsx",
+          "sha256": "85bc4583c5ca735250c48f1f37fb9f0829c485366e8e18889ea83b6ee0d6ed77"
+        },
+        {
+          "path": "src/features/library/ExcerptAnnotations.jsx",
+          "sha256": "d8256f334ba7110396e092a7159055a3606bed93271caa805774c1abeeddbfdf"
+        }
+      ]
+    },
+    "movie.collection": {
+      "selectWhen": "影片收藏、编辑、观看记录和影片筛选",
+      "sources": [
+        {
+          "path": "src/features/movies/MovieCollection.jsx",
+          "sha256": "450b40f62bc4cafbc4845abfe8c39afa0ebb190721329e172ce8f27f768f1cd2"
+        },
+        {
+          "path": "src/features/movies/movieSearch.js",
+          "sha256": "cd187652a00ecfb099492a2a8a92acbeca908a0a34e98da635232e737a5496f5"
+        }
+      ]
+    },
+    "movie.import": {
+      "selectWhen": "从影片链接导入资料、补充字段与失败条件",
+      "sources": [
+        {
+          "path": "src/features/movies/doubanMovie.js",
+          "sha256": "c42e3a9cb1e52fa8c125b0fdbaf551f0da6bc95c91640d60c75ce7e8d70191dc"
+        },
+        {
+          "path": "src/features/movies/MovieCollection.jsx",
+          "sha256": "450b40f62bc4cafbc4845abfe8c39afa0ebb190721329e172ce8f27f768f1cd2"
+        }
+      ]
+    },
+    "music.play": {
+      "selectWhen": "唱片机播放页、选歌、播放控制和关闭面板后的行为",
+      "sources": [
+        {
+          "path": "src/features/music/MusicPlayer.jsx",
+          "sha256": "c2751862440f1d270cb5e0552a7e2efc48a6322de7aa734bf9d0446c95191039",
+          "ranges": [
+            [
+              633,
+              689
+            ]
+          ]
+        },
+        {
+          "path": "src/features/music/RecordShelf.jsx",
+          "sha256": "68aafca32e514bdaf2b642998fc388df05b27c31e6b77462bd6b8a2dc36f0fe3"
+        },
+        {
+          "path": "src/features/music/view.jsx",
+          "sha256": "5985fb7c71c7fb6e0440e5868f6271735f5709df7fc67b2c1d1a022d1b24dcd2"
+        }
+      ]
+    },
+    "music.collection": {
+      "selectWhen": "歌单与曲目的新建、编辑、来源及导入",
+      "sources": [
+        {
+          "path": "src/features/music/MusicPlayer.jsx",
+          "sha256": "c2751862440f1d270cb5e0552a7e2efc48a6322de7aa734bf9d0446c95191039",
+          "ranges": [
+            [
+              690,
+              838
+            ]
+          ]
+        },
+        {
+          "path": "src/features/music/MusicSources.jsx",
+          "sha256": "ae491499d5683971a5f6cfaf06cc87df345a980b9f77ae3cd774d85e6fa0db35"
+        },
+        {
+          "path": "src/features/music/musicCollection.js",
+          "sha256": "abb22bd2cff6f8ad66e9e6c4b890d6fd12a24c1403a7b465b61258648a0e28df"
+        }
+      ]
+    },
+    "diary.workspace": {
+      "selectWhen": "今日日记与阅读模式、日期选择、写作编辑及检索",
+      "sources": [
+        {
+          "path": "src/features/diary/DiaryPanel.jsx",
+          "sha256": "69d1293d5612c0c7505212c38af225d7c15e43ca02a61dd586c7e99f7d54119f"
+        },
+        {
+          "path": "src/features/diary/diarySearch.js",
+          "sha256": "632ac08bb91b3cb060ebc6b02af751b4b0dfff692f9f1ccf2ff93cc4bd63fa75"
+        }
+      ]
+    },
+    "memo.board": {
+      "selectWhen": "墙面布局、便签与待办模式、新建编辑和状态",
+      "sources": [
+        {
+          "path": "src/features/memo/MemoBoard.jsx",
+          "sha256": "2e4b29b183b5598ebd96093be36fb45d94c516429368471135e7c07388fda57f"
+        },
+        {
+          "path": "src/features/memo/memoLayout.js",
+          "sha256": "1fcad12b944349ae05f573b9732c5b9bebca8a1130a7ee7e51d1dbb6787022a5"
+        }
+      ]
+    },
+    "globe.browse": {
+      "selectWhen": "三维地球、浏览模式、相机手势和地理筛选",
+      "sources": [
+        {
+          "path": "src/features/globe/GlobePanel.jsx",
+          "sha256": "7f1d4d013bbabf1d8efbf53a35f4857195bfec379b6073bc1a5dcebbce51c431"
+        },
+        {
+          "path": "src/features/globe/cameraInteraction.js",
+          "sha256": "9fee8315309f64af0226fd60c4f7cfb0c33f3c959d228e9cc6e317eedfee4bfe"
+        },
+        {
+          "path": "src/features/globe/GlobeBrowser.jsx",
+          "sha256": "5381c2c32e1e72b0105a93522a22612211a680f4e80d8200ccce5645770d2265"
+        },
+        {
+          "path": "src/features/globe/filterMemories.js",
+          "sha256": "2c06f11a39c16ac287a03a33e212703dc5b2eb8f60a0a29af20a44fae958ec39"
+        }
+      ]
+    },
+    "globe.records": {
+      "selectWhen": "新建和编辑记忆点、旅程及成员归属",
+      "sources": [
+        {
+          "path": "src/features/globe/GlobeEditor.jsx",
+          "sha256": "d42b5254bee5913a93c931d6e8348b7b443b300bacd4a14aeb78e32076b6e42f"
+        },
+        {
+          "path": "src/features/globe/MemoryEditor.jsx",
+          "sha256": "eae17935199635ca89175fd2df2ed24107429c42397eb367ff5d02ec4a86752a"
+        },
+        {
+          "path": "src/features/globe/GlobePanel.jsx",
+          "sha256": "7f1d4d013bbabf1d8efbf53a35f4857195bfec379b6073bc1a5dcebbce51c431"
+        }
+      ]
+    },
+    "typewriter.work": {
+      "selectWhen": "选来源、开始抄写、进度、完成作品及从其他页面送入",
+      "sources": [
+        {
+          "path": "src/features/typewriter/TypewriterPanel.jsx",
+          "sha256": "dbd8570608e80fa30e616edf3f8ebebb357c018a55dad4bc5ebd7dae49666cc8"
+        },
+        {
+          "path": "src/data/copyDelivery.js",
+          "sha256": "f56699959c47b6cdaeaba2cc9ce6f94d0ef87b17b78eb29ec18972f26e0c1854"
+        }
+      ]
+    },
+    "knowledge.catalog": {
+      "selectWhen": "知识库列表、实体类型、定位和编辑来源",
+      "sources": [
+        {
+          "path": "src/entities/EntityCatalog.jsx",
+          "sha256": "aea47c50e03a54fd66eba7c0abd66609460f8f03ebb98dffc349fe7de936b798"
+        },
+        {
+          "path": "src/entities/registry.js",
+          "sha256": "50220ff8cc2ca116a1c7a177bb34637be5fe6e289c8b9aa8f9d21971fa6eea39"
+        },
+        {
+          "path": "src/entities/CatalogEditor.jsx",
+          "sha256": "a6de618e1d557328fc17f3dda38d9ed82f8728f0019ff8c5628045951130492b"
+        }
+      ]
+    },
+    "knowledge.graph": {
+      "selectWhen": "关系图浏览与连线含义",
+      "sources": [
+        {
+          "path": "src/resultApplications/EntityGraph.jsx",
+          "sha256": "bd416db34e5ade40270153876e2973562c2a66c2dd7cd87dfc398b0beb833e51"
+        },
+        {
+          "path": "src/entities/edges.js",
+          "sha256": "4ae79ca983378c4265e7261d40184790f1ac240bf88246a5de2b88f18b216dea"
+        }
+      ]
+    },
+    "knowledge.stats": {
+      "selectWhen": "知识库统计页与指标定义",
+      "sources": [
+        {
+          "path": "src/entities/StatisticsPage.jsx",
+          "sha256": "e5dfc0f1c08a3ec6828f8fa69535808bafa409b6000decc9e1845c42e0b1eb40"
+        },
+        {
+          "path": "src/entities/statistics.js",
+          "sha256": "1e121f3ae53aa3782aa3934352fb7590a6edaf2493725e140d5657adc576280e"
+        }
+      ]
+    },
+    "knowledge.trash": {
+      "selectWhen": "回收站入口、回收和恢复",
+      "sources": [
+        {
+          "path": "src/entities/RecycleBin.jsx",
+          "sha256": "5d5ea915bf1138101c14a988605e039c633616f7f44823a0a29466dd9cd52eb0"
+        },
+        {
+          "path": "src/data/recycleStorage.js",
+          "sha256": "18192d413a5fd0e4a145718b7e5b954b4b89ebdb6007a053589f605ea521d2cd"
+        }
+      ]
+    },
+    "ai.team": {
+      "selectWhen": "员工概览、启用、工作页与快捷窗口",
+      "sources": [
+        {
+          "path": "src/features/CrystalChat.jsx",
+          "sha256": "6526af433145ea9b927aa1d7d9bdbec61b3ac9b06c7b3d1ef903aaee68ad1873"
+        },
+        {
+          "path": "src/features/ai/employees.jsx",
+          "sha256": "cf4720dc13610c3093fe082a747f2886841560165b73ea65d93d94cb542e2765"
+        },
+        {
+          "path": "src/ui/AIWindow.jsx",
+          "sha256": "16192aa083831089f9f34a112ec2c7e44226e70a298e4b48c99740ed595b90e0"
+        }
+      ]
+    },
+    "ai.settings": {
+      "selectWhen": "配置厂商密钥、维护和测试模型、员工模型指派",
+      "sources": [
+        {
+          "path": "src/features/ai/AISettings.jsx",
+          "sha256": "1605932b9fe13fb75588e9b5a8c5cf720d3d98a5e61830f0ca4cab3109943c90"
+        },
+        {
+          "path": "electron/aiSettings.cjs",
+          "sha256": "b4edcc89e833a076716dc44f9917f7dc407943402d871ed6ca5f912b81559a2f"
+        }
+      ]
+    },
+    "ai.snapshot": {
+      "selectWhen": "快照员工、选附件与对话",
+      "sources": [
+        {
+          "path": "src/features/SnapshotWorkspace.jsx",
+          "sha256": "11127b21b5c2cb4a3995ddf89d130c9a6375363497970bd2101eeec7d632d6d2"
+        },
+        {
+          "path": "src/data/snapshotPrompt.js",
+          "sha256": "d448d1cf14206da4f0d86b947f5f239b93d0e947f568f16296823ac2dc31c3a5"
+        }
+      ]
+    },
+    "ai.expression": {
+      "selectWhen": "把自然语言转成检索表达式，复制或应用",
+      "sources": [
+        {
+          "path": "src/features/CrystalExpression.jsx",
+          "sha256": "9a22505a56b71c9a23f1d6b904e72f997afffeaab49b5374e6822f899dc5295c"
+        },
+        {
+          "path": "src/search/ExpressionAssistant.jsx",
+          "sha256": "4a902b5bc5b55aee662f51c3e1a6821e10c9a7ee72c245a483c5c3ba551dda1c"
+        },
+        {
+          "path": "src/search/expressionAssistant.js",
+          "sha256": "7bad9be1b806cabd46c354ff5184fa4af09f34a493b7fb68f94ab5634a8198af"
+        }
+      ]
+    },
+    "ai.framing": {
+      "selectWhen": "图片裁切员工、逐图预览、应用和撤销",
+      "sources": [
+        {
+          "path": "src/features/ai/framing/Framing.jsx",
+          "sha256": "c820b44e1ffb5a26fdad6318da9f80a3a1f788a3cc741ad0a7aadcfcc9d6840f"
+        },
+        {
+          "path": "src/features/ai/framing/session.js",
+          "sha256": "99cfe2a8e788a73ccbcb2510c926f3111b7e1575cfb3d15c8cd07712860f08b3"
+        }
+      ]
+    },
+    "ai.guide": {
+      "selectWhen": "书房向导的按页问答、从使用建议追问和当前页面识别",
+      "sources": [
+        {
+          "path": "src/features/ai/guide/Guide.jsx",
+          "sha256": "a231d12072a07416314bc21d8b135ea131a828ed9f4c9c2f8a5ff3ec248fa733"
+        },
+        {
+          "path": "src/features/ai/guide/structure.js",
+          "sha256": "4c19b3702cf1824f66a9ade72c5df0fe5bb6b322bbc3203c67a5e75075ae2700"
+        },
+        {
+          "path": "src/features/ai/guide/offline/UsageTips.jsx",
+          "sha256": "85fc1824467f93b81283bea6e5a018345ea976132645cb4bf0e4eb4867960c20"
+        }
+      ]
+    },
+    "life.pet": {
+      "selectWhen": "宠物入口、抚摸与状态含义",
+      "sources": [
+        {
+          "path": "src/features/SpaceLife.jsx",
+          "sha256": "53b353d77c2f8fbe213d6e720322c71a0eb14c1072a323f7b8388f5ee20b301e"
+        },
+        {
+          "path": "src/data/petStore.js",
+          "sha256": "bda2b75a12c624004052b2793ac3073a272731dc59d74eeac79de5670250d3b0"
+        }
+      ]
+    },
+    "life.plant": {
+      "selectWhen": "植物入口、浇水与状态含义",
+      "sources": [
+        {
+          "path": "src/features/SpaceLife.jsx",
+          "sha256": "53b353d77c2f8fbe213d6e720322c71a0eb14c1072a323f7b8388f5ee20b301e"
+        },
+        {
+          "path": "src/data/plantStore.js",
+          "sha256": "d10ff8d13d51ae174969376aa29054dfb5aa25a8ba75cff0a0c9c5226a3b1493"
+        }
+      ]
+    },
+    "ai.usage": {
+      "selectWhen": "用量管理员、各员工的 token 消耗与统计口径",
+      "sources": [
+        {
+          "path": "src/features/ai/UsageManager.jsx",
+          "sha256": "d006a1b58c4be8831b9490c85aefe556b168b90cd1d1beea495f0b77550f4c54"
+        },
+        {
+          "path": "electron/aiUsage.cjs",
+          "sha256": "cba9a844d9724e255686d2c3bb6e3136ed7e2ed8686bbc309c1b9f58b669e778"
+        }
+      ]
+    }
+  }
+}

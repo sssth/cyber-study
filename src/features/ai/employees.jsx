@@ -1,6 +1,5 @@
 import template from './team.example.json';
 import {useEffect,useMemo,useState,useSyncExternalStore} from 'react';
-import SnapshotWorkspace from '../SnapshotWorkspace.jsx';
 import CrystalExpression from '../CrystalExpression.jsx';
 import AssistantConversation from '../../search/ExpressionAssistant.jsx';
 
@@ -18,12 +17,17 @@ function ExpressionQuick(props) {
   return props.open ? <CrystalExpression shortcuts={props.shortcuts}/> : null;
 }
 
+import Guide from './guide/Guide.jsx';
 import Framing from './framing/Framing.jsx';
 
+import UsageManager from './UsageManager.jsx';
+
 const implementations = {
-  framing:{Workspace:Framing, Quick:Framing},
-  snapshot:{keepSession:true, Workspace:SnapshotWorkspace, Quick:SnapshotQuick},
-  expression:{Workspace:CrystalExpression, Quick:ExpressionQuick}
+  usage:{Quick:UsageManager},
+  guide:{Quick:Guide},
+  framing:{Quick:Framing},
+  snapshot:{Quick:SnapshotQuick},
+  expression:{Quick:ExpressionQuick}
 };
 const initialRoster = Object.entries(template).map(([id,{category}])=>({id,category}));
 export function useEmployees() {

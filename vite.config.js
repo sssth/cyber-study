@@ -1,3 +1,4 @@
+import {guideEvidencePlugin} from './scripts/guide-evidence.mjs';
 import { selectScene, writeIndependentScene } from './scripts/independent-scene.mjs';
 import { closeSync, existsSync, openSync, readFileSync, readSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
@@ -47,6 +48,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [
       react(),
+      guideEvidencePlugin(root),
       {
         name: 'scene-manifest',
         // The virtual module is built from files read while loading this config.
