@@ -2,15 +2,41 @@ import {useState,useSyncExternalStore} from 'react';
 import {translate as t} from '../../i18n/index.js';
 import {categories} from './employees.jsx';
 
-const silhouettes = {
-  owl: 'M5 8 12 12Q20 8 28 12L35 8 33 26Q30 35 20 36 10 35 7 26Z',
-  cat: 'M5 22 7 5 17 12Q20 11 23 12L33 5 35 22Q36 34 20 35 4 34 5 22Z',
-  robot: 'M5 18Q5 12 11 12H29Q35 12 35 18V29Q35 34 29 34H11Q5 34 5 29Z',
-  fox: 'M3 8 16 13Q20 12 24 13L37 8 33 25 20 36 7 25Z',
-  rabbit: 'M9 20Q3 0 9 2 14 3 16 15Q20 14 23 15 26 0 31 2 36 5 30 20 38 33 20 35 2 34 9 20Z',
-  bear: 'M7 17C0 11 6 3 13 8L16 12Q20 11 24 12L27 8C34 3 40 11 33 17Q39 35 20 35 1 35 7 17Z'
+const portraits = {
+  robot: {
+    crest: <><path d="M20 12V6"/><circle cx="20" cy="5" r="2.5" fill="currentColor"/></>,
+    face: <path d="m16 19-4 4 4 4m8-8 4 4-4 4"/>
+  },
+  cat: {
+    crest: <path d="M6 18 6 5 17 12M34 18V5L23 12" fill="currentColor"/>,
+    face: <><circle cx="15" cy="23" r="4.5"/><path d="M24 23h4"/></>
+  },
+  owl: {
+    crest: <path d="M7 14 4 6Q14 6 20 12 26 6 36 6L33 14" fill="currentColor"/>,
+    face: <><circle cx="14" cy="23" r="4"/><circle cx="26" cy="23" r="4"/><path d="M18 22h4"/></>
+  },
+  fox: {
+    crest: <path d="M20 2 22.5 7 28 9 22.5 11 20 16 17.5 11 12 9 17.5 7Z" fill="currentColor"/>,
+    face: <path d="M11 24q3-7 6 0m6 0q3-7 6 0"/>
+  },
+  monitor: {
+    crest: <path d="M13 12V8m7 4V4m7 8V6" strokeWidth="4"/>,
+    face: <path d="M11 21h6m6 0h6m-14 5h.1m10 0h.1" strokeWidth="3.4"/>
+  },
+  rabbit: {
+    crest: <path d="M15 14 12 4m13 10 3-10" strokeWidth="5"/>,
+    face: <path d="M14 20v5m9-4 5 2-5 2"/>
+  },
+  sprout: {
+    crest: <path d="M20 13Q10 13 9 5q9-1 11 8 0-11 11-11-1 9-11 11" fill="currentColor"/>,
+    face: <path d="M13 21v2m14-2v2m-10 2q3 4 6 0"/>
+  },
+  bear: {
+    crest: <><circle cx="9" cy="12" r="5"/><circle cx="31" cy="12" r="5"/></>,
+    face: <path d="M14 21v4m12-4v4" strokeWidth="4"/>
+  }
 };
-const defaults = {snapshot:'owl',expression:'robot',framing:'cat',guide:'fox'};
+const defaults = {snapshot:'owl',expression:'robot',framing:'cat',guide:'fox',usage:'monitor'};
 const key = id=>'cyber-study.employee-avatar.'+id;
 function subscribe(fn) {
   window.addEventListener('storage',fn);
@@ -20,17 +46,19 @@ function subscribe(fn) {
 function usePortrait(id) {
   return useSyncExternalStore(subscribe,()=>{
     const value=localStorage.getItem(key(id));
-    return Object.hasOwn(silhouettes,value)?value:defaults[id]??'bear';
+    return Object.hasOwn(portraits,value)?value:defaults[id]??'bear';
   });
 }
 function Icon({shape,category}) {
   const ink=categories.find(([type])=>type===category)?.[1];
-  return <svg className="employee-avatar" viewBox="0 0 40 40" aria-hidden="true" style={{color:ink}}>
-    {shape==='robot' && <path d="M20 13V6m-2 0h4" fill="none" stroke="currentColor" strokeWidth="2"/>}
-    <path d={silhouettes[shape]} fill="currentColor"/>
-    {shape==='owl' && <path d="M8 18q5-4 11 1l1 2 1-2q6-5 11-1l-2 7-8 1-2-3-2 3-8-1Z" fill="#fff" opacity=".55"/>}
-    <g fill="#142430"><circle cx="14" cy="22" r="2"/><circle cx="26" cy="22" r="2"/>
-    <path d={shape==='robot'?'M16 28h8v2h-8z':'M17.5 26h5L20 29z'}/></g>
+  const {crest,face}=portraits[shape];
+  return <svg className="employee-avatar" viewBox="0 0 40 40" aria-hidden="true" style={{color:ink}}
+    fill="#10212d" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+    {crest}
+    <path d="M4 20v7m32-7v7" strokeWidth="5"/>
+    <rect x="5" y="12" width="30" height="23" rx="9" fill="currentColor"/>
+    <rect x="7" y="16" width="26" height="14" rx="7" stroke="none"/>
+    <g fill="none">{face}</g>
   </svg>;
 }
 export function EmployeeAvatar({employee}) {
@@ -45,7 +73,7 @@ export function AvatarPicker({employee}) {
       <Icon shape={current} category={employee.category}/>
     </button>
     {open && <div className="avatar-options" role="group" aria-label={label}>
-      {Object.keys(silhouettes).map(shape=><button key={shape} title={t('avatar.'+shape)} aria-label={t('avatar.'+shape)}
+      {Object.keys(portraits).map(shape=><button key={shape} title={t('avatar.'+shape)} aria-label={t('avatar.'+shape)}
         aria-pressed={shape===current} onClick={()=>{
           localStorage.setItem(key(employee.id),shape);
           window.dispatchEvent(new Event('employee-avatar-changed'));setOpen(false);
