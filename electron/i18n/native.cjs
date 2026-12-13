@@ -6,7 +6,7 @@ function setWindowLanguage(webContents, language) {
 }
 
 function nativeText(webContents, key, ...values) {
-  const language = windowLanguages.get(webContents) ?? 'en';
+  const language = windowLanguages.get(webContents) ?? 'zh-CN';
   const template = catalogs[language][key] ?? key;
   return template.replace(/\{(\d+)\}/g, (placeholder, index) => values[index] ?? placeholder);
 }

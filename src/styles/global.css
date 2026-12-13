@@ -320,7 +320,8 @@ button.active {
   border-top: 1px solid var(--panel-border);
 }
 
-.language-setting {
+.language-setting,
+.field-settings > label {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -330,7 +331,8 @@ button.active {
   font-size: 13px;
 }
 
-.language-setting select {
+.language-setting select,
+.field-settings > label select {
   max-width: 100%;
   font: inherit;
   color: var(--text);

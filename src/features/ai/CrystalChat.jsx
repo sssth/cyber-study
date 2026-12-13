@@ -33,9 +33,15 @@ export default function CrystalChat({open, onClose}) {
         <button className="employee-detail-back" onClick={back}>‹ {t('i18n.aiOverview')}</button>
         <header><EmployeeAvatar employee={employee}/><div><small>{t('i18n.employee.'+employee.category)}</small>
           <h2 id="employee-title" tabIndex={-1} ref={heading}>{t('i18n.employee.'+selected)}</h2></div></header>
-        <dl>{['purpose','where','example','result'].map(field=><div key={field}>
+        <dl>{['purpose','where','steps','example','result'].map(field=><div key={field}>
           <dt>{t('employeeDetail.'+field)}</dt>
-          <dd>{t('employeeDetail.'+selected+'.'+field)}</dd>
+          <dd>
+            {field === 'steps'
+              ? <ol>{t('employeeDetail.'+selected+'.steps').split('\n').map(step => <li key={step}>{step}</li>)}</ol>
+              : t('employeeDetail.'+selected+'.'+field)}
+            {selected === 'expression' && field === 'result' &&
+              <code>personalScore:FROM 8 TO 10 AND watchedOn:FROM 2025-01-01 TO 2025-12-31</code>}
+          </dd>
         </div>)}</dl>
       </article>}
       {!config && !employee && <div className="ai-roster">{categories.map(([category, color]) => {
@@ -48,6 +54,7 @@ export default function CrystalChat({open, onClose}) {
             <button className="employee-entry" id={'employee-entry-'+employee.id}
               onClick={() => {origin.current=employee.id;select(employee.id);}}>
               <strong>{t('i18n.employee.' + employee.id)}</strong>
+              <span>{t('employeeDetail.' + employee.id + '.summary')}</span>
             </button>
             <label className="employee-switch"><input type="checkbox" checked={enabled.includes(employee)}
               aria-label={t('i18n.employee.' + employee.id) + ' · ' + t('i18n.quickEnabled')}

@@ -31,9 +31,6 @@ import { dispatchSceneFeature, featureCatalog } from './scenes/featureBindings.j
 import EntityCatalog from './entities/EntityCatalog.jsx';
 import { PetPanel, PlantPanel } from './features/life/SpaceLife.jsx';
 
-import ManualOperations from './features/manual/ManualOperations.jsx';
-import ManualOverview from './features/manual/ManualOverview.jsx';
-import { DisplayCloseButton } from './ui/DisplayControls.jsx';
 import LanguageSelect from './features/settings/LanguageSelect.jsx';
 import SearchFieldSettings from './search/SearchFieldSettings.jsx';
 import ShortcutSettings from './features/settings/ShortcutSettings.jsx';
@@ -164,11 +161,6 @@ function Study({ shortcuts, setShortcuts }) {
     }
   };
   const menuRef = useRef(null);
-  const [manualTab, setManualTab] = useState(0);
-  const manualPages = [translate("i18n.roomFeatures"), translate("i18n.controls")];
-  const manualTitle = manualPages[manualTab];
-  const manual = useRef(null);
-  const [manualOpen, setManualOpen] = useState(false);
   const menuButton = useRef(null);
   const applySceneTheme = useCallback((id, theme) => {
     setSceneTheme(theme);
@@ -184,6 +176,7 @@ function Study({ shortcuts, setShortcuts }) {
       if (!menuRef.current?.contains(event.target)) {
         setMenuOpen(false);
         setShortcutsOpen(false);
+        setGraphicsOpen(false);
       }
     };
     const dismissOnBack = (event) => {
@@ -230,15 +223,9 @@ function Study({ shortcuts, setShortcuts }) {
 
   const commandView = `${readerOpen}:${activeFeature}`;
   const searchView = `${commandView}:${readerEntry}:${sceneTheme}:${navigation.revision}`;
-  const contentCommandsDisabled = manualOpen || activeFeature === 'crystal' || mapOpen || shortcutsOpen || calibration;
-  const [globalSearchOpen, setGlobalSearchOpen] = useState(false);
-  useEffect(() => {
-    const sync = event => setGlobalSearchOpen(event.detail.id === 'global');
-    window.addEventListener('cyber-search-visibility', sync);
-    return () => window.removeEventListener('cyber-search-visibility', sync);
-  }, []);
-  const showCommandToolbar = toolbarEnabled && !menuOpen && !manualOpen && !shortcutsOpen && !graphicsOpen && !calibration &&
-    (mapOpen || readerOpen || globalSearchOpen || (activeFeature && activeFeature !== 'crystal'));
+  const contentCommandsDisabled = activeFeature === 'crystal' || mapOpen || shortcutsOpen || calibration;
+  const showCommandToolbar = toolbarEnabled && !menuOpen && !shortcutsOpen && !graphicsOpen && !calibration &&
+    (mapOpen || readerOpen || (activeFeature ? activeFeature !== 'crystal' : sceneSettled));
 
   const FeatureView = featureViews[activeFeature]?.panel;
   const editingFeature = entityTypes[catalogEditor?.type]?.target.feature;
@@ -309,28 +296,6 @@ function Study({ shortcuts, setShortcuts }) {
           >
             <span aria-hidden="true">☰</span>{' '}{translate("i18n.roomMenu")}
           </button>
-          <dialog ref={manual} className="study-manual" aria-label={translate("i18n.userGuide")}
-            onKeyDown={event => {
-              event.stopPropagation();
-              if (isPageBack(event)) {
-                event.preventDefault();
-                manual.current.close();
-              }
-            }}
-            onClose={() => { setManualOpen(false); menuButton.current?.focus(); }}>
-            <DisplayCloseButton label={translate("i18n.closeGuide")} onClose={() => manual.current.close()} />
-            <div className="manual-layout">
-              <nav className="manual-options" aria-label={translate("i18n.guideSections")}>
-                {manualPages.map((title, index) => (
-                  <button key={index} type="button" aria-pressed={manualTab === index}
-                    aria-controls="manual-page" onClick={() => setManualTab(index)}>{title}</button>
-                ))}
-              </nav>
-              <div id="manual-page" key={manualTab} tabIndex={0} role="region" aria-label={manualTitle}>
-                {manualTab === 0 ? <ManualOverview /> : <ManualOperations shortcuts={shortcuts} />}
-              </div>
-            </div>
-          </dialog>
           {menuOpen && settingsPage==='fields' && <SearchFieldSettings onBack={()=>{setSettingsPage(null);menuButton.current?.focus();}}/>}
           {menuOpen && settingsPage==='shortcuts' && (
             <ShortcutSettings groups={groups} bindings={shortcuts} onChange={updateShortcuts} onBack={() => {
@@ -354,7 +319,6 @@ function Study({ shortcuts, setShortcuts }) {
                   ))}
                 </div>
               </section>
-              <button type="button" aria-haspopup="dialog" onClick={() => { setMenuOpen(false); setManualTab(0); manual.current.showModal(); setManualOpen(true); }}>{translate("i18n.userGuide")}</button>
               <button type="button" onClick={() => setGraphicsOpen(true)}>{translate("i18n.graphicsAndPerformance")}</button>
               <div className="room-menu-preferences">
                 <button type="button" onClick={()=>setSettingsPage('fields')}>{language==='zh-CN'?'搜索字段':'Search fields'}</button>
@@ -371,18 +335,18 @@ function Study({ shortcuts, setShortcuts }) {
 
       <CrystalChat open={activeFeature === 'crystal'} onClose={closeFeature} />
       <BulkEntityCommands shortcuts={shortcuts} projection={mapOpen} viewKey={searchView}
-        disabled={manualOpen || shortcutsOpen || graphicsOpen || calibration || activeFeature === 'crystal'}
+        disabled={shortcutsOpen || graphicsOpen || calibration || activeFeature === 'crystal'}
         books={importedBooks} updateBooks={updateBooks} removeBook={removeBook}/>
       <ContentCommands viewKey={commandView} targetView={searchView} shortcuts={shortcuts} disabled={contentCommandsDisabled}
         pending={pendingCommand} onPendingHandled={clearPendingCommand} />
-      <ResultApplications shortcuts={shortcuts} disabled={manualOpen || shortcutsOpen || graphicsOpen || calibration}
+      <ResultApplications shortcuts={shortcuts} disabled={shortcutsOpen || graphicsOpen || calibration}
         projection={mapOpen} onOpen={clearReturnPoint} onActiveChange={setMapOpen} />
       <UnifiedSearch viewKey={searchView} shortcuts={shortcuts} disabled={contentCommandsDisabled}/>
-      <UsageTips enabled={tipsEnabled} paused={Boolean(menuOpen || manualOpen || calibration || !sceneSettled && !readerOpen && !activeFeature)}
+      <UsageTips enabled={tipsEnabled} paused={Boolean(menuOpen || calibration || !sceneSettled && !readerOpen && !activeFeature)}
         roomPage={!readerOpen && !activeFeature && 'room'} />
-      <AIWindow bookCount={importedBooks.length} viewKey={searchView} shortcuts={shortcuts} showLauncher={aiRailEnabled&&!menuOpen&&!manualOpen&&!shortcutsOpen&&!graphicsOpen&&!calibration}/>
+      <AIWindow bookCount={importedBooks.length} viewKey={searchView} shortcuts={shortcuts} showLauncher={aiRailEnabled&&!menuOpen&&!shortcutsOpen&&!graphicsOpen&&!calibration}/>
       {showCommandToolbar && <CommandToolbar shortcuts={shortcuts} />}
-      <GlobalSearch books={importedBooks} enabled={!readerOpen&&!activeFeature&&!manualOpen&&!shortcutsOpen&&!graphicsOpen&&!calibration} onOpen={openGlobalResult}/>
+      <GlobalSearch books={importedBooks} enabled={!readerOpen&&!activeFeature&&!shortcutsOpen&&!graphicsOpen&&!calibration} onOpen={openGlobalResult}/>
       <ContentRelationshipPanel books={importedBooks} onNavigate={visitRelation} />
       {persistentFeatureViews.map(({ id, persistent: View }) => (
         <View key={id} active={activeFeature === id}

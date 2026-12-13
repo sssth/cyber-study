@@ -115,4 +115,17 @@
 .employee-detail dl > div {border-top:1px solid #aac7d029;padding:14px 0}
 .employee-detail dt {color:var(--category-color);font-weight:600}
 .employee-detail dd {margin:5px 0 0;line-height:1.65;overflow-wrap:anywhere}
-.ai-roster .employee-entry,.ai-roster .employee-switch {align-self:center}
+.employee-detail ol {margin:0;padding-inline-start:1.5em}
+.employee-detail li::marker {color:var(--category-color)}
+.employee-detail li + li {margin-top:3px}
+.employee-detail dd code {display:block;margin-top:8px;padding:8px 12px;background:#08131c;border-radius:6px;font-size:.9em;white-space:normal}
+.ai-roster .employee-entry {min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+.ai-roster .employee-entry,.ai-roster .employee-switch,.ai-roster .avatar-trigger {align-self:center}
+
+@media (max-height: 720px) {
+  .ai-roster {gap:10px}
+  .ai-roster section {padding:10px}
+  .ai-roster h3 {margin-bottom:6px}
+  .ai-roster article {padding-block:5px;column-gap:8px}
+  .ai-roster .employee-entry {gap:2px;padding-block:0}
+}

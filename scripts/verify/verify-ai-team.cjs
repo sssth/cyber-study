@@ -49,6 +49,8 @@ app.whenReady().then(async () => {
     if (Math.abs(offset[0])>1 || (vertical && Math.abs(offset[1])>1)) throw Error(selector+' center offset '+offset);
   }
   await checkCenter('.ai-roster',true);
+  await wait("document.querySelectorAll('.employee-entry span').length===5 && [...document.querySelectorAll('.employee-entry span')].every(s=>s.textContent.trim() && !s.textContent.includes('employeeDetail.'))");
+  if (await run("[...document.querySelectorAll('.employee-list')].some(list=>list.scrollHeight>list.clientHeight+1 || list.scrollWidth>list.clientWidth+1)")) throw Error('Employee summaries clipped');
   await run("[...document.querySelectorAll('.employee-entry')].find(b=>b.querySelector('strong').textContent==='书房向导').click()");
   await wait("document.querySelector('.employee-detail')?.textContent.includes('展示书架') && !document.querySelector('.crystal-workspace textarea')");
   await click('.employee-detail-back');
@@ -125,7 +127,7 @@ app.whenReady().then(async () => {
   await click('.ai-roster section:nth-child(2) input');
   for (const name of ['快照总结','检索转换','图片裁切','书房向导','用量统计']) {
     await run(`[...document.querySelectorAll('.employee-entry')].find(b=>b.querySelector('strong').textContent===${JSON.stringify(name)}).click()`);
-    await wait("document.querySelectorAll('.employee-detail dd').length===4 && !document.querySelector('.ai-roster,.crystal-workspace textarea')");
+    await wait("[...document.querySelectorAll('.employee-detail dt')].map(n=>n.textContent).join(',')==='功能,适用场景,使用方法,示例指令,处理结果' && document.querySelectorAll('.employee-detail ol li').length>=2 && !document.querySelector('.ai-roster,.crystal-workspace textarea')");
     await click('.employee-detail-back');
     await wait("!!document.querySelector('.ai-roster')");
   }
@@ -169,6 +171,23 @@ app.whenReady().then(async () => {
   await wait("window.guideCalls===2 && document.querySelector('.study-guide [role=log]').textContent.includes('向导测试回答')");
   await click('.ai-modes button:first-child');
   await wait("!!document.querySelector('.snapshot-actions')");
+  await run(`{
+    window.snapshotRequests=[];
+    window.cyberStudy.snapshots={read:async ()=>'模拟摘录'};
+    window.cyberStudy.ai.chatCurrent=async input=>{
+      window.snapshotRequests.push(input);
+      return {content:'快照测试回答'};
+    };
+    window.dispatchEvent(new CustomEvent('cyber-snapshot-attachment',{detail:{saved:Promise.resolve('sample.md')}}));
+  }`);
+  await wait("!!document.querySelector('.snapshot-attachments') && !document.querySelector('.snapshot-actions button').disabled");
+  if (await run("window.snapshotRequests.length")) throw Error('Attachment sent without user action');
+  await click('.snapshot-actions button');
+  await wait("document.querySelector('.expression-assistant [role=log]').textContent.includes('快照测试回答')");
+  const request = await run("window.snapshotRequests[0]");
+  const summary = JSON.parse(request.messages[0].content);
+  if (request.employee !== 'snapshot' || !summary.question.includes('总结') ||
+      summary.snapshots[0].text !== '模拟摘录' || summary.snapshots[0].name !== 'sample.md') throw Error('Missing default summary');
   const bounds = "JSON.stringify(document.querySelector('.expression-assistant textarea').getBoundingClientRect().toJSON())";
   const originalBounds = await run(bounds);
   const sendBounds = "JSON.stringify(document.querySelector('.expression-assistant footer button').getBoundingClientRect().toJSON())";
@@ -192,7 +211,7 @@ app.whenReady().then(async () => {
       if(input.employee!=='framing'||!input.image.startsWith('data:image/jpeg;')||message.currentCrop.zoom!==1)throw Error('wrong vision request');
       window.framingCalls++;
       if(window.framingCalls===1)await new Promise(resolve=>window.releaseFraming=resolve);
-      return {content:JSON.stringify({centerX:.5,centerY:.7,zoom:1})};
+      return {content:'\x60\x60\x60json\\n'+JSON.stringify({centerX:.5,centerY:.7,zoom:1})+'\\n\x60\x60\x60'};
     };
     [...document.querySelectorAll('.ai-modes button')].find(b=>b.textContent==='图片裁切').click();
   })()`);

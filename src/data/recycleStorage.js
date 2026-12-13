@@ -104,8 +104,8 @@ export function changeArchived(storage, prefix, token, action) {
   if (!entry) throw Error('回收站记录已变化，请刷新。');
   const { collection, type } = entry;
   const record=collection==='knowledge'?readingNote(entry.record):entry.record;
-  const nextArchive = JSON.stringify(archive.filter(item => item !== entry));
-  if (action === 'purge') { storage.setItem(trashKey, nextArchive); return; }
+  const remaining = archive.filter(item => item !== entry);
+  if (action === 'purge') { storage.setItem(trashKey, JSON.stringify(remaining)); return; }
   if (action !== 'restore') throw Error('回收站操作无效。');
   const key = prefix + '.' + collection;
   const data = JSON.parse(storage.getItem(key) || (collection === 'knowledge' ? '{"notes":[],"projects":[]}' : '[]'));
@@ -123,21 +123,34 @@ export function changeArchived(storage, prefix, token, action) {
     if (type === 'music') {
       const lists = JSON.parse(storage.getItem(prefix + '.playlists') || '[]');
       const active = new Set([...lists, ...data.flatMap(track => track.playlists ?? [])].map(list => list.id));
+      // Keep the link on whichever side is still in the bin.
+      const pending = new Map(remaining.filter(item => item.type === 'playlist').map(item => [item.record.id, item]));
+      for (const membership of record.playlists ?? []) {
+        const list = pending.get(membership.id);
+        if (!list || active.has(membership.id)) continue;
+        list.members ??= [];
+        if (!list.members.some(member => member.id === record.id)) {
+          list.members.push({ id: record.id, membership });
+        }
+      }
       record.playlists = (record.playlists ?? []).filter(list => active.has(list.id));
     }
     data.unshift(record);
   }
-  const writes = [[trashKey, nextArchive], [key, JSON.stringify(encodeCollection(collection,data))]];
+  const writes = [[key, JSON.stringify(encodeCollection(collection,data))]];
   if (type === 'playlist' && entry.members?.length) {
     const members = new Map(entry.members.map(member => [member.id, member.membership]));
     const musicKey = prefix + '.music';
     const tracks = JSON.parse(storage.getItem(musicKey) || '[]');
-    for (const track of tracks) {
+    const active = new Set(tracks.map(track => track.id));
+    const pending = remaining.filter(item => item.type === 'music' && !active.has(item.record.id));
+    for (const track of [...tracks, ...pending.map(item => item.record)]) {
       if (members.has(track.id) && !track.playlists?.some(list => list.id === record.id)) {
         track.playlists = [...(track.playlists ?? []), members.get(track.id)];
       }
     }
     writes.push([musicKey, JSON.stringify(encodeCollection('music',tracks))]);
   }
+  writes.unshift([trashKey, JSON.stringify(remaining)]);
   commit(storage, writes);
 }

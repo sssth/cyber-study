@@ -88,7 +88,7 @@ export default function AssistantConversation({general,scopeId,targetScope,open,
      {general&&files.length>0&&<div className="snapshot-attachments" aria-label={t('i18n.snapshotFiles')}>{files.map(name=>
        <button type="button" disabled={busy} key={name} aria-label={t('i18n.removeAttachment',name)} onClick={()=>setFiles(items=>items.filter(file=>file!==name))}>{name} ×</button>
      )}</div>}
-     <textarea ref={input} aria-label={description} placeholder={introduction ?? description} rows={3}
+     <textarea ref={input} aria-label={description} placeholder={general && files.length ? t('i18n.snapshotSendHint') : (introduction ?? description)} rows={3}
      readOnly={busy} value={draft} onChange={e=>setDraft(e.target.value)}
      onKeyDown={e=>{
        if(e.nativeEvent.isComposing||e.keyCode===229)return;

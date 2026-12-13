@@ -1,5 +1,6 @@
 import { closePageTools } from '../../ui/closePageTools.js';
 import {placeName} from '../../../shared/placeName.js';
+import {hasConfirmedLocation} from './geo.js';
 import {searchMemberships} from './searchMemberships.js';
 import PagedItems from '../../ui/PagedItems.jsx';
 import {cropStyle} from '../../ui/media/PhotoCrop.jsx';
@@ -100,7 +101,7 @@ export default function GlobePanel({ onClose, navigationItem, initialPlace, work
   useSearchCount(scopeId(mode==='journey'?'journey':'globe'),busy?null:mode==='journey'?journeys.filter(j=>matchesItem('journey',j,search)).length:filtered.length);
   const viewerSequence = (viewerPhotos || photos).filter(p => !p.deletedAt);
   const viewIndex = viewerSequence.findIndex(p => p.id === viewId), viewed = viewerSequence[viewIndex];
-  useResultSource({ scopeId: mode === 'browse' ? (projection ? 'projection-geography' : 'geography') : scopeId(mode === 'journey' ? 'journey' : 'globe'), priority:projection?1020:20,projection,detail:Boolean(viewed),pointNames,loading:busy,blocked:mode==='browse'&&!viewed,matches:viewed?resultEntities('memory_point',[viewed]):mode==='journey'?resultEntities('journey',journeys.filter(j=>matchesItem('journey',j,search))):mode==='browse'?[]:resultEntities('memory_point',filtered)});
+  useResultSource({ guideState: () => mode==='point' && !viewed ? { unlocatedPhotos:filtered.filter(p=>!p.deletedAt && (p.photo || p.hash) && !hasConfirmedLocation(p)).length } : {}, scopeId: mode === 'browse' ? (projection ? 'projection-geography' : 'geography') : scopeId(mode === 'journey' ? 'journey' : 'globe'), priority:projection?1020:20,projection,detail:Boolean(viewed),pointNames,loading:busy,blocked:mode==='browse'&&!viewed,matches:viewed?resultEntities('memory_point',[viewed]):mode==='journey'?resultEntities('journey',journeys.filter(j=>matchesItem('journey',j,search))):mode==='browse'?[]:resultEntities('memory_point',filtered)});
   const dismiss = () => { setViewId(null); setViewerPhotos(null); returnFocus.current?.focus({ preventScroll:true }); };
   useImperativeHandle(backRef, () => () => {
     if (viewed) { dismiss(); return true; }

@@ -25,8 +25,50 @@ app.whenReady().then(async () => {
   const url = new URL('/tests/ui/usage-tips.html', process.env.STUDY_TEST_URL || 'http://127.0.0.1:5173').href;
   await win.loadURL(url);
   await wait("document.querySelector('.usage-tip') && document.querySelector('.interaction-menu > button')");
+  const homeTools = "!!document.querySelector('.command-toolbar-toggle') && !!document.querySelector('.ai-rail-button')";
+  await wait(homeTools);
+  await click('.interaction-menu > button');
+  await run(buttons + ".find(b => b.textContent === '画质与流畅度').click()");
+  await wait("!!document.querySelector('#graphics-title')");
+  await run("document.body.dispatchEvent(new PointerEvent('pointerdown', {bubbles:true}))");
+  await wait(homeTools + " && !document.querySelector('#room-interactions')");
+  const toggleSearch = () => click('#page-command-buttons button:first-child');
+  await toggleSearch();
+  await wait("!!document.querySelector('.unified-search')");
+  await toggleSearch();
+  await wait(homeTools + " && !document.querySelector('.unified-search')");
   await openFilm();
   await wait(tipText + " === '首条示例'");
+  await run(`window.packets=[];window.cyberStudy.ai={chatCurrent:async input=>{
+    window.packets.push(JSON.parse(input.messages[0].content));
+    return {content:input.phase==='route'?'{"read":[],"clarify":"哪一条？"}':'模拟完成'};
+  }};true`);
+  await click('.usage-tip-guide');
+  await wait("document.querySelector('.study-guide textarea')");
+  if(await run('window.packets.length')) throw Error('Opening a tip sent a model request');
+  // Change both search and selection after opening the guide.
+  await run(`(async()=>{
+    const {registerResultSource,resultEntities}=await import('/src/results/activeResults.js');
+    const {selectResults,clearSelection}=await import('/src/entities/entitySelection.js');
+    const {setSearch}=await import('/src/search/searchStore.js');
+    setSearch('movie',{query:'title:PRIVATE_QUERY',filters:{}});
+    const matches=resultEntities('movie',[1,2].map(id=>({id:'PRIVATE_ID'+id,title:'PRIVATE_TITLE'})));
+    const unregister=registerResultSource({},()=>({scopeId:'movie',priority:999,matches,guideState:()=>({secret:'PRIVATE_VALUE'})}));
+    selectResults(false);
+    window.cleanupGuide=()=>{clearSelection();unregister();setSearch('movie',{query:'',filters:{}})};
+    const field=document.querySelector('.study-guide textarea');
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(field,'这个怎么操作？');
+    field.dispatchEvent(new Event('input',{bubbles:true}));
+  })()`);
+  await click('.study-guide footer button');
+  await wait("window.packets.length===2 || document.querySelector('.study-guide [role=alert]') || document.querySelector('.study-guide [role=log]').textContent");
+  const packets=await run('window.packets');
+  if(packets.length!==2 || packets.some(p=>p.page.view!=='movie' || p.tip!=='首条示例' || p.tipProgress?.visit!==1 ||
+    p.tipTopics?.[0]!=='common.bulk'||p.state.selectedCount!==2||!p.state.allSelected||p.state.resultCount!==2||
+    !p.state.hasFilter||!p.state.sharedFields?.includes('title')||JSON.stringify(p).includes('PRIVATE_')))
+    throw Error('Unexpected guide context '+JSON.stringify(packets.map(p=>[p.page,p.state,p.tipTopics])));
+  await run('window.cleanupGuide()');
+  await click('.expression-assistant header > button');
   const coords = "['.usage-tip', '.command-toolbar-toggle'].map(s => document.querySelector(s).getBoundingClientRect().top).join(',')";
   const initial = JSON.stringify(await run(coords));
   await click('.command-toolbar-toggle');
@@ -50,6 +92,22 @@ app.whenReady().then(async () => {
   await wait("document.querySelector('.usage-tip').getBoundingClientRect().top > document.querySelector('.command-toolbar').getBoundingClientRect().bottom");
   win.setContentSize(800, 450);
   await wait("document.querySelector('.usage-tip').getBoundingClientRect().top > document.querySelector('.command-toolbar').getBoundingClientRect().bottom && innerHeight === 450");
+  for (const [lang, label] of [['en', 'Ask guide'], ['zh-CN', '问向导']]) {
+    await run(`import('/src/i18n/index.js').then(m => m.setLanguage('${lang}'))`);
+    await wait(`document.querySelector('.usage-tip header .usage-tip-next + .usage-tip-guide')?.textContent === '${label}'`);
+    if (!await run(`(() => {
+      const header = document.querySelector('.usage-tip header');
+      const items = [...header.children];
+      const toggle = header.querySelector('.usage-tip-toggle');
+      const toolbarWidth = parseFloat(getComputedStyle(toggle).getPropertyValue('--command-toolbar-width'));
+      return toggle.offsetWidth === toolbarWidth - 10 && header.scrollWidth <= header.clientWidth &&
+        items.every(item => {
+          const range = document.createRange();
+          range.selectNodeContents(item);
+          return range.getClientRects().length === 1 && item.scrollWidth <= item.clientWidth;
+        });
+    })()`)) throw Error('Usage tip header overflow: ' + lang);
+  }
   win.setContentSize(1200, 840);
   await click('.feature-overlay .display-close');
   await click('.interaction-menu > button');

@@ -1,3 +1,4 @@
+import { parseStructuredReply } from '../../../../electron/ai/structuredReply.mjs';
 import prompt from './prompt.txt?raw';
 import {cropFromReply} from './geometry.js';
 import {preview,writeCrop} from './pictures.js';
@@ -35,7 +36,7 @@ async function process(batch,items) {
         const content = JSON.stringify({request:batch.request,purpose:pic.purpose,imageWidth,imageHeight,
           targetAspect:pic.targetAspect,currentCrop:{...crop,zoom:full.width/crop.width}});
         const reply = await window.cyberStudy.ai.chatCurrent({employee:'framing',system:prompt,image,messages:[{role:'user',content}]});
-        const next = cropFromReply(JSON.parse(reply.content),aspect,ratio);
+        const next = cropFromReply(parseStructuredReply(reply.content),aspect,ratio);
         if (next) {
           await writeCrop(pic,pic.before,next);
           item.after = next;

@@ -40,12 +40,17 @@ __pycache__/
 /ai-settings.json
 /ai-settings.json.tmp
 
-# 快照保存目录：保留空文件夹（.gitkeep），忽略其中的内容
-/快照保存/*
-!/快照保存/.gitkeep
+# 快照保存目录：本地运行数据，整体不进仓库
+/快照保存/
 
 # 内部审计报告，不公开
 /premium-audit.json
+
+# 打包/导出脚本与 AI 助手指引（本地工具，不随仓库分发）
+/打包赛博书房.command
+/打包赛博书房完整画质版.command
+/导出场景资源包.command
+/AGENTS.md
 
 # 单独发布的场景资源
 场景发布包/

@@ -106,5 +106,49 @@ app.whenReady().then(async()=>{
    }
  }
  console.log('TOOLBAR_EDIT_LAYOUT_PASS');
+ const diaryURL = new URL('/tests/ui/content-interactions.html?feature=diary', process.env.STUDY_TEST_URL || 'http://127.0.0.1:5173').href;
+ const diaryKey = 'cyber-study.space.v1.diary';
+ async function openDiary(expected) {
+   await w.loadURL(diaryURL);
+   await pause();
+   const text = await evaluate("document.querySelector('.diary-today-text').value");
+   if (text !== expected) throw Error(`Expected diary "${expected}", got "${text}"`);
+ }
+ const writeDiary = rows => evaluate(`import('/src/data/spaceStorage.js').then(m => m.saveContentData('diary', ${JSON.stringify(rows)}))`);
+ const today = { id: 'today', date: new Date().toISOString(), text: 'original' };
+ await evaluate(`localStorage.removeItem('${diaryKey}-draft')`);
+ await writeDiary([today]);
+ await openDiary('original');
+ await evaluate(`(() => {
+   const field = document.querySelector('.diary-today-text');
+   Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(field, 'unfinished');
+   field.dispatchEvent(new Event('input', { bubbles: true }));
+ })()`);
+ await pause();
+ await openDiary('unfinished');
+ await writeDiary([{ ...today, text: 'edited elsewhere' }]);
+ await openDiary('edited elsewhere');
+ await writeDiary([]);
+ await openDiary('');
+ const switchMode = index => evaluate(`document.querySelectorAll('.shelf-view-bar [role=group] button')[${index}].click()`);
+ const yesterday = { id: 'yesterday', date: new Date(Date.now() - 86400000).toISOString(), text: 'previous day' };
+ await writeDiary([yesterday]);
+ await openDiary('');
+ await switchMode(1);
+ await pause();
+ const editDiary = () => evaluate("document.querySelector('.diary-paper').dispatchEvent(new MouseEvent('dblclick', { bubbles: true }))");
+ await editDiary();
+ await pause();
+ await editDiary();
+ await pause();
+ await evaluate(`window.confirm = () => true;
+   [...document.querySelectorAll('.edit-sidebar button')].find(button => button.textContent === '删除').click()`);
+ await pause();
+ await switchMode(0);
+ await pause();
+ if (await evaluate(`document.querySelector('.diary-today-text').value || JSON.parse(localStorage.getItem('${diaryKey}')).length`)) {
+   throw Error('Deleted historical entry leaked into today');
+ }
+ console.log('DIARY_DRAFT_PASS');
  app.quit();
 }).catch(error=>{console.error(error);app.exit(1);});

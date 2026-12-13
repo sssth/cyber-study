@@ -36,7 +36,7 @@ export default function SnapshotWorkspace({ open, host, shortcuts = defaultChatK
   const settingsRevision = useRef(0);
   const current = settings?.assignments?.snapshot;
   const provider = settings?.providers.find(p => p.id === current?.provider);
-  const canSend = !busy && provider?.hasApiKey && Boolean(draft.trim());
+  const canSend = !busy && provider?.hasApiKey && Boolean(draft.trim() || attachments.length);
   useEffect(() => {
     if (!open) return;
     if (!ai) {

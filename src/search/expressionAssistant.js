@@ -1,3 +1,4 @@
+import { parseStructuredReply } from '../../electron/ai/structuredReply.mjs';
 import {fieldCommand,scopeFields,valueKey} from './queryFields.js';
 import {choices,dateKeys,numberKeys,typeNames} from './typedFields.js';
 import {expressionModes,expressionState} from './filterExpression.js';
@@ -65,7 +66,7 @@ export function validCandidate(query,scope){
 }
 
 export function readAssistantReply(content,scope){
- const reply=JSON.parse(content);
+ const reply=parseStructuredReply(content);
  if(!reply || typeof reply!=='object'||Array.isArray(reply)||Object.keys(reply).length!==1)return null;
  const [kind]=Object.keys(reply);
  if(!['query','ask','unsupported'].includes(kind)||typeof reply[kind]!=='string'||!reply[kind].trim())return null;

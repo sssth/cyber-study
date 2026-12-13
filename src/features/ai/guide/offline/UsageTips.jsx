@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { translate, useLanguage } from '../../../../i18n/index.js';
 import { useGuideManuscript } from './useGuideManuscript.js';
-import { usageTipAt } from './usageTips.js';
+import { canFlipTips, sharedTips, usageTipAt } from './usageTips.js';
 
 import {useEmployees,useEnabledEmployees} from '../../employees.jsx';
 
@@ -69,13 +69,24 @@ export default function UsageTips({ enabled, paused, roomPage }) {
 
   const tip = pages && usageTipAt(pages, page, step);
   if (!enabled || paused || !tip || !host) return null;
-  const canFlip = pages.get(page).length + (pages.get('global')?.length || 0) > 1;
+  const canFlip = canFlipTips(pages, page);
+  function askGuide() {
+    const global = sharedTips(pages,page);
+    window.dispatchEvent(new CustomEvent('cyber-ask-guide', { detail: {
+      text: tip[language], topics: tip.topics,
+      progress: { visit: step + 1, localCount: pages.get(page).length, globalCount: global.length, global: global.includes(tip) }
+    }}));
+  }
   const toggleLabel = translate(expanded ? 'i18n.collapseUsageTips' : 'i18n.expandUsageTips');
   return createPortal(<aside className="usage-tip" data-expanded={expanded} aria-label={translate('i18n.usageTips')}>
     <header>
       {expanded && <strong>{translate('i18n.usageTips')}</strong>}
       {expanded && canFlip && <button type="button" className="usage-tip-next"
         onClick={() => remember(page, step + 1)}>{translate('i18n.nextTip')}</button>}
+      {expanded && guideEnabled && <button type="button" className="usage-tip-guide"
+        onClick={askGuide}>
+        {translate('i18n.askGuide')}
+      </button>}
       <button type="button" className="usage-tip-toggle" aria-expanded={expanded} aria-label={toggleLabel}
         title={toggleLabel} onClick={() => {
           setExpanded(!expanded);
@@ -83,6 +94,5 @@ export default function UsageTips({ enabled, paused, roomPage }) {
         }}>{expanded ? '›' : '‹'}</button>
     </header>
     {expanded && <p aria-live="polite">{tip[language]}</p>}
-    {expanded && guideEnabled && <button className="usage-tip-guide" onClick={()=>window.dispatchEvent(new CustomEvent('cyber-ask-guide',{detail:{text:tip[language]}}))}>{translate('i18n.askGuide')}</button>}
   </aside>, host);
 }

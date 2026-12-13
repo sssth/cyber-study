@@ -9,11 +9,11 @@
         },
         {
           "path": "src/App.jsx",
-          "sha256": "0d348966002b47c07f7da41b074a44d52efb1bb8664071c0a9718f784d99e192",
+          "sha256": "466a9c0b295a86c1fd39245f9ca6b2c7f88dafcfcfaf6ac96a36390e6237de51",
           "ranges": [
             [
-              342,
-              355
+              307,
+              321
             ]
           ]
         }
@@ -23,7 +23,10 @@
       "selectWhen": "跨区打开、定位实体与返回来源",
       "sources": [
         {
-          "path": "src/ui/useStudyNavigation.js"
+          "path": "src/ui/useStudyNavigation.js",
+          "required": [
+            "rememberOrigin"
+          ]
         },
         {
           "path": "src/ui/useNavigationState.js"
@@ -44,20 +47,30 @@
         },
         {
           "path": "src/App.jsx"
+        },
+        {
+          "path": "src/data/shortcuts.js",
+          "required": [
+            "shortcutGroups"
+          ]
         }
       ]
     },
-    "room.manual": {
-      "selectWhen": "查看手册、功能概览与页面提示的开关和轮换",
+    "room.tips": {
+      "selectWhen": "使用建议的开关和轮换",
       "sources": [
         {
-          "path": "src/features/manual/manualSections.js"
-        },
-        {
-          "path": "src/features/manual/ManualOperations.jsx"
+          "path": "src/App.jsx"
         },
         {
           "path": "src/features/ai/guide/offline/UsageTips.jsx"
+        },
+        {
+          "path": "src/features/ai/guide/offline/usageTips.js",
+          "required": [
+            "usageTipAt",
+            "sharedTips"
+          ]
         }
       ]
     },
@@ -87,7 +100,10 @@
       "selectWhen": "检索表达式、字段与检索字段开关",
       "sources": [
         {
-          "path": "src/search/logicQuery.js"
+          "path": "src/search/logicQuery.js",
+          "required": [
+            "precedence"
+          ]
         },
         {
           "path": "src/search/typedFields.js"
@@ -119,6 +135,9 @@
         },
         {
           "path": "src/ui/CommandToolbar.jsx"
+        },
+        {
+          "path": "src/ui/commandStatus.js"
         },
         {
           "path": "src/ui/ContentCommands.jsx"
@@ -160,7 +179,10 @@
       "selectWhen": "当前结果、页面覆盖以及不同应用取数范围",
       "sources": [
         {
-          "path": "src/results/activeResults.js"
+          "path": "src/results/activeResults.js",
+          "required": [
+            "currentResultSource"
+          ]
         },
         {
           "path": "src/results/useResultSource.js"
@@ -203,7 +225,7 @@
         },
         {
           "path": "src/features/library/ReaderOverlay.jsx",
-          "sha256": "2b6e3f820de25aeaad43ac1d518c6f3d3f833b11f5aff06385b8fc3746220302",
+          "sha256": "bf4290fccfd12e0d5cc73540cccd6ad113954705b61c166baf2d75c16197cc2f",
           "ranges": [
             [
               615,
@@ -224,7 +246,7 @@
         },
         {
           "path": "src/features/library/ReaderOverlay.jsx",
-          "sha256": "2b6e3f820de25aeaad43ac1d518c6f3d3f833b11f5aff06385b8fc3746220302",
+          "sha256": "bf4290fccfd12e0d5cc73540cccd6ad113954705b61c166baf2d75c16197cc2f",
           "ranges": [
             [
               140,
@@ -234,7 +256,7 @@
         },
         {
           "path": "src/features/library/LibraryShelf.jsx",
-          "sha256": "19e76a19a0da36910a94b3132dd0348e0c715af64e6539a6b3c9c1a468dc8a86",
+          "sha256": "6b805fedfa6eb56724a349300392c04994162a63e8931497167266544b8a413d",
           "ranges": [
             [
               93,
@@ -249,7 +271,7 @@
       "sources": [
         {
           "path": "src/features/library/ReaderOverlay.jsx",
-          "sha256": "2b6e3f820de25aeaad43ac1d518c6f3d3f833b11f5aff06385b8fc3746220302",
+          "sha256": "bf4290fccfd12e0d5cc73540cccd6ad113954705b61c166baf2d75c16197cc2f",
           "ranges": [
             [
               542,
@@ -279,7 +301,7 @@
       "sources": [
         {
           "path": "src/features/library/LibraryShelf.jsx",
-          "sha256": "19e76a19a0da36910a94b3132dd0348e0c715af64e6539a6b3c9c1a468dc8a86",
+          "sha256": "6b805fedfa6eb56724a349300392c04994162a63e8931497167266544b8a413d",
           "ranges": [
             [
               80,
@@ -305,7 +327,7 @@
       "sources": [
         {
           "path": "src/features/library/DisplayShelf.jsx",
-          "sha256": "adf75af860a79fb958cabdad9e48ea42fe6ebff5ef948f1f0a25659dea3f67da",
+          "sha256": "348bd8cddfc78bd4c5b8b492c63ebb66b6690e94485e27c872841ac29c0b6748",
           "ranges": [
             [
               54,
@@ -327,7 +349,7 @@
         },
         {
           "path": "src/features/library/LibraryShelf.jsx",
-          "sha256": "19e76a19a0da36910a94b3132dd0348e0c715af64e6539a6b3c9c1a468dc8a86",
+          "sha256": "6b805fedfa6eb56724a349300392c04994162a63e8931497167266544b8a413d",
           "ranges": [
             [
               40,
@@ -370,7 +392,10 @@
           "path": "src/features/library/ReaderOverlay.jsx"
         },
         {
-          "path": "src/features/library/readingSearch.js"
+          "path": "src/features/library/readingSearch.js",
+          "required": [
+            "readingMatches"
+          ]
         },
         {
           "path": "src/features/library/useReadingSession.js"
@@ -382,7 +407,7 @@
       "sources": [
         {
           "path": "src/features/library/ReaderOverlay.jsx",
-          "sha256": "2b6e3f820de25aeaad43ac1d518c6f3d3f833b11f5aff06385b8fc3746220302",
+          "sha256": "bf4290fccfd12e0d5cc73540cccd6ad113954705b61c166baf2d75c16197cc2f",
           "ranges": [
             [
               749,
@@ -395,6 +420,12 @@
         },
         {
           "path": "src/features/library/ExcerptAnnotations.jsx"
+        },
+        {
+          "path": "src/features/library/excerptPersistence.js",
+          "required": [
+            "persistExcerptChange"
+          ]
         }
       ]
     },
@@ -425,11 +456,25 @@
       "sources": [
         {
           "path": "src/features/music/MusicPlayer.jsx",
-          "sha256": "fa1b1c7ec1c100594f2e1dc8e846c55489914218acb79c0a7c65028b7761c4d8",
+          "sha256": "a1a34ca23f5613c692a13e2c6553fac11347921b064db84cf9f9822406136391",
           "ranges": [
             [
-              633,
-              689
+              641,
+              645
+            ],
+            [
+              647,
+              658
+            ],
+            [
+              661,
+              679
+            ]
+          ],
+          "supplementary": [
+            [
+              680,
+              697
             ]
           ]
         },
@@ -446,11 +491,53 @@
       "sources": [
         {
           "path": "src/features/music/MusicPlayer.jsx",
-          "sha256": "fa1b1c7ec1c100594f2e1dc8e846c55489914218acb79c0a7c65028b7761c4d8",
+          "sha256": "a1a34ca23f5613c692a13e2c6553fac11347921b064db84cf9f9822406136391",
           "ranges": [
             [
-              690,
-              838
+              162,
+              181
+            ],
+            [
+              698,
+              716
+            ],
+            [
+              748,
+              767
+            ]
+          ],
+          "supplementary": [
+            [
+              718,
+              723
+            ],
+            [
+              724,
+              747
+            ],
+            [
+              776,
+              782
+            ],
+            [
+              784,
+              802
+            ],
+            [
+              803,
+              827
+            ],
+            [
+              829,
+              832
+            ],
+            [
+              834,
+              844
+            ],
+            [
+              846,
+              851
             ]
           ]
         },
@@ -497,7 +584,10 @@
           "path": "src/features/globe/GlobeBrowser.jsx"
         },
         {
-          "path": "src/features/globe/filterMemories.js"
+          "path": "src/features/globe/filterMemories.js",
+          "required": [
+            "filterGlobeMemories"
+          ]
         }
       ]
     },
@@ -512,6 +602,16 @@
         },
         {
           "path": "src/features/globe/GlobePanel.jsx"
+        },
+        {
+          "path": "src/features/globe/geo.js",
+          "required": ["hasConfirmedLocation"]
+        },
+        {
+          "path": "src/features/globe/searchMemberships.js",
+          "required": [
+            "searchMemberships"
+          ]
         }
       ]
     },
@@ -537,6 +637,12 @@
         },
         {
           "path": "src/entities/CatalogEditor.jsx"
+        },
+        {
+          "path": "src/entities/catalog.js",
+          "required": [
+            "buildCatalog"
+          ]
         }
       ]
     },
@@ -547,7 +653,10 @@
           "path": "src/resultApplications/EntityGraph.jsx"
         },
         {
-          "path": "src/entities/edges.js"
+          "path": "src/entities/edges.js",
+          "required": [
+            "relationLabels"
+          ]
         }
       ]
     },
@@ -599,10 +708,13 @@
       ]
     },
     "ai.snapshot": {
-      "selectWhen": "快照员工、选附件与对话",
+      "selectWhen": "快照员工、选附件与对话、只发附件自动总结",
       "sources": [
         {
-          "path": "src/features/ai/SnapshotWorkspace.jsx"
+          "path": "src/search/ExpressionAssistant.jsx"
+        },
+        {
+          "path": "src/resultApplications/SnapshotCommand.jsx"
         },
         {
           "path": "src/data/snapshotPrompt.js"
@@ -631,6 +743,12 @@
         },
         {
           "path": "src/features/ai/framing/session.js"
+        },
+        {
+          "path": "src/features/ai/framing/geometry.js",
+          "required": [
+            "cropFromReply"
+          ]
         }
       ]
     },
@@ -644,7 +762,16 @@
           "path": "src/features/ai/guide/structure.js"
         },
         {
+          "path": "src/features/ai/guide/pageState.js"
+        },
+        {
           "path": "src/features/ai/guide/offline/UsageTips.jsx"
+        },
+        {
+          "path": "src/ui/AIWindow.jsx",
+          "required": [
+            "currentPage"
+          ]
         }
       ]
     },
@@ -678,6 +805,14 @@
         },
         {
           "path": "electron/ai/aiUsage.cjs"
+        },
+        {
+          "path": "electron/ai/aiUsageReport.cjs",
+          "required": [
+            "query",
+            "add",
+            "range"
+          ]
         }
       ]
     }

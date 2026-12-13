@@ -1,16 +1,10 @@
-import { frontModal } from './frontModal.js';
+import { readCommandStatus, disabledReason, buttons } from './commandStatus.js';
 import { commands, invokeCommand } from './commands.js';
 import { translate } from '../i18n/index.js';
 import { getSelection, subscribeSelection } from '../entities/entitySelection.js';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
-import { isCreating } from './ContentCommands.jsx';
-import { commandTargetMode } from './commandTarget.js';
 
-const buttons = [
-  ['search', 'i18n.search'], ['create', 'i18n.new'], ['selectAll', 'i18n.selectEntities'], ['edit', 'i18n.edit'],
-  ['snapshot', 'i18n.snapshot'], ['relate', 'i18n.link']
-];
 const tracked = 'dialog, [data-create-active], [data-edit-active], .unified-search, .feature-overlay, .statistics-grid, [data-recycle-bin], [data-local-selection]';
 const expandedKey = 'cyber-study.command-toolbar.expanded';
 
@@ -31,25 +25,7 @@ export default function CommandToolbar({ shortcuts }) {
 
   useEffect(() => {
     const sync = () => {
-      const modal = frontModal();
-      const mode = commandTargetMode();
-      const relate = modal?.matches('.content-relation-dialog') ?? false;
-      const projection = modal?.matches('.map-projection') ?? false;
-      setStatus({
-        host: modal || document.fullscreenElement || document.body,
-        available: !modal || relate || projection,
-        loading: projection && !modal.querySelector('.feature-overlay'),
-        relationDialog: relate,
-        stats: !modal && Boolean(document.querySelector(".statistics-grid")),
-        trash: !modal && Boolean(document.querySelector("[data-recycle-bin]")),
-        localSelection: [...document.querySelectorAll("[data-local-selection]")].some(node => !node.closest("[inert]") && node.checkVisibility()),
-        mode,
-        search: Boolean(document.querySelector('.unified-search')),
-        create: isCreating(),
-        edit: mode === 'edit' || document.body.hasAttribute('data-item-editing') ||
-          Boolean(document.querySelector('[data-edit-active]')),
-        relate: mode === 'relate' || relate
-      });
+      setStatus(readCommandStatus());
     };
     const observer = new MutationObserver(records => {
       if (records.some(record => record.type === 'attributes' ||
@@ -80,15 +56,13 @@ export default function CommandToolbar({ shortcuts }) {
       </button>
       <div id="page-command-buttons" hidden={!expanded}>
         {buttons.map(([id, label]) => {
-          const unavailable = (status.trash && !['search', 'selectAll', 'edit'].includes(id)) ||
-            (status.stats && !['search', 'create', 'edit'].includes(id));
           const { shortcut } = commands[id];
           const hint = shortcut ? shortcuts[shortcut]?.join(' / ') :
             id === 'edit' ? translate("i18n.doubleClickAnItem") : translate("i18n.rightClickAnItem");
           const selecting = status.mode === id;
           return <button key={id} type="button"
             aria-pressed={id === 'selectAll' ? Boolean(selection || status.localSelection) : id === 'snapshot' ? undefined : status[id]}
-            disabled={unavailable || (id === 'relate' && selection?.canRelate === false) || id !== 'snapshot' && (status.loading || (id === 'edit' && status.relationDialog))}
+            disabled={Boolean(disabledReason(id,status,selection))}
             title={selecting ? translate("i18n.selectAnItem") : [translate(label), hint].filter(Boolean).join(' · ')}
             onClick={click => invokeCommand(id, click.currentTarget)}>
             {translate(label)}

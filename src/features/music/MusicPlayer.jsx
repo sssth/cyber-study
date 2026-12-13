@@ -198,7 +198,15 @@ export default function MusicPlayer({ catalogItem, onCatalogClose, navigation, o
   }
   const browserFilter=filteredLists.has(activeFilter)?activeFilter:filteredLists.keys().next().value??'';
   const displayedTracks=filteredLists.get(browserFilter)?.songs??[];
-  useResultSource({ scopeId: 'music', priority:10,applications:{selectAll:musicView==='player'?undefined:resultEntities('music',displayedTracks)},label:musicView==='player'?translate("i18n.recordPlayer"):translate("i18n.playlistsAndTracks"),detail:musicView==='player',enabled:open,matches:musicView==='player'?resultEntities('music',[current]):[...resultEntities('playlist',[...filteredLists.values()].map(list=>list.record)),...resultEntities('music',displayedTracks)]});
+  // 搜索命中数跨歌单统计，结果应用只处理当前歌单展示的曲目。
+  useResultSource({
+    scopeId: 'music', guideState: () => ({ playing, playbackMode, hasTrack:Boolean(current) }),
+    priority: 10,
+    enabled: open,
+    label: musicView === 'player' ? translate("i18n.recordPlayer") : translate("i18n.playlistsAndTracks"),
+    detail: musicView === 'player',
+    matches: resultEntities('music', musicView === 'player' ? [current] : displayedTracks)
+  });
   const playlistMatches = search.filters.playlistId
     ? new Set([...filteredLists.values()].flatMap(list => list.songs.map(track=>track.id))) : null;
   const candidateTracks = tracks.filter(track => {

@@ -17,16 +17,33 @@ import GlobalSearch from '../../src/search/GlobalSearch.jsx';
 import UnifiedSearch from '../../src/search/UnifiedSearch.jsx';
 import {saveSpaceData} from '../../src/data/spaceStorage.js';
 import { currentResultInput } from '../../src/results/activeResults.js';
-import {setSearch} from '../../src/search/searchStore.js';
+import SnapshotCommand from '../../src/resultApplications/SnapshotCommand.jsx';
+import {commands} from '../../src/ui/commands.js';
+import {getSearchCount, setSearch} from '../../src/search/searchStore.js';
 import '../../src/styles/global.css';import '../../src/styles/features.css';import '../../src/styles/reader.css';import '../../src/styles/immersive.css';
 const photos=['p1','p2','p3','p4'].map((id,i)=>({id,title:id,latitude:30+i,longitude:110+i,locationStatus:'confirmed',visitStatus:'visited'}));
 window.cyberStudy={globe:async()=>({photos,journeys:[{id:'j1',title:'旅途甲',pointIds:['p1','p2']},{id:'j2',title:'旅途乙',pointIds:['p3']}]}),onGlobeProgress:()=>()=>{}};
 const books=Array.from({length:45},(_,i)=>({id:'b'+i,createdAt:new Date(Date.UTC(2026,10,16)-i*86400000).toISOString(),title:'测试书'+i,author:'作者',content:'# 测试章节\n\n测试摘录及其上下文'}));
+window.cyberStudy.snapshots = {save: async ({markdown}) => {
+  window.savedMarkdown = markdown;
+  return 'test.md';
+}};
+window.savePreviewSnapshot = () => {
+  window.savedMarkdown = null;
+  window.dispatchEvent(new Event(commands.snapshot.event));
+  return window.savedMarkdown;
+};
+window.previewSearchCount = getSearchCount;
 saveSpaceData('typewriter',[{id:'w1',title:'完成',text:'甲',status:'completed'},{id:'w2',title:'未完成',text:'乙',status:'in_progress'}]);
 saveSpaceData('movies',[{id:'f1',createdAt:'2026-11-15T12:00:00Z',title:'影片甲'},{id:'f2',title:'影片乙'}]);
-saveSpaceData('playlists',[{id:'l1',title:'歌单甲'},{id:'l2',title:'歌单乙'}]);
-saveSpaceData('music',[{id:'s1',title:'歌曲甲',playlists:[{id:'l1',title:'歌单甲'}]},{id:'s2',title:'歌曲乙',playlists:[{id:'l2',title:'歌单乙'}]}]);
-saveSpaceData('diary',Array.from({length:4},(_,i)=>({id:'d'+i,date:`2026-11-${10+i}T00:00:00Z`,text:i<2?'甲日记':'乙日记'})));
+const lists = [{id:'l1',title:'歌单甲'},{id:'l2',title:'歌单乙'},{id:'l3',title:'歌单丙'}];
+saveSpaceData('playlists', lists);
+saveSpaceData('music', Array.from({length:10}, (_, i) => ({
+  id:'s'+(i+1), title:'歌曲'+(i+1), playlists:[lists[i<5 ? 0 : i<8 ? 1 : 2]]
+})));
+saveSpaceData('diary', Array.from({length:12}, (_, i) => ({
+  id:'d'+i, date:`2026-11-${10+i}T00:00:00Z`, text:(i===2 || i===3 ? '乙日记' : '甲日记')+i
+})));
 saveSpaceData('memo',[{id:'m1',type:'sticky',text:'板上',showOnBoard:true,x:0,y:0},{id:'m2',type:'sticky',text:'板外',showOnBoard:false,x:0,y:0},{id:'t1',type:'todo',text:'待办',showOnBoard:true,x:40,y:40}]);
 saveSpaceData('content-relations',[
  ...Array.from({length:4},(_,i)=>({id:'diary-link-'+i,fromId:'diary:d'+i,toId:'memory_point:p'+(i+1),relationType:'related'})),
@@ -45,6 +62,7 @@ function Preview(){const[page,setPage]=useState('memo'),[active,setActive]=useSt
  <ContentRelationshipPanel books={books} onNavigate={()=>{}}/>
  <GlobalSearch books={books} enabled={page==='scene'} onOpen={()=>{}}/>
  <ContentCommands shortcuts={shortcuts} disabled={active} viewKey={page}/>
+ <SnapshotCommand shortcuts={shortcuts} disabled={active}/>
  <MapProjection shortcuts={shortcuts} disabled={false} onOpen={()=>{}} onActiveChange={setActive}/>
  <UnifiedSearch shortcuts={shortcuts} disabled={active} viewKey={page}/></main>;
 }

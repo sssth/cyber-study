@@ -124,8 +124,9 @@ async function report({question,previous,language}, {root,chat,names,now=Date.no
   const context={question,previous,language,timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone,cutoff:new Date(cutoff).toISOString(),catalog,names};
   const first=await ask(instructions,context);
   let plan;
-  try { plan=JSON.parse(first.content.trim().replace(/^\x60\x60\x60(?:json)?\s*|\s*\x60\x60\x60$/gi,'')); } catch { invalid(); }
-  if (typeof plan?.clarify==='string' && plan.clarify.trim()) return {answer:plan.clarify};
+  const {parseStructuredReply}=await import('./structuredReply.mjs');
+  try { plan=parseStructuredReply(first.content); } catch { invalid(); }
+  if (Object.keys(plan).length===1 && typeof plan.clarify==='string' && plan.clarify.trim()) return {answer:plan.clarify};
   const table=query(calls,plan,cutoff);
   const result={plan,table};
   try {

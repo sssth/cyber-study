@@ -4,7 +4,7 @@ import english from '../../electron/i18n/en.json' with { type: 'json' };
 
 const languages = { 'zh-CN': chinese, en: english };
 const storageKey = 'cyber-study-language';
-const defaultLanguage = 'en';
+const defaultLanguage = 'zh-CN';
 
 function readLanguage() {
   try {

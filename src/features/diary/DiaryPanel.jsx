@@ -17,7 +17,7 @@ import { ContentCommand } from '../../ui/ContentCommands.jsx';
 import { useSearchCount, useSearchScope, SearchStatus, dateFilters } from '../../search/useSearchScope.jsx';
 import { matchesItem } from '../../search/searchCore.js';
 import ContentActions from '../../ui/ContentActions.jsx';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ActionWorkspace, FeaturePanel } from '../ui.jsx';
 import { createId, loadSpaceData, readImageFile, saveContentData, saveSpaceData } from '../../data/spaceStorage.js';
 
@@ -26,6 +26,29 @@ const diaryDay = (value = new Date()) => {
   const date = new Date(value);
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 };
+
+// Compare the saved version without storing a second copy of its photos.
+function draftBase(entry) {
+  if (!entry) return null;
+  const json = JSON.stringify(entry);
+  let hash = 2166136261;
+  for (let i = 0; i < json.length; i++) hash = Math.imul(hash ^ json.charCodeAt(i), 16777619);
+  return entry.id + ':' + json.length + ':' + hash;
+}
+
+function todayDraft(today) {
+  const cached = loadSpaceData('diary-draft', null);
+  if (cached?.day === diaryDay() && cached.draft) {
+    if (cached.base === draftBase(today)) return cached.draft;
+    // Legacy drafts without an ID may be unsaved first entries.
+    if (cached.base === undefined && !today && !cached.draft.id && !cached.draft.date) {
+      const deleted = loadSpaceData('recycle', []).some(item =>
+        item.type === 'diary' && diaryDay(item.record.date) === cached.day);
+      if (!deleted) return cached.draft;
+    }
+  }
+  return today ?? { mood: '', text: '', photo: '' };
+}
 
 const diaryPhotos = entry => entry.photos ?? [entry.photo].filter(Boolean);
 const diaryPlacements = entry => entry.placements ?? diaryPhotos(entry).map((_, index) => ({ id: `legacy-${index}`, photoIndex: index, x: 8 + index % 3 * 28, y: 70 + Math.floor(index / 3) * 150 }));
@@ -71,8 +94,7 @@ export default function DiaryPanel({ onClose, navigationItem, editItem }) {
   const [entries, setEntries] = useState(() => loadSpaceData('diary', []));
   const [draft, setDraft] = useState(() => {
     if (editItem) return { ...entries.find(entry => entry.id === editItem.id) };
-    const cached = loadSpaceData('diary-draft', null);
-    return cached?.day === diaryDay() ? cached.draft : entries.find(entry => diaryDay(entry.date) === diaryDay()) ?? { mood: '', text: '', photo: '' };
+    return todayDraft(entries.find(entry => diaryDay(entry.date) === diaryDay()));
   });
   const [error, setError] = useState('');
   const [editorOpen, setEditorOpen] = useState(false);
@@ -84,12 +106,14 @@ export default function DiaryPanel({ onClose, navigationItem, editItem }) {
   const [opened, setOpened] = useNavigationState('diary','opened',() => navigationItem?.type === 'diary' ? navigationItem.id : null, { preferInitial:navigationItem?.type === 'diary' });
   const [cropIndex,setCropIndex]=useState(null);
   const [editing, setEditing] = useState(() => editItem?.id ?? entries.find(entry => diaryDay(entry.date) === diaryDay())?.id ?? null);
+  const original = entries.find(entry => entry.id === editing);
+  const base = useMemo(() => draftBase(original), [original]);
   useEffect(() => {
-    if (editItem) return;
-    if (!editing || entries.find(entry => entry.id === editing)?.date && diaryDay(entries.find(entry => entry.id === editing).date) === diaryDay()) {
-      if (!saveSpaceData('diary-draft', { day: diaryDay(), draft })) setError(translate("i18n.couldNotSaveTheDraftLocalStorage"));
+    if (editItem || mode !== 'write' || (editing && (!original || diaryDay(original.date) !== diaryDay()))) return;
+    if (!saveSpaceData('diary-draft', { day: diaryDay(), base, draft })) {
+      setError(translate("i18n.couldNotSaveTheDraftLocalStorage"));
     }
-  }, [draft, editing]);
+  }, [draft, editing, original, base, editItem, mode]);
   useEditSession(editorOpen, () => setEditorOpen(false));
   const editingDiaryPage = mode === 'write' && editFromBook.current;
   useEditSession(editingDiaryPage, () => { if (!editorOpen) readDiary(); }, { editing: false });
@@ -161,7 +185,21 @@ export default function DiaryPanel({ onClose, navigationItem, editItem }) {
   const pageIndex = opened ? filtered.findIndex(entry => entry.id === opened) : 0;
   const currentIndex = pageIndex < 0 ? 0 : pageIndex;
   const currentPage = filtered[currentIndex];
-  useResultSource({ scopeId: 'diary', priority:10,detail:true,label:translate("i18n.journal"),allowGroupRelations:mode==='read',applications:{selectAll:mode==='read'?resultEntities('diary',filtered):undefined,snapshot:resultEntities('diary',mode==='read'?[currentPage]:[{...draft,id:editing || draft.id}])},matches:resultEntities('diary',mode==='read'?filtered:[entries.find(e=>e.id===editing) || entries.find(e=>diaryDay(e.date)===diaryDay(draft.date ?? new Date()))])});
+  const reading = mode === 'read';
+  useResultSource({
+    scopeId: 'diary', guideState: () => ({ photoCount:diaryPhotos(reading ? currentPage ?? {} : draft).length }),
+    priority: 10,
+    label: translate("i18n.journal"),
+    detail: !reading,
+    allowGroupRelations: reading,
+    matches: resultEntities('diary', reading ? filtered : [
+      entries.find(e => e.id === editing) ||
+      entries.find(e => diaryDay(e.date) === diaryDay(draft.date ?? new Date()))
+    ]),
+    applications: reading ? undefined : {
+      snapshot: resultEntities('diary', [{ ...draft, id: editing || draft.id }])
+    }
+  });
   const [turnDirection, setTurnDirection] = useState('next');
   const turnPage = direction => {
     const next = filtered[currentIndex + direction];
@@ -199,7 +237,9 @@ export default function DiaryPanel({ onClose, navigationItem, editItem }) {
     const saved = { ...existing, ...draft, format: draft.format ?? prefs, id: existing?.id ?? createId('diary'), date: existing?.date ?? new Date().toISOString() };
     const next = existing ? entries.map(entry => entry.id === existing.id ? saved : entry) : [saved, ...entries];
     if (!persist(next)) return false;
+    if (diaryDay(saved.date) === diaryDay()) saveSpaceData('diary-draft', null);
     setEditing(saved.id);
+    setDraft(saved);
     setOpened(saved.id);
     setEditorOpen(false);
     return true;
@@ -214,9 +254,9 @@ export default function DiaryPanel({ onClose, navigationItem, editItem }) {
     editFromBook.current = false;
     if (mode === 'write' && (editing || draft.text.trim() || diaryPhotos(draft).length) && addEntry() === false) return;
     setEditorOpen(false);
+    if (mode === 'write' && (!original || diaryDay(original.date) === diaryDay())) return;
     const today = entries.find(entry => diaryDay(entry.date) === diaryDay());
-    const cached = loadSpaceData('diary-draft', null);
-    setDraft(cached?.day === diaryDay() ? cached.draft : today ?? { mood: '', text: '', photo: '' });
+    setDraft(todayDraft(today));
     setEditing(today?.id ?? null);
     setMode('write');
   };
@@ -275,7 +315,14 @@ export default function DiaryPanel({ onClose, navigationItem, editItem }) {
         <WorkspaceActions>
           <button type="button" onClick={() => { if (addEntry() && editItem) onClose(); }}>{editing ? translate("i18n.save") : translate("i18n.saveTodaySEntry")}</button>
           {editing && <button type="button" onClick={() => {
-            if (window.confirm(translate("i18n.deleteThisDiaryEntry")) && persist(entries.filter(item => item.id !== editing)) !== false) { setEditing(null); setMode('read'); if (editItem) onClose(); }
+            if (!window.confirm(translate("i18n.deleteThisDiaryEntry")) || !persist(entries.filter(item => item.id !== editing))) return;
+            if (diaryDay(original?.date) === diaryDay()) saveSpaceData('diary-draft', null);
+            editFromBook.current = false;
+            setEditorOpen(false);
+            setEditing(null);
+            setDraft({ text: '', mood: '', photo: '' });
+            setMode('read');
+            if (editItem) onClose();
           }}>{translate("i18n.delete")}</button>}
         </WorkspaceActions>
       </div>);

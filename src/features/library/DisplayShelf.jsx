@@ -36,7 +36,7 @@ export default function DisplayShelf({ shelf, books, readingRecords, openBook, o
  const {visibleBooks} = useLibrarySearch(shelfBooks, null, search, true, parseMarkdownContent, readingRecords);
  const visibleIds = new Set(visibleBooks.map(book => book.id));
  const visibleActive=active.filter(e=>visibleIds.has(e.bookId));
- useResultSource({ scopeId: scopeId, priority:35,matches:resultEntities('book',visibleActive.map(e=>lookup.get(e.bookId)))});
+ useResultSource({ scopeId: scopeId, guideState: () => ({ arrangingShelf:editing, pendingBooks:queue.length }), priority:35,matches:resultEntities('book',visibleActive.map(e=>lookup.get(e.bookId)))});
  const displayLayout=useMemo(()=>{try{return {items:hasSearch(search)?filterShelfLayout(shelf,active,visibleIds):layout.items};}catch(e){return {items:[],error:e.message};}},[layout,shelf,search,books,readingRecords]);
  useSearchCount(scopeId,visibleActive.length);
  useEffect(()=>{if(picked&&!queue.length&&!visibleIds.has(picked.bookId))pick(null);setGhost(null);},[search]);

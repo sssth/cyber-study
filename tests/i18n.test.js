@@ -35,7 +35,13 @@ test('language changes apply immediately and are restored on startup', async t =
   }
 
   const messages = await import('../src/i18n/index.js');
+  assert.equal(native.nativeText(webContents, 'i18n.nativeBookFiles'), '书籍文件');
   messages.updateDocumentLanguage();
+  assert.equal(document.documentElement.lang, 'zh-CN');
+  assert.equal(document.title, '赛博书房');
+  assert.equal(messages.translate('i18n.startingApp'), '正在启动赛博书房');
+
+  messages.setLanguage('en');
   assert.equal(document.documentElement.lang, 'en');
   assert.equal(messages.translate('i18n.interfaceLanguage'), 'Language');
   assert.equal(native.nativeText(webContents, 'i18n.nativeBookFiles'), 'Book files');
@@ -43,6 +49,9 @@ test('language changes apply immediately and are restored on startup', async t =
     'The model reply was interrupted. Try again.');
   assert.equal(messages.translateError('无法连接到 Test Provider，请检查网络连接。'),
     'Could not connect to Test Provider. Check your internet connection.');
+
+  const englishSession = await import('../src/i18n/index.js?englishSession');
+  assert.equal(englishSession.translate('i18n.interfaceLanguage'), 'Language');
 
   messages.setLanguage('zh-CN');
   assert.equal(document.documentElement.lang, 'zh-CN');

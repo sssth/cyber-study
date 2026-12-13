@@ -54,7 +54,7 @@ export default function RecycleBin({ search, revision, onBooksChanged }) {
     } else edit(picked.map(item => item.token));
   }
   useResultSource({
-    scopeId: 'entity-trash', searchSelectAll: !editing, priority: 56, blocked: true, matches: [],
+    scopeId: 'entity-trash', guideState: () => ({ localSelected:picked.length }), searchSelectAll: !editing, priority: 56, blocked: true, matches: [],
     selectVisible() {
       if (lock.current) return;
       edit([]);

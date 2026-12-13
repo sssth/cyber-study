@@ -607,7 +607,7 @@ function ReaderOverlay({
     ...resultEntities('excerpt', chapterNotes.map(([, notes]) => ({ ...notes[0], chapterTitle, notes })))
   ] : [], [activeBook, blocks, chapters, displayedChapter, chapterTitle, chapterNotes]);
   useResultSource({ scopeId: scopeId, 
-    priority: 30, detail: true, label: translate("i18n.readBook"), position: chapterTitle, enabled: mode === 'reading',
+    priority: 30, guideState: () => ({ pagedReading:paged, allBookSettings }), detail: true, label: translate("i18n.readBook"), position: chapterTitle, enabled: mode === 'reading',
     selectVisible: () => setAllBookSettings(current => !current),
     matches: resultEntities('book', [activeBook]), applications: { snapshot: snapshotEntities }
   });

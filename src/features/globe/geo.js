@@ -3,10 +3,15 @@ export function globePosition(latitude, longitude, radius = 1) {
   const lat = latitude * Math.PI / 180, lon = longitude * Math.PI / 180;
   return [radius * Math.cos(lat) * Math.cos(lon), radius * Math.sin(lat), -radius * Math.cos(lat) * Math.sin(lon)];
 }
+export function hasConfirmedLocation(photo) {
+  return photo.locationStatus === 'confirmed' && Number.isFinite(photo.latitude) && Number.isFinite(photo.longitude)
+    && Math.abs(photo.latitude) <= 90 && Math.abs(photo.longitude) <= 180;
+}
+
 export function memoryPlaces(photos) {
   const places = new Map();
   for (const photo of photos) {
-    if (photo.deletedAt || photo.locationStatus !== 'confirmed' || !Number.isFinite(photo.latitude) || !Number.isFinite(photo.longitude) || Math.abs(photo.latitude) > 90 || Math.abs(photo.longitude) > 180) continue;
+    if (photo.deletedAt || !hasConfirmedLocation(photo)) continue;
     // Only group genuinely identical coordinates; nearby distinct places remain distinct.
     const longitude = photo.longitude === 180 ? -180 : photo.longitude;
     const key = `${photo.latitude},${longitude}`;

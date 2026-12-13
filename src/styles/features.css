@@ -1541,6 +1541,7 @@ button.admin-card.copying-work-card:focus-visible { outline:2px solid var(--cyan
 .field-settings-list{display:grid;gap:2px}
 .field-settings-list label{display:flex;gap:10px;align-items:center;padding:6px 8px;cursor:pointer}
 .field-settings-list label:hover{background:#ffffff10}
+.field-settings-list input[type="checkbox"] { flex:none; accent-color:var(--cyan); cursor:pointer; }
 .field-settings-list label span{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
 .field-settings-list code{font-size:.82em;opacity:.76;overflow-wrap:anywhere}
 

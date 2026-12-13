@@ -15,7 +15,7 @@
 | 目标 | 从这里开始 |
 | --- | --- |
 | 内容页与编辑表单 | [功能区](../src/features/)按业务组织。[ui.jsx](../src/features/ui.jsx) 提供面板和表单骨架 |
-| 书房设置、使用手册、宠物与植物 | [settings](../src/features/settings/) · [manual](../src/features/manual/) · [life](../src/features/life/) |
+| 书房设置、宠物与植物 | [settings](../src/features/settings/) · [life](../src/features/life/) |
 | 工具栏、命令和编辑侧栏 | [CommandToolbar](../src/ui/CommandToolbar.jsx) · [ContentCommands](../src/ui/ContentCommands.jsx) · [EditSurface](../src/ui/EditSurface.jsx) |
 | 图片输入、裁切与媒体链接 | [共用媒体组件](../src/ui/media/) |
 | AI 对话、员工和用量 | [前端工作区](../src/features/ai/) · [桌面服务](../electron/ai/) |

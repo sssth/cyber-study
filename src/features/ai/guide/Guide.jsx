@@ -5,6 +5,7 @@ import {useEffect,useRef,useState} from 'react';
 import {useGuideManuscript} from './offline/useGuideManuscript.js';
 import {translate as t,translateError,useLanguage} from '../../../i18n/index.js';
 import {guideLive} from './structure.js';
+import {readGuideState} from './pageState.js';
 import {askGuide} from './workflow.js';
 
 export default function Guide({open,guidePage,scopeId,guideTip,shortcuts}) {
@@ -28,18 +29,20 @@ export default function Guide({open,guidePage,scopeId,guideTip,shortcuts}) {
     try {
       const ai=window.cyberStudy?.ai;
       if(!ai?.chatCurrent) throw Error(t('i18n.expressionDesktop'));
+      const state=guidePage ? readGuideState(page,scopeId) : undefined;
       const {default:pack}=await import('virtual:guide-evidence');
       if(!mounted.current) return;
       const previous=turns.at(-1);
       const input={
         page:{view:page,surface:library.get(page)?.label ?? page,origin:guidePage?'foreground':'target',locale:language},
-        question:request,tip:guideTip?.slice(0,220),
-        followUp:previous && {question:previous.question.slice(0,180),answer:previous.answer.slice(0,320)}
+        question:request,state,tip:guideTip?.text?.slice(0,220),tipTopics:guideTip?.topics,
+        tipProgress:guideTip?.progress,
+        followUp:previous && previous.guideTip===guideTip ? {question:previous.question.slice(0,180),answer:previous.answer.slice(0,320)} : undefined
       };
       const answer=await askGuide({pack,input,translate:t,chat:ai.chatCurrent,active:()=>mounted.current,
         live:ids=>guideLive(ids,{foreground:Boolean(guidePage),scopeId,shortcuts})});
       if(mounted.current && answer) {
-        setTurns(old=>[...old,{question:request,answer}]);setQuestion('');
+        setTurns(old=>[...old,{question:request,answer,guideTip}]);setQuestion('');
       }
     } catch (err) {setError(translateError(err.message));}
     finally {pending.current=false;setBusy(false);}
@@ -50,7 +53,7 @@ export default function Guide({open,guidePage,scopeId,guideTip,shortcuts}) {
       <label>{t('i18n.aiTargetPage')} <select value={target} disabled={busy} onChange={e=>{setTarget(e.target.value);setTurns([]);setQuestion('');setError('');}}>
         {[...library].filter(([id])=>id!=='global').map(([id,{label}])=><option key={id} value={id}>{language==='en'?id:label}</option>)}
       </select></label>}
-    {guideTip && <small>{guideTip}</small>}
+    {guideTip && <small>{guideTip.text}</small>}
     <div className="expression-turns" role="log">{turns.map((turn,index)=><div key={index}><p>{turn.question}</p><div>{turn.answer}</div></div>)}</div>
     {error && <p role="alert">{error}</p>}
     <form onSubmit={send}><textarea aria-label={t('i18n.guideQuestion')} placeholder={introduction ?? t('i18n.guideQuestion')} value={question} maxLength={1200} readOnly={busy} onChange={e=>setQuestion(e.target.value)}/>

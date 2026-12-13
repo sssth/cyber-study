@@ -4,6 +4,8 @@
 
 [快速开始](#快速开始) · [场景包安装指南](场景包/README.md) · [目录与架构](#目录与架构) · [开发与测试](#开发与测试) · [打包与发布](#打包与发布)
 
+**设计稿 v2**　[在线阅读](docs/design/README.md) · [下载原版 PDF（24 页，1.7 MB）](docs/design/赛博书房设计稿-v2.pdf?raw=true)
+
 ## 快速开始
 
 **首次运行需要源码和一个场景包。** 如果只下载了 GitHub 源码，还需要单独下载房间模型和声音。
@@ -80,7 +82,7 @@ pnpm dev
 
 增加功能区时，可参照电影模块的 [definition.js](src/features/movies/definition.js) 和 [view.jsx](src/features/movies/view.jsx)，然后在 [definitions.js](src/features/definitions.js) 登记。定义包括功能 ID、实体类型、目录读取、检索字段、打开目标和可创建项。可选的 `view.jsx` 声明功能面板和目录编辑器。场景热点可以直接绑定功能 ID。目录读取会保留各区原有的存储和文件引用。
 
-页面通过 `useResultSource` 提供完整命中集合 `matches`，并用 `scopeId` 指明查询来源。某个应用需要不同范围时可以显式声明，例如日记快照记录当前篇，地图展示全部命中篇目。新结果应用调用 `currentResultInput(应用ID)` 读取当前结果。带全局命令的应用可在 `src/resultApplications/ResultApplications.jsx` 登记。查询默认走现有关键词策略，也可以向 `queryEntities` 提供自己的匹配规则。
+页面通过 `useResultSource` 提供完整命中集合 `matches`，并用 `scopeId` 指明查询来源。日记阅读页快照包含全部筛选结果，写作页快照保存当前草稿。音乐页跨歌单统计命中数，当前结果只包含所选歌单中展示的曲目。新结果应用调用 `currentResultInput(应用ID)` 读取当前结果。带全局命令的应用可在 `src/resultApplications/ResultApplications.jsx` 登记。查询默认走现有关键词策略，也可以向 `queryEntities` 提供自己的匹配规则。
 
 功能面板使用稳定的 `scopeId` 保存视图状态。新建和编辑分别声明 `ActionWorkspace` 的 `kind`，共用操作通过 `src/ui/commands.js` 定义的命令触发。书籍正文位置、音频进度和草稿仍由各功能区各自保存。
 
@@ -135,7 +137,7 @@ QQ 音乐连接使用 [Simple Music v2.7.0](https://github.com/Yyyangshenghao/si
 
 ## 水晶聊天（AI 对话，可选）
 
-在水晶球左上角菜单打开「AI 参数配置」，填写厂商密钥、维护可用模型，并为每位员工选择模型。开发版根目录的 `ai-settings.json` 保存 `providers` 和 `availableModels`，格式见 [配置示例](./ai-settings.example.json)。员工名单及其模型保存在功能区的 `src/features/ai/team.json`，安装版保存在用户数据目录的 `ai/team.json`。首次启动会根据[员工模板](./src/features/ai/team.example.json)创建名单，并接续旧配置中的模型选择。
+在水晶球左上角菜单打开「AI 参数配置」，填写厂商密钥、维护可用模型，并为每位员工选择模型。开发版根目录的 `ai-settings.json` 保存 `providers` 和 `availableModels`，格式见 [配置示例](./ai-settings.example.json)。员工名单及其模型保存在功能区的 `src/features/ai/team.json`，安装版保存在用户数据目录的 `ai/team.json`。首次启动会根据[员工模板](./src/features/ai/team.example.json)创建名单，并接续旧配置中的模型选择。全新配置下，五名员工均使用 `deepseek-flash`。该 API ID 目前对应 DeepSeek V4.1 Flash，支持图片输入。图片裁切需要可读图的模型，切换到其他模型前请确认其视觉能力。
 
 模型参考来自各厂商的 API 文档，可据此核对后续版本。[Claude](https://platform.claude.com/docs/en/about-claude/models/overview) · [OpenAI](https://developers.openai.com/api/docs/models) · [Gemini](https://ai.google.dev/gemini-api/docs/models) · [DeepSeek](https://api-docs.deepseek.com/api/list-models/) · [智谱](https://docs.bigmodel.cn/llms.txt) · [Kimi](https://platform.kimi.com/docs/models)
 

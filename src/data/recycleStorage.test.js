@@ -61,3 +61,25 @@ test('archive failure rolls back deletion', () => {
   assert.throws(() => save('movies', []));
   assert.deepEqual(read('movies'), [{ id: 'film' }]);
 });
+
+for (const removedFirst of ['music', 'playlist']) {
+  for (const restoredFirst of ['music', 'playlist']) {
+    test(`membership survives deleting ${removedFirst} first and restoring ${restoredFirst} first`, () => {
+      const { storage, read, save, change } = fixture();
+      const membership = { id: 'p', position: 7 };
+      save('playlists', [{ id: 'p', title: 'A' }]);
+      save('music', [{ id: 's', playlists: [membership] }]);
+      const remove = {
+        music: () => save('music', []),
+        playlist: () => archivePlaylists(storage, 'test', new Set(['p']))
+      };
+      remove[removedFirst]();
+      remove[removedFirst === 'music' ? 'playlist' : 'music']();
+      change(read('recycle').find(item => item.type === restoredFirst), 'restore');
+      if (restoredFirst === 'music') assert.deepEqual(read('music')[0].playlists, []);
+      change(read('recycle')[0], 'restore');
+      assert.deepEqual(read('music')[0].playlists, [membership]);
+      assert.deepEqual(read('recycle'), []);
+    });
+  }
+}

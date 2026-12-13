@@ -60,7 +60,7 @@ export default function AIWindow({shortcuts,viewKey,showLauncher,bookCount}){
    if (!enabled.some(employee=>employee.id==='guide')) return;
    const ask=event=>{
      origin.current=document.activeElement;
-     setTip({pageKey:page.key,text:event.detail.text});
+     setTip({pageKey:page.key,text:event.detail.text,topics:event.detail.topics,progress:event.detail.progress});
      setMode('guide');setOpen(true);
    };
    window.addEventListener('cyber-ask-guide',ask);
@@ -81,12 +81,13 @@ export default function AIWindow({shortcuts,viewKey,showLauncher,bookCount}){
        }
        if(e.key==='Escape'&&!e.nativeEvent.isComposing){e.stopPropagation();close();}}}>
      <header onPointerDown={start} onPointerMove={move} onLostPointerCapture={()=>{drag.current=null;}}>
-     <div className="ai-modes">{enabled.map(employee=><button type="button" key={employee.id} aria-pressed={selected===employee} onClick={()=>setMode(employee.id)}><EmployeeAvatar employee={employee}/>{t('i18n.employee.'+employee.id)}</button>)}</div>
+       <span className="ai-drag-handle" aria-hidden="true" />
+       <div className="ai-modes">{enabled.map(employee=><button type="button" key={employee.id} aria-pressed={selected===employee} onClick={()=>setMode(employee.id)}><EmployeeAvatar employee={employee}/>{t('i18n.employee.'+employee.id)}</button>)}</div>
        <button aria-label={t('i18n.close')} onClick={close}>×</button>
      </header>
      {!selected&&<p>{t('i18n.enableInCrystal')}</p>}
      <EmployeeDescription.Provider value={selected ? t('i18n.employee.'+selected.id+'.description') : null}>
-     {enabled.map(({id,Quick})=><Quick key={JSON.stringify([viewKey,page.key,id])} bookCount={bookCount} guidePage={page.guidePage} guideTip={tip?.pageKey===page.key ? tip.text : undefined} scopeId={page.scopeId} shortcuts={shortcuts} open={open&&selected?.id===id} onClose={close}/>)}
+     {enabled.map(({id,Quick})=><Quick key={JSON.stringify([viewKey,page.key,id])} bookCount={bookCount} guidePage={page.guidePage} guideTip={id==='guide' && tip?.pageKey===page.key ? tip : undefined} scopeId={page.scopeId} shortcuts={shortcuts} open={open&&selected?.id===id} onClose={close}/>)}
      </EmployeeDescription.Provider>
    </section>
  </>,page.host);

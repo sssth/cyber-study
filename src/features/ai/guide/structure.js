@@ -15,7 +15,7 @@ export function guideLive(ids,{foreground,scopeId,shortcuts}) {
     if(shelf) live.currentShelf=t(shelfViews.find(([id])=>id===shelf[1])?.[1] ?? '');
   }
   if(ids.some(id=>id.startsWith('common.') || id==='room.settings')) {
-    live.shortcuts=Object.fromEntries(['back','search','createContent','selectAll','snapshot','openAI']
+    live.shortcuts=Object.fromEntries(['back','search','createContent','selectAll','snapshot','showOnGlobe','openAI']
       .map(id=>[id,shortcuts?.[id] ?? []]));
   }
   return live;

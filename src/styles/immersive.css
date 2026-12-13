@@ -266,6 +266,7 @@ body:has(dialog.edit-sidebar[open], .edit-sidebar:not(dialog)) .feature-overlay 
 .feature-body > :is(.diary-today,.diary-book) { --collection-width:760px; margin-block:14px 32px; }
 .feature-body > .memo-collection { --collection-width:900px; }
 
+.field-settings-list input[type="checkbox"],
 .edit-sidebar :is(.stack-form,.workspace-fields,.workspace-preferences) > label > input[type="checkbox"] {
  width:16px; height:16px; min-height:0; margin:0; justify-self:start;
 }
@@ -600,7 +601,9 @@ body[data-item-editing] .catalog-column h3 { cursor: grab; user-select: none; }
 .usage-tip header { justify-content: flex-end; }
 .usage-tip header strong { margin: 0 auto 0 7px; }
 .usage-tip[data-expanded="false"] { width: var(--command-toolbar-width); }
-.usage-tip button.usage-tip-toggle { width: calc(var(--command-toolbar-width) - 10px); }
+.usage-tip button.usage-tip-toggle { width: calc(var(--command-toolbar-width) - 10px); flex-shrink: 0; }
+.usage-tip:has(.usage-tip-guide) { width: min(232px, calc(100vw - 32px)); }
+.usage-tip:lang(en):has(.usage-tip-guide) { width: min(270px, calc(100vw - 32px)); }
 .usage-tip button.usage-tip-next, .usage-tip button.usage-tip-guide { width: auto; font-size: 12px; }
 .usage-tip button {
   width: 28px; min-height: 28px; padding: 0; border: 0; border-radius: 4px;
@@ -648,14 +651,32 @@ body:has([data-immersive-tools="hidden"]):not(:has(dialog:modal)) :is(.command-t
   border-radius:8px; background:#152128; color:#b5e5df; cursor:pointer;
 }
 body:has(.ai-rail-button) {--rail-top:max(46px,calc(50dvh - 212px));}
+/* Keep the room menu clear of the right-hand controls in short windows. */
+@media (max-height: 630px) {
+  body:has(.ai-rail-button, .command-toolbar) .interaction-menu > button[aria-expanded="false"] {
+    margin-inline-end: var(--command-toolbar-width);
+  }
+}
 .expression-assistant[hidden] {display:none;}
 .expression-assistant {
   --ai-left:max(8px,calc(100vw - 470px)); left:var(--ai-left); right:auto;
-  top:min(var(--rail-top),12dvh); width:min(380px,calc(100vw - 90px)); height:min(420px,76dvh);
+  top:min(var(--rail-top),12dvh); width:min(380px,calc(100vw - 90px)); height:min(434px,76dvh);
   min-width:min(260px,90vw); min-height:min(245px,72dvh); max-width:calc(100vw - var(--ai-left)); max-height:88dvh;
   resize:both; overflow:auto;
 }
-.expression-assistant header {cursor:move;user-select:none;flex:none;}
+.expression-assistant > header {
+  position:relative; padding-top:28px; margin-top:-14px;
+  cursor:move; user-select:none; flex:none;
+}
+.expression-assistant .ai-drag-handle {
+  position:absolute; inset:0 -14px auto; height:28px;
+  display:grid; place-items:center; cursor:grab; touch-action:none;
+}
+.expression-assistant .ai-drag-handle::before {
+  content:""; width:40px; height:4px; border-radius:2px; background:#657e88;
+}
+.expression-assistant .ai-drag-handle:hover::before { background:#b4eadd; }
+.expression-assistant .ai-drag-handle:active { cursor:grabbing; }
 .expression-assistant header > button {flex:none;}
 .expression-assistant .ai-modes {display:flex;min-width:0;gap:5px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;touch-action:pan-x;}
 .expression-assistant .ai-modes button {flex:none;min-width:calc(4em + 33px);padding:6px;line-height:1.25;white-space:nowrap;}

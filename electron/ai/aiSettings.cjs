@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { app, safeStorage, shell } = require('electron');
+const { employeeSystem } = require('./employeePrompts.cjs');
 const { listProviders, chat } = require('./aiChat.cjs');
 
 function settingsPath() {
@@ -185,7 +186,8 @@ function chatCurrent({messages, system, employee, image, phase}, onText) {
   const {assignments} = describe(state);
   const target = assignments[employee ?? 'snapshot'];
   if (!target) throw Error('请先为员工选择可用模型。');
-  return request(state, target, messages, system, onText, employee === 'framing' ? image : undefined, employee ?? 'snapshot', phase);
+  const id = employee ?? 'snapshot';
+  return request(state, target, messages, employeeSystem(id, system), onText, id === 'framing' ? image : undefined, id, phase);
 }
 
 async function testModel(input) {

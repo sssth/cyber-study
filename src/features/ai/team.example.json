@@ -11,8 +11,8 @@
   },
   "framing": {
     "category": "operation",
-    "provider": null,
-    "model": null
+    "provider": "deepseek",
+    "model": "deepseek-flash"
   },
   "guide": {
     "category": "suggestion",

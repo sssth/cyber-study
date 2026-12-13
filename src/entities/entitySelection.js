@@ -3,6 +3,7 @@ import { collectEntities } from '../resultApplications/captureSnapshot.js';
 import { entityTypes } from './registry.js';
 import { contentElements } from '../ui/contentTargets.js';
 
+export const bulkMinimum = 2;
 let selection = null;
 const listeners = new Set();
 export const subscribeSelection = listener => { listeners.add(listener); return () => listeners.delete(listener); };
@@ -63,7 +64,7 @@ export function selectResults(projection) {
   }
   const source = selectionInput();
   const { entities, message } = collectEntities(projection && !source?.projection ? null : source);
-  if (entities.length < 2) return message;
+  if (entities.length < bulkMinimum) return message;
   const items = entities.map(({ key, type, record }) => ({
     key, type, id: record.id, imageMemo: type === 'memo' && Boolean(record.photo || record.type === 'image'), title: entityTypes[type]?.title?.(record) || record.title || record.text?.slice(0, 40) || record.id
   }));
