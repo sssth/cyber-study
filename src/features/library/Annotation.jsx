@@ -1,9 +1,9 @@
 import EntityTagsField from '../../entities/EntityTagsField.jsx';
 import { translate } from '../../i18n/index.js';
-import { ContentCommand, ContentEditButton } from '../ContentCommands.jsx';
+import { ContentCommand, ContentEditButton } from '../../ui/ContentCommands.jsx';
 import { editActivationProps } from '../../ui/editGesture.js';
 import { WorkspaceActions, WorkspaceFields } from '../ui.jsx';
-import ContentActions from '../ContentActions.jsx';
+import ContentActions from '../../ui/ContentActions.jsx';
 import { useState } from 'react';
 import useEditSession from '../../ui/useEditSession.js';
 import { editKnowledgeNote } from './knowledgeStore.js';

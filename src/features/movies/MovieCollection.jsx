@@ -1,5 +1,5 @@
-import ImageFileField from '../ImageFileField.jsx';
-import PhotoCrop, { cropStyle } from '../PhotoCrop.jsx';
+import ImageFileField from '../../ui/media/ImageFileField.jsx';
+import PhotoCrop, { cropStyle } from '../../ui/media/PhotoCrop.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { translate, translateError } from '../../i18n/index.js';
 import useContentOrder from '../../ui/useContentOrder.js';
@@ -9,10 +9,10 @@ import { useSearchCount, useSearchScope } from '../../search/useSearchScope.jsx'
 import { matchesMovie, movieFilters } from './movieSearch.js';
 import { createId, loadSpaceData, saveContentData } from '../../data/spaceStorage.js';
 import { ActionWorkspace, FeaturePanel, WorkspaceActions, WorkspaceFields } from '../ui.jsx';
-import { ContentCommand, ContentEditButton } from '../ContentCommands.jsx';
-import ContentActions from '../ContentActions.jsx';
+import { ContentCommand, ContentEditButton } from '../../ui/ContentCommands.jsx';
+import ContentActions from '../../ui/ContentActions.jsx';
 import { doubanSubjectId, readDoubanMovie, splitMovieRegions } from './doubanMovie.js';
-import { httpUrl } from '../mediaUrl.js';
+import { httpUrl } from '../../ui/media/mediaUrl.js';
 
 function MovieField({ label, hint, ...input }) {
   return <label className="movie-field">

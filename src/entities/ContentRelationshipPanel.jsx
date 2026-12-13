@@ -4,7 +4,7 @@ import { rememberFocus, restoreFocus } from '../ui/focusReturn.js';
 import { readCatalog } from './readCatalog.js';
 import { translate, translateError } from '../i18n/index.js';
 import useResultSource, {resultEntities} from '../results/useResultSource.js';
-import { ContentCommand } from '../features/ContentCommands.jsx';
+import { ContentCommand } from '../ui/ContentCommands.jsx';
 import {useSearchCount,useSearchScope} from '../search/useSearchScope.jsx';
 import {matchesCatalogItem} from '../search/searchCore.js';
 import { useCallback, useEffect, useRef, useState } from 'react';

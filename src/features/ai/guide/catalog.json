@@ -1,0 +1,685 @@
+{
+  "version": "guide.catalog.v1",
+  "items": {
+    "room.enter": {
+      "selectWhen": "房间物件、互动菜单、从场景进入功能区",
+      "sources": [
+        {
+          "path": "src/scenes/featureBindings.js"
+        },
+        {
+          "path": "src/App.jsx",
+          "sha256": "0d348966002b47c07f7da41b074a44d52efb1bb8664071c0a9718f784d99e192",
+          "ranges": [
+            [
+              342,
+              355
+            ]
+          ]
+        }
+      ]
+    },
+    "room.back": {
+      "selectWhen": "跨区打开、定位实体与返回来源",
+      "sources": [
+        {
+          "path": "src/ui/useStudyNavigation.js"
+        },
+        {
+          "path": "src/ui/useNavigationState.js"
+        }
+      ]
+    },
+    "room.settings": {
+      "selectWhen": "设置入口、画质、键位和语言",
+      "sources": [
+        {
+          "path": "src/features/settings/GraphicsSettings.jsx"
+        },
+        {
+          "path": "src/features/settings/ShortcutSettings.jsx"
+        },
+        {
+          "path": "src/features/settings/LanguageSelect.jsx"
+        },
+        {
+          "path": "src/App.jsx"
+        }
+      ]
+    },
+    "room.manual": {
+      "selectWhen": "查看手册、功能概览与页面提示的开关和轮换",
+      "sources": [
+        {
+          "path": "src/features/manual/manualSections.js"
+        },
+        {
+          "path": "src/features/manual/ManualOperations.jsx"
+        },
+        {
+          "path": "src/features/ai/guide/offline/UsageTips.jsx"
+        }
+      ]
+    },
+    "common.search": {
+      "selectWhen": "当前页检索入口和筛选范围；具体字段需配合本页检索",
+      "sources": [
+        {
+          "path": "src/search/UnifiedSearch.jsx"
+        },
+        {
+          "path": "src/search/useSearchScope.jsx"
+        }
+      ]
+    },
+    "search.global": {
+      "selectWhen": "跨书房搜索、从命中打开来源",
+      "sources": [
+        {
+          "path": "src/search/GlobalSearch.jsx"
+        },
+        {
+          "path": "src/ui/useStudyNavigation.js"
+        }
+      ]
+    },
+    "search.syntax": {
+      "selectWhen": "检索表达式、字段与检索字段开关",
+      "sources": [
+        {
+          "path": "src/search/logicQuery.js"
+        },
+        {
+          "path": "src/search/typedFields.js"
+        },
+        {
+          "path": "src/search/SearchFieldSettings.jsx"
+        }
+      ]
+    },
+    "common.create": {
+      "selectWhen": "公共新建按钮、快捷键和前台新建工作区的分派",
+      "sources": [
+        {
+          "path": "src/ui/commands.js"
+        },
+        {
+          "path": "src/ui/ContentCommands.jsx"
+        },
+        {
+          "path": "src/features/ui.jsx"
+        }
+      ]
+    },
+    "common.edit": {
+      "selectWhen": "双击或工具栏编辑、选择目标与侧栏；字段另查本页编辑",
+      "sources": [
+        {
+          "path": "src/ui/editGesture.js"
+        },
+        {
+          "path": "src/ui/CommandToolbar.jsx"
+        },
+        {
+          "path": "src/ui/ContentCommands.jsx"
+        }
+      ]
+    },
+    "common.bulk": {
+      "selectWhen": "全选、批量编辑、共有字段及保存",
+      "sources": [
+        {
+          "path": "src/entities/entitySelection.js"
+        },
+        {
+          "path": "src/entities/BulkEntityCommands.jsx"
+        },
+        {
+          "path": "src/entities/bulkFields.js"
+        },
+        {
+          "path": "src/entities/bulkWrite.js"
+        }
+      ]
+    },
+    "common.relate": {
+      "selectWhen": "右键查看、建立与解除关联，结构关系与手动关系",
+      "sources": [
+        {
+          "path": "src/entities/ContentRelationshipPanel.jsx"
+        },
+        {
+          "path": "src/entities/contentRelations.js"
+        },
+        {
+          "path": "src/entities/edges.js"
+        }
+      ]
+    },
+    "common.results": {
+      "selectWhen": "当前结果、页面覆盖以及不同应用取数范围",
+      "sources": [
+        {
+          "path": "src/results/activeResults.js"
+        },
+        {
+          "path": "src/results/useResultSource.js"
+        },
+        {
+          "path": "src/resultApplications/ResultApplications.jsx"
+        }
+      ]
+    },
+    "results.snapshot": {
+      "selectWhen": "如何保存当前结果快照、输出形式与保存位置",
+      "sources": [
+        {
+          "path": "src/resultApplications/SnapshotCommand.jsx"
+        },
+        {
+          "path": "src/resultApplications/captureSnapshot.js"
+        },
+        {
+          "path": "electron/snapshots.cjs"
+        }
+      ]
+    },
+    "results.map": {
+      "selectWhen": "当前结果的地图投影、哪些实体能定位",
+      "sources": [
+        {
+          "path": "src/resultApplications/MapProjection.jsx"
+        },
+        {
+          "path": "src/resultApplications/resolveMemoryPoints.js"
+        }
+      ]
+    },
+    "library.views": {
+      "selectWhen": "书架首页、全部书籍、展示书架和摘录批注的入口与切换",
+      "sources": [
+        {
+          "path": "src/features/library/shelfViews.js"
+        },
+        {
+          "path": "src/features/library/ReaderOverlay.jsx",
+          "sha256": "2b6e3f820de25aeaad43ac1d518c6f3d3f833b11f5aff06385b8fc3746220302",
+          "ranges": [
+            [
+              615,
+              628
+            ]
+          ]
+        },
+        {
+          "path": "src/ui/DisplayViewMenu.jsx"
+        }
+      ]
+    },
+    "library.search": {
+      "selectWhen": "书库阅读状态筛选、全文检索与匹配片段；单本阅读另选 reader.read",
+      "sources": [
+        {
+          "path": "src/features/library/useLibrarySearch.js"
+        },
+        {
+          "path": "src/features/library/ReaderOverlay.jsx",
+          "sha256": "2b6e3f820de25aeaad43ac1d518c6f3d3f833b11f5aff06385b8fc3746220302",
+          "ranges": [
+            [
+              140,
+              155
+            ]
+          ]
+        },
+        {
+          "path": "src/features/library/LibraryShelf.jsx",
+          "sha256": "19e76a19a0da36910a94b3132dd0348e0c715af64e6539a6b3c9c1a468dc8a86",
+          "ranges": [
+            [
+              93,
+              113
+            ]
+          ]
+        }
+      ]
+    },
+    "library.import": {
+      "selectWhen": "在全部书籍点新建、选文件或文件夹导入、何时禁用",
+      "sources": [
+        {
+          "path": "src/features/library/ReaderOverlay.jsx",
+          "sha256": "2b6e3f820de25aeaad43ac1d518c6f3d3f833b11f5aff06385b8fc3746220302",
+          "ranges": [
+            [
+              542,
+              554
+            ],
+            [
+              738,
+              744
+            ]
+          ]
+        }
+      ]
+    },
+    "library.files": {
+      "selectWhen": "支持的书籍格式、导入处理与文件保存机制",
+      "sources": [
+        {
+          "path": "electron/books/books.cjs"
+        },
+        {
+          "path": "electron/books/bookStorage.cjs"
+        }
+      ]
+    },
+    "library.book.edit": {
+      "selectWhen": "双击书卡改书名作者、阅读状态、标签、封面裁切与保存",
+      "sources": [
+        {
+          "path": "src/features/library/LibraryShelf.jsx",
+          "sha256": "19e76a19a0da36910a94b3132dd0348e0c715af64e6539a6b3c9c1a468dc8a86",
+          "ranges": [
+            [
+              80,
+              85
+            ],
+            [
+              93,
+              103
+            ],
+            [
+              120,
+              156
+            ]
+          ]
+        },
+        {
+          "path": "src/ui/editGesture.js"
+        }
+      ]
+    },
+    "library.display.add": {
+      "selectWhen": "在展示架点新建、从书库挑书、确认后放到目标架",
+      "sources": [
+        {
+          "path": "src/features/library/DisplayShelf.jsx",
+          "sha256": "adf75af860a79fb958cabdad9e48ea42fe6ebff5ef948f1f0a25659dea3f67da",
+          "ranges": [
+            [
+              54,
+              58
+            ],
+            [
+              62,
+              68
+            ],
+            [
+              75,
+              76
+            ],
+            [
+              84,
+              85
+            ]
+          ]
+        },
+        {
+          "path": "src/features/library/LibraryShelf.jsx",
+          "sha256": "19e76a19a0da36910a94b3132dd0348e0c715af64e6539a6b3c9c1a468dc8a86",
+          "ranges": [
+            [
+              40,
+              41
+            ],
+            [
+              86,
+              90
+            ],
+            [
+              94,
+              94
+            ],
+            [
+              114,
+              114
+            ]
+          ]
+        }
+      ]
+    },
+    "library.display.arrange": {
+      "selectWhen": "整理已有陈列、拖动、转向、摆放限制、结束",
+      "sources": [
+        {
+          "path": "src/features/library/DisplayShelf.jsx"
+        },
+        {
+          "path": "src/features/library/ShelfDragLayer.jsx"
+        },
+        {
+          "path": "src/features/library/shelfArrangement.js"
+        }
+      ]
+    },
+    "reader.read": {
+      "selectWhen": "读一本书、分页、书内检索和阅读位置",
+      "sources": [
+        {
+          "path": "src/features/library/ReaderOverlay.jsx"
+        },
+        {
+          "path": "src/features/library/readingSearch.js"
+        },
+        {
+          "path": "src/features/library/useReadingSession.js"
+        }
+      ]
+    },
+    "reader.excerpts": {
+      "selectWhen": "阅读时选段、新建摘录、查阅和编辑摘录批注",
+      "sources": [
+        {
+          "path": "src/features/library/ReaderOverlay.jsx",
+          "sha256": "2b6e3f820de25aeaad43ac1d518c6f3d3f833b11f5aff06385b8fc3746220302",
+          "ranges": [
+            [
+              749,
+              789
+            ]
+          ]
+        },
+        {
+          "path": "src/features/library/KnowledgeWorkspace.jsx"
+        },
+        {
+          "path": "src/features/library/ExcerptAnnotations.jsx"
+        }
+      ]
+    },
+    "movie.collection": {
+      "selectWhen": "影片收藏、编辑、观看记录和影片筛选",
+      "sources": [
+        {
+          "path": "src/features/movies/MovieCollection.jsx"
+        },
+        {
+          "path": "src/features/movies/movieSearch.js"
+        }
+      ]
+    },
+    "movie.import": {
+      "selectWhen": "从影片链接导入资料、补充字段与失败条件",
+      "sources": [
+        {
+          "path": "src/features/movies/doubanMovie.js"
+        },
+        {
+          "path": "src/features/movies/MovieCollection.jsx"
+        }
+      ]
+    },
+    "music.play": {
+      "selectWhen": "唱片机播放页、选歌、播放控制和关闭面板后的行为",
+      "sources": [
+        {
+          "path": "src/features/music/MusicPlayer.jsx",
+          "sha256": "fa1b1c7ec1c100594f2e1dc8e846c55489914218acb79c0a7c65028b7761c4d8",
+          "ranges": [
+            [
+              633,
+              689
+            ]
+          ]
+        },
+        {
+          "path": "src/features/music/RecordShelf.jsx"
+        },
+        {
+          "path": "src/features/music/view.jsx"
+        }
+      ]
+    },
+    "music.collection": {
+      "selectWhen": "歌单与曲目的新建、编辑、来源及导入",
+      "sources": [
+        {
+          "path": "src/features/music/MusicPlayer.jsx",
+          "sha256": "fa1b1c7ec1c100594f2e1dc8e846c55489914218acb79c0a7c65028b7761c4d8",
+          "ranges": [
+            [
+              690,
+              838
+            ]
+          ]
+        },
+        {
+          "path": "src/features/music/MusicSources.jsx"
+        },
+        {
+          "path": "src/features/music/musicCollection.js"
+        }
+      ]
+    },
+    "diary.workspace": {
+      "selectWhen": "今日日记与阅读模式、日期选择、写作编辑及检索",
+      "sources": [
+        {
+          "path": "src/features/diary/DiaryPanel.jsx"
+        },
+        {
+          "path": "src/features/diary/diarySearch.js"
+        }
+      ]
+    },
+    "memo.board": {
+      "selectWhen": "墙面布局、便签与待办模式、新建编辑和状态",
+      "sources": [
+        {
+          "path": "src/features/memo/MemoBoard.jsx"
+        },
+        {
+          "path": "src/features/memo/memoLayout.js"
+        }
+      ]
+    },
+    "globe.browse": {
+      "selectWhen": "三维地球、浏览模式、相机手势和地理筛选",
+      "sources": [
+        {
+          "path": "src/features/globe/GlobePanel.jsx"
+        },
+        {
+          "path": "src/features/globe/cameraInteraction.js"
+        },
+        {
+          "path": "src/features/globe/GlobeBrowser.jsx"
+        },
+        {
+          "path": "src/features/globe/filterMemories.js"
+        }
+      ]
+    },
+    "globe.records": {
+      "selectWhen": "新建和编辑记忆点、旅程及成员归属",
+      "sources": [
+        {
+          "path": "src/features/globe/GlobeEditor.jsx"
+        },
+        {
+          "path": "src/features/globe/MemoryEditor.jsx"
+        },
+        {
+          "path": "src/features/globe/GlobePanel.jsx"
+        }
+      ]
+    },
+    "typewriter.work": {
+      "selectWhen": "选来源、开始抄写、进度、完成作品及从其他页面送入",
+      "sources": [
+        {
+          "path": "src/features/typewriter/TypewriterPanel.jsx"
+        },
+        {
+          "path": "src/data/copyDelivery.js"
+        }
+      ]
+    },
+    "knowledge.catalog": {
+      "selectWhen": "知识库列表、实体类型、定位和编辑来源",
+      "sources": [
+        {
+          "path": "src/entities/EntityCatalog.jsx"
+        },
+        {
+          "path": "src/entities/registry.js"
+        },
+        {
+          "path": "src/entities/CatalogEditor.jsx"
+        }
+      ]
+    },
+    "knowledge.graph": {
+      "selectWhen": "关系图浏览与连线含义",
+      "sources": [
+        {
+          "path": "src/resultApplications/EntityGraph.jsx"
+        },
+        {
+          "path": "src/entities/edges.js"
+        }
+      ]
+    },
+    "knowledge.stats": {
+      "selectWhen": "知识库统计页与指标定义",
+      "sources": [
+        {
+          "path": "src/entities/StatisticsPage.jsx"
+        },
+        {
+          "path": "src/entities/statistics.js"
+        }
+      ]
+    },
+    "knowledge.trash": {
+      "selectWhen": "回收站入口、回收和恢复",
+      "sources": [
+        {
+          "path": "src/entities/RecycleBin.jsx"
+        },
+        {
+          "path": "src/data/recycleStorage.js"
+        }
+      ]
+    },
+    "ai.team": {
+      "selectWhen": "员工概览、启用、工作页与快捷窗口",
+      "sources": [
+        {
+          "path": "src/features/ai/CrystalChat.jsx"
+        },
+        {
+          "path": "src/features/ai/employees.jsx"
+        },
+        {
+          "path": "src/ui/AIWindow.jsx"
+        }
+      ]
+    },
+    "ai.settings": {
+      "selectWhen": "配置厂商密钥、维护和测试模型、员工模型指派",
+      "sources": [
+        {
+          "path": "src/features/ai/AISettings.jsx"
+        },
+        {
+          "path": "electron/ai/aiSettings.cjs"
+        }
+      ]
+    },
+    "ai.snapshot": {
+      "selectWhen": "快照员工、选附件与对话",
+      "sources": [
+        {
+          "path": "src/features/ai/SnapshotWorkspace.jsx"
+        },
+        {
+          "path": "src/data/snapshotPrompt.js"
+        }
+      ]
+    },
+    "ai.expression": {
+      "selectWhen": "把自然语言转成检索表达式，复制或应用",
+      "sources": [
+        {
+          "path": "src/features/ai/CrystalExpression.jsx"
+        },
+        {
+          "path": "src/search/ExpressionAssistant.jsx"
+        },
+        {
+          "path": "src/search/expressionAssistant.js"
+        }
+      ]
+    },
+    "ai.framing": {
+      "selectWhen": "图片裁切员工、逐图预览、应用和撤销",
+      "sources": [
+        {
+          "path": "src/features/ai/framing/Framing.jsx"
+        },
+        {
+          "path": "src/features/ai/framing/session.js"
+        }
+      ]
+    },
+    "ai.guide": {
+      "selectWhen": "书房向导的按页问答、从使用建议追问和当前页面识别",
+      "sources": [
+        {
+          "path": "src/features/ai/guide/Guide.jsx"
+        },
+        {
+          "path": "src/features/ai/guide/structure.js"
+        },
+        {
+          "path": "src/features/ai/guide/offline/UsageTips.jsx"
+        }
+      ]
+    },
+    "life.pet": {
+      "selectWhen": "宠物入口、抚摸与状态含义",
+      "sources": [
+        {
+          "path": "src/features/life/SpaceLife.jsx"
+        },
+        {
+          "path": "src/data/petStore.js"
+        }
+      ]
+    },
+    "life.plant": {
+      "selectWhen": "植物入口、浇水与状态含义",
+      "sources": [
+        {
+          "path": "src/features/life/SpaceLife.jsx"
+        },
+        {
+          "path": "src/data/plantStore.js"
+        }
+      ]
+    },
+    "ai.usage": {
+      "selectWhen": "用量管理员、各员工的 token 消耗与统计口径",
+      "sources": [
+        {
+          "path": "src/features/ai/UsageManager.jsx"
+        },
+        {
+          "path": "electron/ai/aiUsage.cjs"
+        }
+      ]
+    }
+  }
+}

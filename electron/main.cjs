@@ -4,7 +4,7 @@ const path = require('node:path');
 const { registerAudioScheme, serveCachedAudio } = require('./music/cache.cjs');
 const { serveMoviePosters, cacheMoviePoster, uploadMoviePoster } = require('./moviePosters.cjs');
 const { registerGlobe } = require('./globe/register.cjs');
-const { registerBooks } = require('./books.cjs');
+const { registerBooks } = require('./books/books.cjs');
 const { registerMusic } = require('./music/register.cjs');
 const { defaultSamples } = require('./defaultSamples.cjs');
 const { configureGpuSwitches, registerProfiler } = require('./profiler.cjs');
@@ -47,8 +47,8 @@ for (const action of ['list','read','save']) {
     return snapshots[action](input);
   });
 }
-const aiChat = require('./aiChat.cjs');
-const aiSettings = require('./aiSettings.cjs');
+const aiChat = require('./ai/aiChat.cjs');
+const aiSettings = require('./ai/aiSettings.cjs');
 // Batch history belongs to this app launch, including reopened macOS windows.
 let framingHistory = null;
 let framingBusy = false, quitting = false;
@@ -57,7 +57,7 @@ for (const [action, handler] of Object.entries({
   'usage-report': input => {
     const labels = require(input.language === 'en' ? './i18n/en.json' : './i18n/zh-CN.json');
     const names = Object.fromEntries(aiSettings.describe().roster.map(({id}) => [id,labels['i18n.employee.'+id] ?? id]));
-    return require('./aiUsageReport.cjs').report(input,{root:app.getPath('userData'),chat:aiSettings.chatCurrent,names});
+    return require('./ai/aiUsageReport.cjs').report(input,{root:app.getPath('userData'),chat:aiSettings.chatCurrent,names});
   },
   'framing-history': () => framingHistory,
   'framing-active': batch => { if (batch) framingHistory = batch; framingBusy = true; },

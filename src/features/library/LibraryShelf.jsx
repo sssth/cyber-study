@@ -1,5 +1,5 @@
-import ImageFileField from '../ImageFileField.jsx';
-import PhotoCrop, {cropStyle,useFilePreview} from '../PhotoCrop.jsx';
+import ImageFileField from '../../ui/media/ImageFileField.jsx';
+import PhotoCrop, {cropStyle,useFilePreview} from '../../ui/media/PhotoCrop.jsx';
 import { toggleVisibleIds } from '../../entities/entitySelection.js';
 import EntityTagsField from '../../entities/EntityTagsField.jsx';
 import { displayShelves } from './sceneShelfArrangement.js';
@@ -15,9 +15,9 @@ import ShelfBookPreview from './ShelfBookPreview.jsx';
 import { ActionWorkspace, WorkspaceActions, WorkspaceFields } from '../ui.jsx';
 import PagedItems from '../../ui/PagedItems.jsx';
 import DisplayShelf from './DisplayShelf.jsx';
-import { ContentCommand } from '../ContentCommands.jsx';
+import { ContentCommand } from '../../ui/ContentCommands.jsx';
 import { useEffect, useState, useRef, useDeferredValue, useMemo } from 'react';
-import ContentActions from '../ContentActions.jsx';
+import ContentActions from '../../ui/ContentActions.jsx';
 import { bookCoverAssets, coverHue, useBookArtwork } from './bookCover.js';
 import './libraryShelf.css';
 export function Cover({ book, children }) {

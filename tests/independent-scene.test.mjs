@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { readScenePackage } from '../scripts/read-scene-package.mjs';
-import { selectScene, writeIndependentScene } from '../scripts/independent-scene.mjs';
+import { readScenePackage } from '../scripts/scenes/read-scene-package.mjs';
+import { selectScene, writeIndependentScene } from '../scripts/scenes/independent-scene.mjs';
 function glb(data) {
  const j=Buffer.from(JSON.stringify(data));const pad=Buffer.alloc(Math.ceil(j.length/4)*4,32);j.copy(pad);
  const h=Buffer.alloc(20);h.write('glTF');h.writeUInt32LE(2,4);h.writeUInt32LE(20+pad.length,8);h.writeUInt32LE(pad.length,12);h.writeUInt32LE(0x4e4f534a,16);return Buffer.concat([h,pad]);

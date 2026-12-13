@@ -62,11 +62,11 @@ DisplayShelf 负责按层陈列与摆放弹窗，libraryShelf.css 沿用深蓝�
 编辑展示修正：集合在打开编辑时保留原列数、卡片尺寸和整体宽度，用 480ms 平滑平移，减少动态时无动画。编辑中单击另一条目切换表单，双击退出。侧栏隐藏编辑标题，字段标签与控件按两列对齐，底部固定横排保存与删除，不提供冗余取消按钮。
 
 ## 统一新建与编辑侧栏模板
-ActionWorkspace 共用非模态侧栏；WorkspaceFields 承载字段，WorkspaceActions 承载底部动作，书籍及内联表单复用同一套样式。侧栏字段字号 13px、行距 22px、标签列 64px、控件最小高度 38px；底部动作距窗口底部 34px，不随表单滚动。新建与编辑同尺寸、同进入动画。展示区优先消耗原有边距，空间不足时收窄，禁止负右边距造成窗口外溢。集合页在浏览时就按两侧工具栏可用空间确定宽度；编辑栏打开后，主体居中于两栏之间，收起后回到页面中央。布局回归见 scripts/verify-workspace-layout.cjs 与 scripts/verify-content-ui.cjs。
+ActionWorkspace 共用非模态侧栏；WorkspaceFields 承载字段，WorkspaceActions 承载底部动作，书籍及内联表单复用同一套样式。侧栏字段字号 13px、行距 22px、标签列 64px、控件最小高度 38px；底部动作距窗口底部 34px，不随表单滚动。新建与编辑同尺寸、同进入动画。展示区优先消耗原有边距，空间不足时收窄，禁止负右边距造成窗口外溢。集合页在浏览时就按两侧工具栏可用空间确定宽度；编辑栏打开后，主体居中于两栏之间，收起后回到页面中央。布局回归见 scripts/verify/verify-workspace-layout.cjs 与 scripts/verify/verify-content-ui.cjs。
 
 左上角导航菜单采用 max-content 按最长标签确定宽度，按钮统一左右 12px、上下 8px 内边距；菜单内纵向等宽排列，超长内容按视口限制换行。导航菜单与固定宽度的新建／编辑侧栏分开管理。
 
-页面切换防闪：PanelLoading 不再为等待图片解码隐藏整页，目标壳层在导航提交时立即覆盖场景；页面背景不做透明度或缩放入场，图片与三维模型沿用各自的局部加载反馈。直接打开书籍在首次绘制前恢复目标，禁止先闪过书库。逐帧回归见 scripts/verify-navigation-transitions.cjs。
+页面切换防闪：PanelLoading 不再为等待图片解码隐藏整页，目标壳层在导航提交时立即覆盖场景；页面背景不做透明度或缩放入场，图片与三维模型沿用各自的局部加载反馈。直接打开书籍在首次绘制前恢复目标，禁止先闪过书库。逐帧回归见 scripts/verify/verify-navigation-transitions.cjs。
 
 ## Memo 新建表单
 复用 ActionWorkspace 与 WorkspaceActions：类型选项框（To Do／便签／图片）、文字或全宽图片选择框、颜色、单一“添加”按钮依次纵向排列。切换类型保留各自草稿，图片读取期间禁用重复添加；三种类型均保存颜色。样式由 features.css 的 memo-create-form 与 memo-image-picker 管理，沿用现有字体与紫／青／琥珀配色。
@@ -81,7 +81,7 @@ Memo 卡片：便签／待办分类中新建类型由当前页面确定，只有
 
 Memo 点击行为：内容区域使用共享 data-item-open 控件，复用 ContentCommands 的延迟单击、双击编辑及编辑中单击切换。待办集合点击切换完成；Memo 板点击未完成项标为完成，再点击已完成项仅收起。新建按创建时间置顶，重新展示按 raisedAt 置顶。文字卡片根据文本估算宽高（宽 100–280px、高 66–220px），手动调整尺寸优先，放置避让使用相同尺寸计算。
 
-返回导航：跨功能关联、摘录返回原文与进入抄写共用单个来源记录，新跳转覆盖旧记录；ESC 消费后清除，不维护历史栈。来源同时保存功能、具体菜单、展开的内容、阅读位置与已注册的滚动位置；菜单状态通过 useNavigationState 注册，退出功能后释放注册。无来源时沿内容层级返回，分页书籍也是书 → 书架 → 场景。右上角关闭仍退出功能，编辑先处理自身的 ESC；搜索不拦截 ESC，随实际页面返回或切换自动收起。回归：src/data/viewNavigation.test.js、scripts/verify-navigation-return.cjs（实际 Memo、抄写及阅读器组件）。
+返回导航：跨功能关联、摘录返回原文与进入抄写共用单个来源记录，新跳转覆盖旧记录；ESC 消费后清除，不维护历史栈。来源同时保存功能、具体菜单、展开的内容、阅读位置与已注册的滚动位置；菜单状态通过 useNavigationState 注册，退出功能后释放注册。无来源时沿内容层级返回，分页书籍也是书 → 书架 → 场景。右上角关闭仍退出功能，编辑先处理自身的 ESC；搜索不拦截 ESC，随实际页面返回或切换自动收起。回归：src/data/viewNavigation.test.js、scripts/verify/verify-navigation-return.cjs（实际 Memo、抄写及阅读器组件）。
 
 高度修正：仅 Memo 板文字卡片覆盖旧的 84px 最小高度为 48px，图钉维持原尺寸。分类列表恢复原有固定最小尺寸和间距，不跟随板上紧凑高度。
 
@@ -102,13 +102,13 @@ Memo 点击行为：内容区域使用共享 data-item-open 控件，复用 Cont
 音乐新建面板：顶部新建方式全宽显示，仅保留无障碍标签；本地文件／文件夹以全宽选择区域呈现。平台操作采用等宽双列按钮，平台歌单改为可滚动单选列表，导入动作复用底部 WorkspaceActions。新建歌单候选曲目与平台歌单均响应当前音乐搜索条件；隐藏候选不清空选择，平台当前选项被筛掉时禁用导入，避免导入不可见目标。
 
 当前内容投影到地球仪：Command+Shift+X / Ctrl+Shift+X 共用 useResultSource 的优先级范围注册。数据来自完整筛选集合，不扫描首屏 DOM：日记阅读包含全部筛选日记；Memo 整板只取 showOnBoard !== false 的条目；书架取实际架上筛选结果；详情、批注和关联面板覆盖背景范围。记忆点取自身、旅途取直属 pointIds，其余实体仅取双向 related 边直接到达的记忆点，不递归展开关联旅途或其他实体。坐标无效、未确认、已删除的点不投影，结果去重。主场景未筛选时打开普通地球仪；已有 3D 浏览不重复触发。
-投影以顶层临时地球仪显示并保留来源组件，避免丢失编辑草稿、菜单、翻页、滚动和筛选。ESC 优先消费地球仪内部地理浏览历史；城市、省区、国家逐级返回，全球层级才返回来源（地球控制栏不额外增加一级）；来源只保存一回，覆盖之前的跨功能返回。搜索进入时收起，返回时恢复原范围和输入。投影只读，不建立关联、不创建旅途。验证：src/resultApplications/mapProjection.test.js、scripts/verify-map-projection.cjs。
+投影以顶层临时地球仪显示并保留来源组件，避免丢失编辑草稿、菜单、翻页、滚动和筛选。ESC 优先消费地球仪内部地理浏览历史；城市、省区、国家逐级返回，全球层级才返回来源（地球控制栏不额外增加一级）；来源只保存一回，覆盖之前的跨功能返回。搜索进入时收起，返回时恢复原范围和输入。投影只读，不建立关联、不创建旅途。验证：src/resultApplications/mapProjection.test.js、scripts/verify/verify-map-projection.cjs。
 
 地球仪高亮统一由 selectedPoints 驱动。关联投影只通过 initialView.selectedPoints 初始化勾选，不再传入独立 highlightIds，也没有投影专用的球面渲染模式。旅途勾选批量增删成员点，旅途勾选状态由成员点是否全部选中推导；取消单个点即可取消该点高亮。普通 3D 浏览和快捷键进入共用同一套操作与颜色规则。
 
 影像机海报墙默认水平居中，最大宽度 1040px，并预留共用新建／编辑侧栏的空间。打开侧栏时海报墙向右平移，保持列数和卡片尺寸，右边缘留在画面内。
 
-关联进入地球仪统一复用完整 GlobePanel（3D 浏览、记忆点、旅程、搜索、新建和编辑），MapProjection 仅负责来源保留、初始勾选和退出返回。跳转实例使用独立搜索范围和相同 UnifiedSearch / ContentCommands，避免来源页抢占搜索或改变其筛选；所有侧栏挂载到当前地球仪窗口。菜单切换保存 GlobeBrowser 视角及勾选，ESC 通过 GlobePanel 的内部返回操作先处理详情、地点和地理层级。回归：scripts/verify-globe-full-entry.cjs、scripts/verify-globe-edit-toggle.cjs、scripts/verify-globe-back.cjs。
+关联进入地球仪统一复用完整 GlobePanel（3D 浏览、记忆点、旅程、搜索、新建和编辑），MapProjection 仅负责来源保留、初始勾选和退出返回。跳转实例使用独立搜索范围和相同 UnifiedSearch / ContentCommands，避免来源页抢占搜索或改变其筛选；所有侧栏挂载到当前地球仪窗口。菜单切换保存 GlobeBrowser 视角及勾选，ESC 通过 GlobePanel 的内部返回操作先处理详情、地点和地理层级。回归：scripts/verify/verify-globe-full-entry.cjs、scripts/verify/verify-globe-edit-toggle.cjs、scripts/verify/verify-globe-back.cjs。
 
 音乐封面：歌单平台映射保留 QQ cover／网易云 coverImgUrl；导入保存歌单 cover，重新导入保留本地编辑元数据。歌单、歌曲编辑复用文件选择和共用图片资产存储，将选中图片引用保存为实体 coverAssetId；播放器优先本地图片，否则使用平台 cover 地址。列表不新增封面展示。平台图片目前保存远程地址，不宣称离线缓存。
 

@@ -9,7 +9,7 @@ import { collectMemoryIds } from './resolveMemoryPoints.js';
 import {loadSpaceData} from '../data/spaceStorage.js';
 import {matchesShortcut} from '../data/shortcuts.js';
 import UnifiedSearch from '../search/UnifiedSearch.jsx';
-import ContentCommands from '../features/ContentCommands.jsx';
+import ContentCommands from '../ui/ContentCommands.jsx';
 import ModelLoading from '../ui/ModelLoading.jsx';
 import { usePageBackMatcher } from '../ui/useEscapeBack.js';
 

@@ -13,7 +13,7 @@ else
   exit 1
 fi
 
-node scripts/package-mac.mjs --full
+node scripts/packaging/package-mac.mjs --full
 STATUS=$?
 
 if [ "$STATUS" -eq 0 ]; then

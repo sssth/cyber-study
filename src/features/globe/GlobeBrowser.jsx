@@ -11,7 +11,7 @@ import { matchesItem, textMatches } from '../../search/searchCore.js';
 import { useNavigationState } from '../../ui/useNavigationState.js';
 import { ActionWorkspace } from '../ui.jsx';
 import ModelLoading from '../../ui/ModelLoading.jsx';
-import { ContentCommand } from '../ContentCommands.jsx';
+import { ContentCommand } from '../../ui/ContentCommands.jsx';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import useGeography from './useGeography.jsx';
 import { nodeById } from './geography.js';

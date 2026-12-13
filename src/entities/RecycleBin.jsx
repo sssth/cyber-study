@@ -1,6 +1,6 @@
 import {knowledgeEntity} from '../data/knowledgeRecords.js';
 import { toggleVisibleIds } from './entitySelection.js';
-import { ContentCommand } from '../features/ContentCommands.jsx';
+import { ContentCommand } from '../ui/ContentCommands.jsx';
 import { ActionWorkspace, WorkspaceActions, WorkspaceFields } from '../features/ui.jsx';
 import useResultSource from '../results/useResultSource.js';
 import { useEffect, useRef, useState } from 'react';

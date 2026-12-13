@@ -1,6 +1,6 @@
 import template from './team.example.json';
 import {useEffect,useMemo,useState,useSyncExternalStore} from 'react';
-import CrystalExpression from '../CrystalExpression.jsx';
+import CrystalExpression from './CrystalExpression.jsx';
 import AssistantConversation from '../../search/ExpressionAssistant.jsx';
 
 export const categories = [

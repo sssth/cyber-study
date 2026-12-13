@@ -1,10 +1,10 @@
 import { closePageTools } from '../../ui/closePageTools.js';
 import {currentScope,subscribeSearch} from '../../search/searchStore.js';
 import {musicSearchFilters} from '../../search/pageModes.js';
-import ImageFileField from '../ImageFileField.jsx';
+import ImageFileField from '../../ui/media/ImageFileField.jsx';
 import ParentMembershipPicker from '../../ui/ParentMembershipPicker.jsx';
 import OrderedMemberPicker from '../../ui/OrderedMemberPicker.jsx';
-import PhotoCrop, { cropStyle, useFilePreview } from '../PhotoCrop.jsx';
+import PhotoCrop, { cropStyle, useFilePreview } from '../../ui/media/PhotoCrop.jsx';
 import EntityTagsField from '../../entities/EntityTagsField.jsx';
 import useActivityTime from '../../ui/useActivityTime.js';
 import { removeEntityRelations } from '../../entities/contentRelations.js';
@@ -18,10 +18,10 @@ import '../../../shared/contentAssets.js';
 import { hasRestoredView } from '../../data/viewNavigation.js';
 import { useNavigationState } from '../../ui/useNavigationState.js';
 import { WorkspaceActions, WorkspaceFields } from '../ui.jsx';
-import { ContentCommand } from '../ContentCommands.jsx';
+import { ContentCommand } from '../../ui/ContentCommands.jsx';
 import {useSearchCount,useSearchScope,SearchStatus} from '../../search/useSearchScope.jsx';
 import {matchesItem,hasSearch} from '../../search/searchCore.js';
-import ContentActions from '../ContentActions.jsx';
+import ContentActions from '../../ui/ContentActions.jsx';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { MusicSources, musicPlatformNames, musicRequest } from './MusicSources.jsx';
 import { ActionWorkspace, FeaturePanel } from '../ui.jsx';
@@ -30,7 +30,7 @@ import { createId, loadSpaceData, recyclePlaylists } from '../../data/spaceStora
 
 import { alignNeteasePositions, mergeMusicPlaylist, updatePlaylistMembers, updateSongMemberships, neteasePlaylistTracks, nextQueuedTrack } from './musicCollection.js';
 
-import { httpUrl } from '../mediaUrl.js';
+import { httpUrl } from '../../ui/media/mediaUrl.js';
 import { useMusicResume, useMusicStorage } from './useMusicStorage.js';
 
 function neteaseKind(url) {

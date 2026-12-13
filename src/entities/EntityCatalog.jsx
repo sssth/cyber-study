@@ -20,8 +20,8 @@ import EntityGraph from '../resultApplications/EntityGraph.jsx';
 import StatisticsPage from './StatisticsPage.jsx';
 import RecycleBin from './RecycleBin.jsx';
 import CatalogEditor from './CatalogEditor.jsx';
-import ContentActions from '../features/ContentActions.jsx';
-import { ContentCommand } from '../features/ContentCommands.jsx';
+import ContentActions from '../ui/ContentActions.jsx';
+import { ContentCommand } from '../ui/ContentCommands.jsx';
 
 import PagedItems from '../ui/PagedItems.jsx';
 

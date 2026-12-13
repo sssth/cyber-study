@@ -11,8 +11,8 @@ import ShelfBookPreview from './ShelfBookPreview.jsx';
 import { ActionWorkspace, WorkspaceActions, WorkspaceFields } from '../ui.jsx';
 import ModelLoading from '../../ui/ModelLoading.jsx';
 import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import ContentActions from '../ContentActions.jsx';
-import { ContentCommand } from '../ContentCommands.jsx';
+import ContentActions from '../../ui/ContentActions.jsx';
+import { ContentCommand } from '../../ui/ContentCommands.jsx';
 import { arrangementKey, displayShelves, loadArrangement, arrangeBooks, orientations, dropBook, dropStack, dropGroup, carriedBooks, filterShelfLayout } from './sceneShelfArrangement.js';
 const ShelfModel=lazy(()=>import('./ShelfModel.jsx'));
 class ModelBoundary extends Component {

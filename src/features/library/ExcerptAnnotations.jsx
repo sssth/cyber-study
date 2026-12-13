@@ -3,7 +3,7 @@ import { translate, translateError } from '../../i18n/index.js';
 import useContentOrder from '../../ui/useContentOrder.js';
 import { orderType } from '../../data/contentOrder.js';
 import useResultSource, {resultEntities} from '../../results/useResultSource.js';
-import { ContentCommand } from '../ContentCommands.jsx';
+import { ContentCommand } from '../../ui/ContentCommands.jsx';
 import {useSearchCount,useSearchScope,SearchStatus} from '../../search/useSearchScope.jsx';
 import {matchesItem,hasSearch} from '../../search/searchCore.js';
 import { useState } from 'react';

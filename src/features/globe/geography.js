@@ -1,4 +1,4 @@
-// 离线地理数据由 scripts/build-geography.py 生成到 assets/geography/runtime，仓库不含这份数据。
+// 离线地理数据由 scripts/geography/build-geography.py 生成到 assets/geography/runtime，仓库不含这份数据。
 // 缺失时地球仪只保留陆地轮廓与个人足迹，区域／城市索引为空，应用其余功能不受影响。
 const runtime = '../../../assets/geography/runtime';
 const catalogs = import.meta.glob('../../../assets/geography/runtime/catalog.json', { eager: true, import: 'default' });

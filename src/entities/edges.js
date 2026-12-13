@@ -1,5 +1,5 @@
-import { entityTypes } from '../entities/registry.js';
-import { entityKey } from '../entities/records.js';
+import { entityTypes } from './registry.js';
+import { entityKey } from './records.js';
 
 export const relationLabels = {direct:'直属', contains:'包含', related:'关联'};
 

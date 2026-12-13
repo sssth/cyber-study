@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import CommandToolbar from '../../src/features/CommandToolbar.jsx';
+import CommandToolbar from '../../src/ui/CommandToolbar.jsx';
 import UsageTips from '../../src/features/ai/guide/offline/UsageTips.jsx';
 import { PanelLoading } from '../../src/ui/LoadingScreen.jsx';
 import { FeaturePanel } from '../../src/features/ui.jsx';

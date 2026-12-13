@@ -2,7 +2,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import MemoBoard from '../../src/features/memo/MemoBoard.jsx';
 import TypewriterPanel from '../../src/features/typewriter/TypewriterPanel.jsx';
-import ContentCommands from '../../src/features/ContentCommands.jsx';
+import ContentCommands from '../../src/ui/ContentCommands.jsx';
 import {blocksPageBack} from '../../src/ui/useEscapeBack.js';
 import UnifiedSearch from '../../src/search/UnifiedSearch.jsx';
 import ReaderOverlay from '../../src/features/library/ReaderOverlay.jsx';

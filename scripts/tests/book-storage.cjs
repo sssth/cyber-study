@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
-const { backup, readBook, readLibrary, publishBook } = require('../../electron/bookStorage.cjs');
+const { backup, readBook, readLibrary, publishBook } = require('../../electron/books/bookStorage.cjs');
 
 (async () => {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'book-storage-'));

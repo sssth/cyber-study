@@ -1,4 +1,4 @@
-import PhotoCrop, {cropStyle} from '../PhotoCrop.jsx';
+import PhotoCrop, {cropStyle} from '../../ui/media/PhotoCrop.jsx';
 import EntityTagsField from '../../entities/EntityTagsField.jsx';
 import useActivityTime from '../../ui/useActivityTime.js';
 import { formatDate, translate, translateError } from '../../i18n/index.js';
@@ -13,10 +13,10 @@ import { useNavigationState } from '../../ui/useNavigationState.js';
 import DisplayViewMenu from '../../ui/DisplayViewMenu.jsx';
 import { WorkspaceActions, WorkspaceFields } from '../ui.jsx';
 import useEditSession from '../../ui/useEditSession.js';
-import { ContentCommand } from '../ContentCommands.jsx';
+import { ContentCommand } from '../../ui/ContentCommands.jsx';
 import { useSearchCount, useSearchScope, SearchStatus, dateFilters } from '../../search/useSearchScope.jsx';
 import { matchesItem } from '../../search/searchCore.js';
-import ContentActions from '../ContentActions.jsx';
+import ContentActions from '../../ui/ContentActions.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { ActionWorkspace, FeaturePanel } from '../ui.jsx';
 import { createId, loadSpaceData, readImageFile, saveContentData, saveSpaceData } from '../../data/spaceStorage.js';

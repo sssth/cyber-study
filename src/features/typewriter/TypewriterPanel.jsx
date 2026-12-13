@@ -11,10 +11,10 @@ import useResultSource, {resultEntities} from '../../results/useResultSource.js'
 import { useNavigationState } from '../../ui/useNavigationState.js';
 import { usePageBackMatcher } from '../../ui/useEscapeBack.js';
 import { WorkspaceActions, WorkspaceFields } from '../ui.jsx';
-import { ContentCommand } from '../ContentCommands.jsx';
+import { ContentCommand } from '../../ui/ContentCommands.jsx';
 import {useSearchCount,useSearchScope,SearchStatus,dateFilters} from '../../search/useSearchScope.jsx';
 import {matchesItem,highlightTerms} from '../../search/searchCore.js';
-import ContentActions from '../ContentActions.jsx';
+import ContentActions from '../../ui/ContentActions.jsx';
 import { createPortal } from 'react-dom';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import '../../../shared/contentSchema.js';

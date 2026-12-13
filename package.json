@@ -12,9 +12,9 @@
     "test": "node scripts/test.mjs",
     "test:ui": "node scripts/test-ui.mjs",
     "start": "vite build && electron .",
-    "package:mac": "node scripts/package-mac.mjs",
-    "package:preview:mac": "node scripts/package-mac.mjs --preview",
-    "package:mac:full": "node scripts/package-mac.mjs --full"
+    "package:mac": "node scripts/packaging/package-mac.mjs",
+    "package:preview:mac": "node scripts/packaging/package-mac.mjs --preview",
+    "package:mac:full": "node scripts/packaging/package-mac.mjs --full"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

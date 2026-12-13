@@ -2,7 +2,7 @@ import { loadSpaceData, saveContentData, recyclePlaylists } from '../data/spaceS
 import { loadKnowledge, excerptKey } from '../features/library/knowledgeStore.js';
 import { loadReaderState, saveReaderState } from '../features/library/storage.js';
 import '../../shared/contentSchema.js';
-import { httpUrl } from '../features/mediaUrl.js';
+import { httpUrl } from '../ui/media/mediaUrl.js';
 import { doubanSubjectId, splitMovieRegions } from '../features/movies/doubanMovie.js';
 import { sharedFields } from './bulkFields.js';
 import { translate } from '../i18n/index.js';

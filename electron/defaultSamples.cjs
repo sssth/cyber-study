@@ -1,7 +1,7 @@
 const fs = require('node:fs/promises');
 const { constants } = require('node:fs');
 const path = require('node:path');
-const { atomicWrite } = require('./bookStorage.cjs');
+const { atomicWrite } = require('./books/bookStorage.cjs');
 
 const bundledSamples = path.join(__dirname, '..', 'assets', 'default-samples');
 const retiredBookIds = new Set([

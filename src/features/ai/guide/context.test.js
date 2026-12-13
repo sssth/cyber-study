@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildGuidePack} from '../../../../scripts/guide-evidence.mjs';
+import {buildGuidePack} from '../../../../scripts/guide/guide-evidence.mjs';
 import {askGuide} from './workflow.js';
 
 const pack=buildGuidePack(process.cwd());

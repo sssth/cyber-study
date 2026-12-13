@@ -1,5 +1,5 @@
 import EntityCatalog from '../../src/entities/EntityCatalog.jsx';
-import ContentCommands from '../../src/features/ContentCommands.jsx';
+import ContentCommands from '../../src/ui/ContentCommands.jsx';
 import React,{useState} from 'react';import {createRoot} from 'react-dom/client';
 import {ActionWorkspace} from '../../src/features/ui.jsx';
 import MapProjection from '../../src/resultApplications/MapProjection.jsx';

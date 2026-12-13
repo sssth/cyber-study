@@ -5,7 +5,7 @@ import { translate as t, useLanguage } from '../i18n/index.js';
 import { textMatches } from '../search/searchCore.js';
 import { useSearchCount } from '../search/useSearchScope.jsx';
 import { ActionWorkspace, WorkspaceActions, WorkspaceFields } from '../features/ui.jsx';
-import { ContentCommand } from '../features/ContentCommands.jsx';
+import { ContentCommand } from '../ui/ContentCommands.jsx';
 import useEscapeBack from '../ui/useEscapeBack.js';
 import { groups, groupName, itemName, activityMetric, entityMetrics, readLayout, layoutKey, newGroup } from './statistics.js';
 

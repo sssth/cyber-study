@@ -7,7 +7,7 @@ const electron = require('electron');
 const env = { ...process.env };
 delete env.ELECTRON_RUN_AS_NODE;
 const scenarios = ['navigation-return', 'navigation-transitions', 'search-visibility', 'search-focus', 'content-ui', 'map-projection', 'usage-tips', 'ai-team'];
-const server = await createServer();
+const server = await createServer({ server: { strictPort: false } });
 let renderer;
 let stopping = false;
 
@@ -23,9 +23,10 @@ process.once('SIGTERM', () => stop(143));
 
 try {
   await server.listen();
+  env.STUDY_TEST_URL = server.resolvedUrls.local[0];
   for (const scenario of scenarios) {
     if (stopping) break;
-    renderer = spawn(electron, [`scripts/verify-${scenario}.cjs`], { stdio: 'inherit', env });
+    renderer = spawn(electron, [`scripts/verify/verify-${scenario}.cjs`], { stdio: 'inherit', env });
     const code = await new Promise((resolve, reject) => {
       renderer.once('error', reject);
       renderer.once('exit', resolve);

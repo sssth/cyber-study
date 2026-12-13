@@ -1,18 +1,18 @@
 import {placeName} from '../../../shared/placeName.js';
-import ImageFileField from '../ImageFileField.jsx';
+import ImageFileField from '../../ui/media/ImageFileField.jsx';
 import ParentMembershipPicker from '../../ui/ParentMembershipPicker.jsx';
 import OrderedMemberPicker from '../../ui/OrderedMemberPicker.jsx';
-import PhotoCrop, { useFilePreview } from '../PhotoCrop.jsx';
+import PhotoCrop, { useFilePreview } from '../../ui/media/PhotoCrop.jsx';
 import EntityTagsField from '../../entities/EntityTagsField.jsx';
 import { translate, translateError } from '../../i18n/index.js';
 import useContentOrder from '../../ui/useContentOrder.js';
 import { orderType } from '../../data/contentOrder.js';
 import { WorkspaceActions, WorkspaceFields } from '../ui.jsx';
-import { ContentCommand, ContentEditButton } from '../ContentCommands.jsx';
+import { ContentCommand, ContentEditButton } from '../../ui/ContentCommands.jsx';
 import { ActionWorkspace } from '../ui.jsx';
 import {useSearchScope,SearchStatus,dateFilters} from '../../search/useSearchScope.jsx';
 import {matchesItem,textMatches,hasSearch} from '../../search/searchCore.js';
-import ContentActions from '../ContentActions.jsx';
+import ContentActions from '../../ui/ContentActions.jsx';
 import { useState } from 'react';
 import { loadCities, nodeById } from './geography.js';
 

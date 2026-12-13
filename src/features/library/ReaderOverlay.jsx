@@ -16,13 +16,13 @@ import { readingMatches, retainedReadingRanges, contiguousReadingRanges, nearest
 import { useNavigationState, useNavigationScroll } from '../../ui/useNavigationState.js';
 import ExcerptCard from './ExcerptCard.jsx';
 import useDismissDisplayMenu from '../../ui/useDismissDisplayMenu.js';
-import { ContentCommand } from '../ContentCommands.jsx';
+import { ContentCommand } from '../../ui/ContentCommands.jsx';
 import LibraryShelf, { shelfViews } from './LibraryShelf.jsx';
 import DisplayViewMenu from '../../ui/DisplayViewMenu.jsx';
 import { ActionWorkspace } from '../ui.jsx';
 import {useSearchCount,useSearchScope} from '../../search/useSearchScope.jsx';
 import {hasSearch} from '../../search/searchCore.js';
-import ContentActions from '../ContentActions.jsx';
+import ContentActions from '../../ui/ContentActions.jsx';
 import { useEffect, useLayoutEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { formatProgress, parseMarkdownContent } from './markdownReader.js';
 import { chapterLabel, chapterMarkdown, goToReaderBlock, readingAnchor, goToReadingAnchor, highlightRanges, indexChapters, readerPosition } from './readerPosition.js';

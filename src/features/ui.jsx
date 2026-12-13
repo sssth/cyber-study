@@ -6,7 +6,7 @@ import useEditSession from '../ui/useEditSession.js';
 import useEscapeBack, { blocksPageBack } from '../ui/useEscapeBack.js';
 import { DisplayMenuToggle, DisplayCloseButton } from '../ui/DisplayControls.jsx';
 import useDismissDisplayMenu from '../ui/useDismissDisplayMenu.js';
-import { ContentCommand } from './ContentCommands.jsx';
+import { ContentCommand } from '../ui/ContentCommands.jsx';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 export function FeaturePanel({ title, scopeId = title, tipPage = scopeId, onClose, onBack = onClose, children, wide = false, hasMenu = false, scrollContext }) {

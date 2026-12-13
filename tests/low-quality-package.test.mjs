@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { lowQualityPackage } from '../scripts/low-quality-package.mjs';
+import { lowQualityPackage } from '../scripts/scenes/low-quality-package.mjs';
 import { validatePackage } from '../src/scenes/packages/validatePackage.js';
 import { loadGraphics, needsGraphicsCalibration } from '../src/data/graphics.js';
 test('startup uses low even with an existing high preference', () => {

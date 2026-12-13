@@ -1,12 +1,12 @@
-import {guideEvidencePlugin} from './scripts/guide-evidence.mjs';
-import { selectScene, writeIndependentScene } from './scripts/independent-scene.mjs';
+import {guideEvidencePlugin} from './scripts/guide/guide-evidence.mjs';
+import { selectScene, writeIndependentScene } from './scripts/scenes/independent-scene.mjs';
 import { closeSync, existsSync, openSync, readFileSync, readSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { sceneAssets } from './src/scenes/packages/presentation.js';
-import { readScenePackage, shelfManifestFile } from './scripts/read-scene-package.mjs';
+import { readScenePackage, shelfManifestFile } from './scripts/scenes/read-scene-package.mjs';
 import { petModels } from './src/scenes/three/modelConfig.js';
 
 const root = fileURLToPath(new URL('.', import.meta.url));

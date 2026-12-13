@@ -13,7 +13,7 @@ else
   exit 1
 fi
 
-node scripts/package-scenes.mjs
+node scripts/packaging/package-scenes.mjs
 STATUS=$?
 if [ "$STATUS" -eq 0 ]; then
   open "场景发布包"
