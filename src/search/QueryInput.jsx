@@ -1,4 +1,4 @@
-import {expressionState} from './filterExpression.js';
+import {expressionState,completeFilterInput} from './filterExpression.js';
 import {Fragment,useId,useEffect,useRef,useState} from 'react';
 import {translate,translateFixedText,useLanguage} from '../i18n/index.js';
 import {parseQuery,precedence,slashCommand} from './logicQuery.js';
@@ -18,7 +18,7 @@ function canAppendRelated(prefix) {
  return !parseQuery(prefix+' RELATED'+')'.repeat(Math.max(0,depth)),true).error;
 }
 
-export default function QueryInput({scope,value,onEdit,inputRef,keyHandler}) {
+export default function QueryInput({boundary,scope,value,onEdit,inputRef,keyHandler}) {
  const lang=useLanguage();
  const chinese=lang==='zh-CN';
  const {predicate,options}=expressionState(value,scope);
@@ -60,18 +60,24 @@ export default function QueryInput({scope,value,onEdit,inputRef,keyHandler}) {
    const space=slash && prefix && !/[\s(:：]$/u.test(prefix)?' ':'';
    const next=prefix+space+row.token;
    const text=next+value.slice(caret);
+   boundary.current=null;
    dismiss(false);select(0);setCaret(next.length);onEdit(text,true);
    requestAnimationFrame(()=>{inputRef.current?.focus();inputRef.current?.setSelectionRange(next.length,next.length);});
  }
  function change(el,commit){
-   const pos=el.selectionStart??el.value.length;
-   const menu=slashCommand(el.value.slice(0,pos));
-   setCaret(pos);dismiss(false);select(0);onEdit(el.value,commit&&!(fields.length&&menu));
+   let text=el.value,pos=el.selectionStart??text.length;
+   if(commit&&boundary.current){
+     const result=completeFilterInput(boundary.current,text,pos);
+     boundary.current=result.boundary;
+     pos+=result.text.length-text.length;
+     text=result.text;
+   }
+   const menu=slashCommand(text.slice(0,pos));
+   setCaret(pos);dismiss(false);select(0);onEdit(text,commit&&!(fields.length&&menu));
  }
  keyHandler.current=e=>{
    if(e.target!==inputRef.current||!open||e.isComposing||composing.current)return false;
-   if(e.key==='Escape'){dismiss(true);if(slash)onEdit(prefix+value.slice(caret),true);}
-   else if(e.key==='ArrowDown'||e.key==='ArrowUp'){const rows=columns.find(col=>col.rows.includes(choices[selected]))?.rows.filter(row=>!row.disabled);
+   if(e.key==='ArrowDown'||e.key==='ArrowUp'){const rows=columns.find(col=>col.rows.includes(choices[selected]))?.rows.filter(row=>!row.disabled);
      if(rows?.length)select(choices.indexOf(rows[(rows.indexOf(choices[selected])+(e.key==='ArrowDown'?1:-1)+rows.length)%rows.length]));}
    else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
      const targetColumn=columns[e.key==='ArrowRight'?1:0];

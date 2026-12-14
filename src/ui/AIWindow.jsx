@@ -79,7 +79,7 @@ export default function AIWindow({shortcuts,viewKey,showLauncher,bookCount}){
           matchesShortcut(e,shortcuts?.sendMessage??defaultChatKeys.sendMessage)){
          e.preventDefault();e.stopPropagation();e.target.form?.requestSubmit();return;
        }
-       if(e.key==='Escape'&&!e.nativeEvent.isComposing){e.stopPropagation();close();}}}>
+     }}>
      <header onPointerDown={start} onPointerMove={move} onLostPointerCapture={()=>{drag.current=null;}}>
        <span className="ai-drag-handle" aria-hidden="true" />
        <div className="ai-modes">{enabled.map(employee=><button type="button" key={employee.id} aria-pressed={selected===employee} onClick={()=>setMode(employee.id)}><EmployeeAvatar employee={employee}/>{t('i18n.employee.'+employee.id)}</button>)}</div>
@@ -87,7 +87,7 @@ export default function AIWindow({shortcuts,viewKey,showLauncher,bookCount}){
      </header>
      {!selected&&<p>{t('i18n.enableInCrystal')}</p>}
      <EmployeeDescription.Provider value={selected ? t('i18n.employee.'+selected.id+'.description') : null}>
-     {enabled.map(({id,Quick})=><Quick key={JSON.stringify([viewKey,page.key,id])} bookCount={bookCount} guidePage={page.guidePage} guideTip={id==='guide' && tip?.pageKey===page.key ? tip : undefined} scopeId={page.scopeId} shortcuts={shortcuts} open={open&&selected?.id===id} onClose={close}/>)}
+     {enabled.map(({id,Quick})=><Quick key={JSON.stringify([viewKey,page.key,id])} bookCount={bookCount} guidePage={page.guidePage} guideTip={id==='guide' && tip?.pageKey===page.key ? tip : undefined} scopeId={page.scopeId} shortcuts={shortcuts} open={open&&selected?.id===id}/>)}
      </EmployeeDescription.Provider>
    </section>
  </>,page.host);

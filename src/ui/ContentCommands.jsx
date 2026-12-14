@@ -10,7 +10,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { contentAt } from './contentTargets.js';
 import { commandTargetMode, setCommandTargetMode } from './commandTarget.js';
 import { currentScope } from '../search/searchStore.js';
-import { catalogHandlesPageBack, usePageBackMatcher } from './useEscapeBack.js';
 
 const commands = new Map();
 const itemSelector = '[data-edit-item], .reader-annotation-card, [data-content-target]';
@@ -78,7 +77,6 @@ function itemEntries(item) {
 }
 
 export default function ContentCommands({ shortcuts, disabled, viewKey, targetView = viewKey, pending, onPendingHandled }) {
-  const isPageBack = usePageBackMatcher();
   const dialog = useRef(null);
   const latest = useRef(null);
   const [selection, setSelection] = useState(null);
@@ -86,7 +84,7 @@ export default function ContentCommands({ shortcuts, disabled, viewKey, targetVi
   const [query, setQuery] = useState('');
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
-  latest.current = { shortcuts, disabled, viewKey, saving, selection, isPageBack };
+  latest.current = { shortcuts, disabled, viewKey, saving, selection };
 
   const close = () => {
     setItemEditing(false);
@@ -262,14 +260,6 @@ export default function ContentCommands({ shortcuts, disabled, viewKey, targetVi
     };
     const keys = event => {
       if (latest.current.disabled || event.isComposing) return;
-      if (latest.current.isPageBack(event) && commandTargetMode()) {
-        const navigate = commandTargetMode() === 'edit' && catalogHandlesPageBack();
-        setCommandTargetMode(null);
-        if (navigate) return;
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        return;
-      }
       handleCommandKey(event, 'create', latest.current.shortcuts, create);
     };
     const editItem = event => {

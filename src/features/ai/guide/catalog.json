@@ -256,11 +256,11 @@
         },
         {
           "path": "src/features/library/LibraryShelf.jsx",
-          "sha256": "6b805fedfa6eb56724a349300392c04994162a63e8931497167266544b8a413d",
+          "sha256": "f0b47af96da6b8c8f8ef7a6e487edb739cb5060ed3088bf8983a0839ee05c69c",
           "ranges": [
             [
-              93,
-              113
+              87,
+              107
             ]
           ]
         }
@@ -301,19 +301,19 @@
       "sources": [
         {
           "path": "src/features/library/LibraryShelf.jsx",
-          "sha256": "6b805fedfa6eb56724a349300392c04994162a63e8931497167266544b8a413d",
+          "sha256": "f0b47af96da6b8c8f8ef7a6e487edb739cb5060ed3088bf8983a0839ee05c69c",
           "ranges": [
             [
-              80,
-              85
+              74,
+              79
             ],
             [
-              93,
-              103
+              87,
+              97
             ],
             [
-              120,
-              156
+              114,
+              150
             ]
           ]
         },
@@ -327,45 +327,45 @@
       "sources": [
         {
           "path": "src/features/library/DisplayShelf.jsx",
-          "sha256": "348bd8cddfc78bd4c5b8b492c63ebb66b6690e94485e27c872841ac29c0b6748",
+          "sha256": "1aaf8df9ecc7d6727fc9cc0883d41122c633954e14773ba5f2ad13e4c2ac1f38",
           "ranges": [
             [
-              54,
-              58
+              52,
+              56
             ],
             [
-              62,
-              68
+              60,
+              66
             ],
             [
-              75,
-              76
+              73,
+              74
             ],
             [
-              84,
-              85
+              81,
+              82
             ]
           ]
         },
         {
           "path": "src/features/library/LibraryShelf.jsx",
-          "sha256": "6b805fedfa6eb56724a349300392c04994162a63e8931497167266544b8a413d",
+          "sha256": "f0b47af96da6b8c8f8ef7a6e487edb739cb5060ed3088bf8983a0839ee05c69c",
           "ranges": [
             [
-              40,
-              41
+              38,
+              39
             ],
             [
-              86,
-              90
+              80,
+              84
             ],
             [
-              94,
-              94
+              88,
+              88
             ],
             [
-              114,
-              114
+              108,
+              108
             ]
           ]
         }

@@ -10,7 +10,7 @@ import {createPortal} from 'react-dom';
 import {currentScope,setSearch,getScope,getSearchCount,subscribeSearch,suspendSearch,resumeSearch} from './searchStore.js';
 import {matchesShortcut} from '../data/shortcuts.js';
 import {usePageBackMatcher} from '../ui/useEscapeBack.js';
-import {appliedExpression,changeFilter,expressionState,restoreExpression,normalizeFilter} from './filterExpression.js';
+import {appliedExpression,changeFilter,filterBoundary,expressionState,restoreExpression,normalizeFilter} from './filterExpression.js';
 
 export default function UnifiedSearch({shortcuts,disabled=false,viewKey}){
  const isPageBack=usePageBackMatcher();
@@ -18,7 +18,8 @@ export default function UnifiedSearch({shortcuts,disabled=false,viewKey}){
  const bar=useRef(),input=useRef(),origin=useRef(),active=useRef(null),queryKeys=useRef(null);
  const focusOnOpen = useRef(null);
  const [current,setCurrent]=useState(null),[value,setValue]=useState(''),[filters,setFilters]=useState({}),[expanded,setExpanded]=useState(false),[choice,setChoice]=useState(null),[host,setHost]=useState(null);
- const draft=useRef(null);draft.current={expression:value,query:value,filters};
+ const boundary=useRef(null);
+ const draft=useRef(null);draft.current={expression:value,query:value,filters,boundary:boundary.current};
  const announce=id=>window.dispatchEvent(new CustomEvent('cyber-search-visibility',{detail:{id}}));
  const close=(restore=true)=>{focusOnOpen.current=null;const shouldRestore=restore&&getScope(active.current)?.autoFocus!==false;suspendSearch(active.current,draft.current);active.current=null;setCurrent(null);setExpanded(false);setChoice(null);announce(null);if(shouldRestore)restoreFocus(origin.current);};
  const findTarget = id => {
@@ -42,8 +43,9 @@ export default function UnifiedSearch({shortcuts,disabled=false,viewKey}){
    const values=expressionState(expression,next).values;
    const applied=appliedExpression(replacement??restoreExpression(saved.applied,next),next,saved.applied);
    setSearch(next.id,applied);
+   boundary.current=replacement==null?saved.draft.boundary??null:null;
    active.current=next.id;
-   draft.current={expression,query:expression,filters:values};
+   draft.current={expression,query:expression,filters:values,boundary:boundary.current};
    setCurrent(next);setValue(expression);setFilters(values);
    next.onApply?.(applied);
    setExpanded(false);setChoice(null);setHost(host);announce(next.id);
@@ -141,6 +143,7 @@ export default function UnifiedSearch({shortcuts,disabled=false,viewKey}){
    setFilters(previous=>({...previous,[field.key]:raw}));
    if(!valid||normalized===null)return;
    const text=changeFilter(value,scope,field.key,normalized);
+   boundary.current=filterBoundary(text,scope);
    setValue(text);
    setFilters({...expressionState(text,scope).values,[field.key]:raw});
    update(text);
@@ -150,7 +153,7 @@ export default function UnifiedSearch({shortcuts,disabled=false,viewKey}){
    });
  };
  return createPortal(<div ref={bar} className={`unified-search${expanded?' has-filters':''}`} role="search" data-search-scope={current.id} aria-label={translate("i18n.search0", translate(current.label))} onClick={e=>e.stopPropagation()}>
-  <div className="unified-search-row">{value.trim()&&count!=null&&<span className="search-result-count" role="status" aria-label={translate("i18n.0Results", count)}>{getScope(current.id)?.exactCount?count:count>99?'99+':count}</span>}<QueryInput key={current.id} scope={getScope(current.id)||current} inputRef={input} keyHandler={queryKeys} value={value} onEdit={edit}/>
+  <div className="unified-search-row">{value.trim()&&count!=null&&<span className="search-result-count" role="status" aria-label={translate("i18n.0Results", count)}>{getScope(current.id)?.exactCount?count:count>99?'99+':count}</span>}<QueryInput boundary={boundary} key={current.id} scope={getScope(current.id)||current} inputRef={input} keyHandler={queryKeys} value={value} onEdit={edit}/>
    <button type="button" className="search-filter-toggle" aria-label={translate("i18n.filters")} aria-expanded={expanded} aria-controls="unified-search-filters" data-active={Object.values(filters).some(Boolean)||undefined} onClick={()=>{setExpanded(v=>!v);setChoice(null);}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="currentColor"/><circle cx="15" cy="17" r="3" fill="currentColor"/></svg></button>
   </div>
   {expanded&&<div className="unified-search-filters" id="unified-search-filters">{fields.map(field=><label key={field.key}>{({type:translate("i18n.type"),}[field.key]||translate(({'i18n.startDate':'i18n.from','i18n.endDate':'i18n.to'})[field.label]||field.label))}{field.type==='number'?<input type="number" aria-label={translate(field.label)} min={field.min} max={field.max} step={field.step} value={filters[field.key] ?? ''} onChange={e=>selectFilter(field,e.target.value,e.target.validity.valid)}/>:field.type==='date'?<input type="text" inputMode="numeric" aria-label={translate(field.label)} placeholder="YYYY-MM-DD" value={filters[field.key]||''} onChange={e=>selectFilter(field,e.target.value)}/>:<div className="search-choice"><button type="button" aria-label={translate(field.label)} aria-expanded={choice===field.key} onClick={()=>setChoice(v=>v===field.key?null:field.key)}>{translate(field.options.find(([id])=>id===filters[field.key])?.[1]||(field.defaultLabel||translate("i18n.all")))}<span aria-hidden="true">⌄</span></button>{choice===field.key&&<div className="search-choice-options">{[...(field.defaultLabel?[]:[['',translate("i18n.all")]]),...field.options].map(([id,label])=><button key={id} type="button" aria-pressed={(filters[field.key]||'')===id} onClick={event=>{event.preventDefault();setChoice(null);selectFilter(field,id);}}>{translate(label)}</button>)}</div>}</div>}</label>)}</div>}

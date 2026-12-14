@@ -171,3 +171,42 @@ export function appliedExpression(expression,scope,previous){
  for(const field of scope.filters||[])delete filters[field.key];
  return {expression,query:predicate,filters:{...filters,...options}};
 }
+
+// Only a visual filter change arms completion. A hand-written expression may
+// look identical, but its final value must stay editable.
+export function filterBoundary(text,scope){
+ const parts=clauses(text);
+ let end=0;
+ for(const part of parts){
+   if(!Object.keys(inspect(part,scope)).length)break;
+   end=part.end;
+ }
+ if(!end)return null;
+ const base=text.slice(0,end);
+ if(text===base)return {base,joined:false};
+ return text.startsWith(base+' AND ')?{base,joined:true}:null;
+}
+
+export function completeFilterInput(boundary,text,caret){
+ const manual={text,boundary:null};
+ if(!boundary)return manual;
+ const {base,joined}=boundary;
+ const prefix=joined?base+' AND ':base;
+ if(text===base)return {text,boundary:{base,joined:false}};
+ if(!text.startsWith(prefix))return manual;
+ const tail=text.slice(prefix.length);
+ if(!tail.trim()){
+   if(joined)return {text:base,boundary:{base,joined:false}};
+   return {text,boundary};
+ }
+ if(caret!==text.length)return joined?{text,boundary}:manual;
+ const term=tail.trimStart();
+ if(/^(?:AND|OR|NOT|RELATED)(?=$|\s|\()/.test(term)){
+   // Keep an exact token provisional until the next character distinguishes
+   // an operator ("OR ") from the beginning of a keyword ("ORANGE").
+   return {text:base+' '+term,boundary:/[\s(]/.test(term)?null:{base,joined:false}};
+ }
+ if(joined)return {text,boundary};
+ if(term.startsWith('/'))return manual;
+ return {text:base+' AND '+term,boundary:{base,joined:true}};
+}

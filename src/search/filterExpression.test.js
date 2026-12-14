@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {appliedExpression,changeFilter,expressionState,restoreExpression} from './filterExpression.js';
+import {appliedExpression,changeFilter,filterBoundary,completeFilterInput,expressionState,restoreExpression} from './filterExpression.js';
 import {movieFilters,matchesMovie} from '../features/movies/movieSearch.js';
 import {matchesItem} from './searchCore.js';
 
@@ -52,4 +52,45 @@ test('music picker generates scoped titles and artist fields, including before t
    assert.equal(changeFilter(query,scope,'musicTarget',''),'晴天');
  }
  assert.equal(changeFilter('TYPE music AND title:',scope,'musicTarget','artist'),'artist:');
+});
+
+test('only visual filters insert and remove the keyword separator',()=>{
+ const base=changeFilter('',catalog,'type','book');
+ const start=filterBoundary(base,catalog);
+ const edit=(state,text)=>completeFilterInput(state,text,text.length);
+ assert.equal(edit(start,base).text,base);
+ const first=edit(start,base+'杭');
+ assert.equal(first.text,'TYPE book AND 杭');
+ const full=edit(first.boundary,first.text+'州');
+ assert.equal(full.text,'TYPE book AND 杭州');
+ assert.equal(matchesItem('book',{title:'杭州'},appliedExpression(full.text,catalog,{})),true);
+ assert.equal(matchesItem('movie',{title:'杭州'},appliedExpression(full.text,catalog,{})),false);
+ assert.deepEqual(edit(full.boundary,base+' AND '),{text:base,boundary:start});
+ assert.equal(edit(start,'TYPE boo').boundary,null);
+ assert.equal(edit(null,base+'杭州').text,base+'杭州');
+ assert.equal(edit(start,base+'/').text,base+'/');
+ assert.equal(filterBoundary('TYPE music AND title:',{id:'music',filters:[]}),null);
+});
+
+test('manual operators, multiple filters, and existing keywords stay editable',()=>{
+ const base='TYPE book';
+ for(const op of ['AND','OR','NOT','RELATED']){
+   let state={text:base,boundary:filterBoundary(base,catalog)};
+   for(const c of op+' 杭州'){
+     const text=state.text+c;
+     state=completeFilterInput(state.boundary,text,text.length);
+   }
+   assert.equal(state.text,base+' '+op+' 杭州');
+ }
+ let word={text:base,boundary:filterBoundary(base,catalog)};
+ for(const c of 'ORANGE'){
+   const text=word.text+c;
+   word=completeFilterInput(word.boundary,text,text.length);
+ }
+ assert.equal(word.text,'TYPE book AND ORANGE');
+ const filters=changeFilter(changeFilter('',movie,'scoreMin','0'),movie,'from','2021-01-01');
+ const input=filters+' 西湖';
+ assert.equal(completeFilterInput(filterBoundary(filters,movie),input,input.length).text,filters+' AND 西湖');
+ const mixed=changeFilter('西湖',movie,'scoreMin','0');
+ assert.equal(completeFilterInput(filterBoundary(mixed,movie),mixed+'边',mixed.length+1).text,mixed+'边');
 });

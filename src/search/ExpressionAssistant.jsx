@@ -10,7 +10,7 @@ import {matchesShortcut,defaultChatKeys} from '../data/shortcuts.js';
 import {snapshotPrompt} from '../data/snapshotPrompt.js';
 import system from './expressionPrompt.txt?raw';
 
-export default function AssistantConversation({general,scopeId,targetScope,open,onClose,shortcuts}){
+export default function AssistantConversation({general,scopeId,targetScope,open,shortcuts}){
   const inWorkspace = useContext(InEmployeeWorkspace);
   const introduction = useContext(EmployeeDescription);
  const [draft,setDraft]=useState(''),[turns,setTurns]=useState([]),[busy,setBusy]=useState(false),[error,setError]=useState('');
@@ -74,7 +74,7 @@ export default function AssistantConversation({general,scopeId,targetScope,open,
    }
    const handled=!window.dispatchEvent(new CustomEvent('cyber-apply-expression',{cancelable:true,detail:{id:scopeId,query}}));
    if(!handled){setError(t('i18n.expressionScopeChanged'));return;}
-   reset();onClose();
+   reset();
  }
  if(!open)return null;
  const description=t(general?'i18n.aiQuestion':'i18n.expressionDescribe');

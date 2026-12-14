@@ -6,7 +6,6 @@ import { displayShelves } from './sceneShelfArrangement.js';
 import { translate, translateError } from '../../i18n/index.js';
 import { bookActivityTime, bookReadingStatus, loadReaderState, readingStatusLabels } from './storage.js';
 import useContentOrder from '../../ui/useContentOrder.js';
-import { usePageBackMatcher } from '../../ui/useEscapeBack.js';
 import { orderType } from '../../data/contentOrder.js';
 import useResultSource, {resultEntities} from '../../results/useResultSource.js';
 import DisplayViewMenu from '../../ui/DisplayViewMenu.jsx';
@@ -28,7 +27,6 @@ import {shelfViews} from './shelfViews.js';
 export {shelfViews};
 
 export default function LibraryShelf({ books, visibleBooks, readerState, openBook, renameBook, removeBook, canDelete, busy, onViewChange, searchActive=false, searchQuery='', searchHits=[], initialShelfView='all' }) {
-  const isPageBack = usePageBackMatcher();
   const [view, setView] = useState(()=>displayShelves.some((_, index) => String(index) === initialShelfView)?initialShelfView:'all');
   const matchesByBook=useMemo(()=>new Map(searchHits.map(hit=>[hit.book.id,hit.matches])),[searchHits]);
   const collection=useRef(null);
@@ -46,16 +44,12 @@ export default function LibraryShelf({ books, visibleBooks, readerState, openBoo
   useEffect(() => {
     if (!selection) return;
     const key = event => {
-      const back = isPageBack(event);
-      if (!back && (event.target.closest?.('input,textarea,select,[contenteditable]') ||
-        !['ArrowLeft', 'ArrowRight', 'Enter'].includes(event.key))) return;
-      if (!back && event.key === 'Enter' && event.target.closest?.('.shelf-orientation-controls button')) return;
+      if (event.target.closest?.('input,textarea,select,[contenteditable]') ||
+        !['ArrowLeft', 'ArrowRight', 'Enter'].includes(event.key)) return;
+      if (event.key === 'Enter' && event.target.closest?.('.shelf-orientation-controls button')) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      if (back) {
-        setView(String(selection.shelf));
-        setSelection(null);
-      } else if (event.key === 'Enter') {
+      if (event.key === 'Enter') {
         placeSelection();
       } else {
         cycleOrientation(event.key === 'ArrowRight' ? 1 : -1);
@@ -63,7 +57,7 @@ export default function LibraryShelf({ books, visibleBooks, readerState, openBoo
     };
     window.addEventListener('keydown', key, true);
     return () => window.removeEventListener('keydown', key, true);
-  }, [selection, isPageBack]);
+  }, [selection]);
   const order = useContentOrder();
   const shownBooks = useMemo(() => {
     const used = selection ? new Set(selection.used) : null;
