@@ -11,7 +11,7 @@
 **首次运行需要源码和一个场景包。** 如果只下载了 GitHub 源码，还需要单独下载房间模型和声音。
 
 1. 准备 Node.js（建议 24 LTS）和 pnpm（[项目配置](package.json)指定 11.25.0）。
-2. 从 [GitHub Releases](https://github.com/sssth/cyber-study/releases/tag/scene-pack-loft-v0.2-v2) 下载低画质版或完整版。初次体验可选 `Loft-v0.2-low.zip`。
+2. 从 [GitHub Releases](https://github.com/sssth/cyber-study/releases/tag/scene-pack-loft-v0.2-v2) 下载低画质版或完整版。初次体验可选 `Loft-v0.2-low.zip`（单文件）。完整版包含 `Loft-v0.2-full-main.zip`、`Loft-v0.2-full-shared-a.zip`、`Loft-v0.2-full-shared-b.zip` 三个压缩包，**三个都要下载**，解压到同一文件夹后自动合并。
 3. 将解压后直接包含 `scene.json` 的文件夹放入 `场景包/`，并把 [scene.config.json](scene.config.json) 的 `sceneFolder` 改为对应路径。参见[目录示例](场景包/README.md#放置文件)。
 4. 在项目根目录打开终端，安装依赖并启动应用。
 
